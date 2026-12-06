@@ -12,7 +12,11 @@ De scope en technische keuzes staan in [plan.md](plan.md). Het eerste bouwpakket
 - **Aanbod (`/aanbod`)** toont alle voorbeeldobjecten. Bezoekers kunnen filteren op categorie, plaats en koop of huur en sorteren op nieuwste. Een categorieknop op de homepage opent de aanbodpagina met die categorie geselecteerd.
 - **Objectdetail (`/aanbod/:slug`)** laat een voorbeeld van een objectpresentatie zien, met fotografie, kenmerken en contactacties.
 
-We gebruiken fictief aanbod. Kolibri blijft de beoogde beheerplek voor productie. Een latere ASP.NET Core-backend haalt aanbod op uit SiteLink en stelt het via een eigen API beschikbaar aan de frontend.
+De demo gebruikt fictief aanbod via een getypeerde data-adapter. Voor productie sluiten we ASP.NET Core aan via een HTTP-adapter met hetzelfde frontendcontract. ASP.NET Core verwerkt het aanbod uit Kolibri SiteLink en stelt het via een eigen publieke API beschikbaar. De React-componenten kunnen dezelfde gegevensstructuur blijven gebruiken. Zie [Integratie met ASP.NET Core](plan.md#integratie-met-aspnet-core).
+
+## Testen
+
+We richten testen in bij de start van het project. Vitest en React Testing Library dekken domeinlogica, componentgedrag en de datagrens. Playwright controleert de belangrijkste routes op desktop en mobiel tegen de productiebuild. Typecheck, lint, tests en build worden vaste CI-controles. Zie [Teststrategie](plan.md#teststrategie) voor de scenario’s en oplevercriteria.
 
 ## Starten met bouwen
 
