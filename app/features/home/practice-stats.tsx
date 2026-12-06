@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./practice-stats.module.css";
 
 const stats = [
-  { value: 15, suffix: "+", label: "Jaar ervaring" },
+  { value: 29, suffix: "+", label: "Jaar ervaring" },
   { value: 3, suffix: "", label: "Soorten aanbod" },
   { value: 1, suffix: "", label: "Vast aanspreekpunt" },
   { value: 3, suffix: "", label: "Stappen naar een aanvraag" },
@@ -26,7 +26,7 @@ export function PracticeStats() {
       setProgress(0);
 
       function count(now: number) {
-        const elapsed = Math.min(1, (now - start) / 1350);
+        const elapsed = Math.min(1, Math.max(0, (now - start) / 1350));
         setProgress(reducedMotion.matches ? 1 : 1 - (1 - elapsed) ** 2);
         if (elapsed < 1 && !reducedMotion.matches) frame = requestAnimationFrame(count);
       }

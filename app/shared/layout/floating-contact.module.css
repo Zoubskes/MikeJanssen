@@ -1,12 +1,80 @@
-.dock { position: fixed; z-index: 15; right: max(.8rem, env(safe-area-inset-right)); bottom: max(.8rem, env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: .6rem; }
-.icon { display: grid; place-items: center; width: 3.15rem; height: 3.15rem; border: 0; border-radius: 50%; color: white; box-shadow: 0 5px 16px #132a4d36; text-decoration: none; }
-.icon svg { width: 1.55rem; height: 1.55rem; }
-.whatsapp { background: #136f44; }
-.whatsapp:hover { background: #0c5936; }
-.phone { background: var(--color-blue); }
-.phone:hover { background: var(--color-blue-dark); }
-.notice { position: absolute; right: 3.85rem; bottom: 0; width: min(15rem, calc(100vw - 5.5rem)); padding: .85rem; background: white; border: 1px solid var(--color-line); border-radius: var(--radius); box-shadow: 0 5px 24px #132a4d24; }
-.notice p { margin: .25rem 0 .45rem; }
-.noticeActions { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-.noticeActions a, .noticeActions button { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-blue-dark); }
-.noticeActions button { border: 0; background: transparent; padding: 0 .35rem; text-decoration: underline; }
+.dock {
+  position: fixed;
+  z-index: 15;
+  right: max(0.8rem, env(safe-area-inset-right));
+  bottom: max(0.8rem, env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: end;
+  gap: 0.6rem;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 3.15rem;
+  height: 3.15rem;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  box-shadow: 0 5px 16px #132a4d36;
+  text-decoration: none;
+}
+
+.icon svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.whatsapp {
+  background: #136f44;
+}
+
+.whatsapp:hover {
+  background: #0c5936;
+}
+
+.phone {
+  background: var(--color-blue);
+}
+
+.phone:hover {
+  background: var(--color-blue-dark);
+}
+
+.notice {
+  position: absolute;
+  right: 3.85rem;
+  bottom: 0;
+  width: min(15rem, calc(100vw - 5.5rem));
+  padding: 0.85rem;
+  background: white;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  box-shadow: 0 5px 24px #132a4d24;
+}
+
+.notice p {
+  margin: 0.25rem 0 0.45rem;
+}
+
+.noticeActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.noticeActions a,
+.noticeActions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-blue-dark);
+}
+
+.noticeActions button {
+  border: 0;
+  background: transparent;
+  padding: 0 0.35rem;
+  text-decoration: underline;
+}

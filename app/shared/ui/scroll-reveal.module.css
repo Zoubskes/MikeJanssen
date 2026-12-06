@@ -1,7 +1,17 @@
 @media (prefers-reduced-motion: no-preference) {
-  .revealed { animation: reveal .62s cubic-bezier(.2,.7,.25,1) both; }
+  .revealed {
+    animation: reveal 0.62s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+  }
+
   @keyframes reveal {
-    from { opacity: .22; transform: translateY(22px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0.22;
+      transform: translateY(22px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }

@@ -1,36 +1,205 @@
-.categoryLinks { display: flex; flex-wrap: wrap; gap: .75rem; }
-.categoryLinks a { display: flex; align-items: center; justify-content: center; flex: 1 0 auto; gap: .65rem; min-height: 3.25rem; padding: .6rem 1rem; text-decoration: none; font-weight: 750; border: 1px solid var(--color-line); border-radius: var(--radius); background: white; }
-.categoryLinks a:hover { border-color: var(--color-blue); }
-.categoryLinks a[aria-current="true"] { color: white; background: var(--color-blue); border-color: var(--color-blue); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(16rem, 29%)), 1fr)); gap: clamp(.85rem, 2vw, 1.4rem); padding: 0; margin: 1.2rem 0 0; list-style: none; }
-.card { position: relative; overflow: hidden; height: 100%; border: 1px solid var(--color-line); border-radius: var(--radius); background: white; }
-.card:focus-within { outline: 3px solid #087ab9; outline-offset: 3px; }
-.cardMedia { position: relative; aspect-ratio: 1.6; background: var(--color-ice); overflow: hidden; }
-.cardMedia img { width: 100%; height: 100%; object-fit: cover; }
-.status { position: absolute; top: .7rem; left: .7rem; padding: .2rem .55rem; background: #186040; color: white; font-size: .85rem; font-weight: 700; border-radius: .3rem; }
-.status[data-offer="huur"] { background: var(--color-blue-dark); }
-.cardBody { padding: .9rem 1rem 1rem; }
-.cardBody a { text-decoration: none; }
-.cardBody a:hover { text-decoration: underline; }
-.cardBody a::after { position: absolute; inset: 0; content: ""; }
-.cardBody p { margin: .35rem 0; color: var(--color-text-muted); }
-.cardBody strong { font-size: 1.1rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .cardMedia img { transition: transform .42s ease; }
-  .card:hover .cardMedia img, .card:focus-within .cardMedia img { transform: scale(1.045); }
+.categoryLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
-.titleBand { background: var(--color-ice); }
-.titleBand h1 { font-size: clamp(2.15rem, 5vw, 3.6rem); }
-.overview { padding-top: 1.5rem; }
-.overview h2 { margin-top: 1.6rem; }
-.sortHint { color: var(--color-text-muted); margin: .4rem 0 0; }
-.filters { display: flex; align-items: end; flex-wrap: wrap; gap: .65rem; margin-block: 1rem; }
-.filters label { display: grid; gap: .2rem; }
-.filters select { min-height: 44px; padding: .35rem .7rem; border: 1px solid var(--color-line); border-radius: var(--radius); background: white; color: inherit; }
-.pagination { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-block: 1.4rem 0; }
-.detail { display: grid; align-items: start; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin-block: 1.5rem; }
-.detail img { width: 100%; height: auto; border-radius: var(--radius); }
-.detail h1 { font-size: clamp(2rem, 4vw, 3rem); }
-.detail dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; }
-.detail dd { margin: 0; }
-.detailActions { display: flex; flex-wrap: wrap; gap: .55rem; }
+
+.categoryLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 auto;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+  font-weight: 750;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: white;
+}
+
+.categoryLinks a:hover {
+  border-color: var(--color-blue);
+}
+
+.categoryLinks a[aria-current="true"] {
+  color: white;
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(16rem, 29%)), 1fr));
+  gap: clamp(0.85rem, 2vw, 1.4rem);
+  padding: 0;
+  margin: 1.2rem 0 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: white;
+}
+
+.card:focus-within {
+  outline: 3px solid #087ab9;
+  outline-offset: 3px;
+}
+
+.cardMedia {
+  position: relative;
+  aspect-ratio: 1.6;
+  background: var(--color-ice);
+  overflow: hidden;
+}
+
+.cardMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.status {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.2rem 0.55rem;
+  background: #186040;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 0.3rem;
+}
+
+.status[data-offer="huur"] {
+  background: var(--color-blue-dark);
+}
+
+.cardBody {
+  padding: 0.9rem 1rem 1rem;
+}
+
+.cardBody a {
+  text-decoration: none;
+}
+
+.cardBody a:hover {
+  text-decoration: underline;
+}
+
+.cardBody a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.cardBody p {
+  margin: 0.35rem 0;
+  color: var(--color-text-muted);
+}
+
+.cardBody strong {
+  font-size: 1.1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cardMedia img {
+    transition: transform 0.42s ease;
+  }
+
+  .card:hover .cardMedia img,
+  .card:focus-within .cardMedia img {
+    transform: scale(1.045);
+  }
+}
+
+.titleBand {
+  background: var(--color-ice);
+}
+
+.titleBand h1 {
+  font-size: clamp(2.15rem, 5vw, 3.6rem);
+}
+
+.overview {
+  padding-top: 1.5rem;
+}
+
+.overview h2 {
+  margin-top: 1.6rem;
+}
+
+.sortHint {
+  color: var(--color-text-muted);
+  margin: 0.4rem 0 0;
+}
+
+.filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-block: 1rem;
+}
+
+.filters label {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.filters select {
+  min-height: 44px;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: white;
+  color: inherit;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 1.4rem 0;
+}
+
+.detail {
+  display: grid;
+  align-items: start;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  margin-block: 1.5rem;
+}
+
+.detail img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.detail h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.detail dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 1rem;
+}
+
+.detail dd {
+  margin: 0;
+}
+
+.detailActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}

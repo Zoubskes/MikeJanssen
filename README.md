@@ -8,9 +8,9 @@ De eerste frontendversie gebruikt React, TypeScript, React Router en Vite. De sc
 
 ## Wat de demo laat zien
 
-- **Home (`/`)** toont het rivierpanorama, de vastgoedcategorieën, een schermbrede carrousel, dienstverlening, **Hoe werkt het?** en een aanvraagformulier. De vaste lichtblauwe header bevat **Bekijk aanbod**, **Mail ons** en **Bel ons**. Het originele logo linkt naar home. Kies een dienst om beeld en uitleg te wisselen en het aanvraagformulier met het bijbehorende onderwerp te openen.
+- **Home (`/`)** toont het rivierpanorama, de vastgoedcategorieën, een schermbrede carrousel, dienstverlening, **Hoe werkt het?** en een aanvraagformulier. De vaste navigatie toont op desktop de foto onscherp achter de balk en wordt wit bij scrollen. Op mobiel staat alleen **Aanbod** naast het logo. Het originele logo linkt naar home. Kies een dienst om beeld en uitleg te wisselen en het aanvraagformulier met het bijbehorende onderwerp te openen.
 - **Aanbod (`/aanbod`)** toont het volledige voorbeeldaanbod. Bezoekers kunnen filteren op categorie, plaats en koop of huur. Sortering op publicatiedatum of prijs blijft bewaard in de URL. Prijzen worden binnen hetzelfde prijstype vergeleken. Een categorieknop op de homepage opent de aanbodpagina met die categorie geselecteerd.
-- **Objectdetail (`/aanbod/:slug`)** toont fotografie, kenmerken en contactacties. **Doe een aanvraag** opent het formulier met het gekozen object vermeld.
+- **Advertentie (`/aanbod/:slug`)** toont fotografie, kenmerken, contactacties en een aanvraagformulier op dezelfde pagina. **Doe een aanvraag** springt naar het formulier. De advertentiereferentie komt uit de geladen advertentie. Bij aansluiting van ASP.NET Core kan die referentie worden meegestuurd en door de API aan de advertentie worden gekoppeld.
 
 Het formulier heeft drie stappen. Bezoekers beschrijven hun vraag, vullen hun contactgegevens in en controleren hun aanvraag. Direct bellen of mailen kan naast het formulier. De demo valideert lokaal. De stappen in **Hoe werkt het?** verschijnen bij scrollen en de cijferbalk telt op zodra die in beeld komt. Bij minder beweging blijven de stappen stil en zijn de eindwaarden direct zichtbaar. Laat feitelijke praktijkcijfers vóór lancering door Mike bevestigen.
 
@@ -42,4 +42,4 @@ npm run test:e2e
 
 De demo bouwt naar `build/client`. Serveer aanwezige HTML-bestanden rechtstreeks en gebruik `__spa-fallback.html` voor overige app-routes. Laat `VITE_LISTINGS_API_BASE` leeg voor de demo. De variabele is gereserveerd voor integratietests en productie, bijvoorbeeld met `/api/v1` op dezelfde origin. De productieversie met live aanbod heeft een aparte keuze nodig voor de rendering van de eerste paginaweergave. Zie het [integratieplan](plan.md#integratie-met-aspnet-core).
 
-De demo gebruikt het aangeleverde logo en gegenereerd voorbeeldbeeld. Voor de definitieve presentatie gebruiken we bij voorkeur het originele logo als SVG, een vrijgegeven brede foto voor de hero en vrijgegeven objectfoto’s. Geef eventuele wijzigingen in de publieke contactgegevens door.
+De demo gebruikt een handmatig nagetekende vectorversie van het aangeleverde logo (`public/images/mike-janssen.svg`) en gegenereerd voorbeeldbeeld. Voor de definitieve presentatie gebruiken we bij voorkeur het originele vectorbestand, een vrijgegeven brede foto voor de hero en vrijgegeven objectfoto’s. Geef eventuele wijzigingen in de publieke contactgegevens door.

@@ -49,23 +49,43 @@ test("de tijdlijn markeert stap 1, 2 en 3 in volgorde", async ({ page }) => {
   await expect(timeline).toHaveAttribute("data-seen", "123");
 });
 
-test("de header blijft zichtbaar en verandert van oppervlak na scrollen", async ({ page }) => {
+test("Aanbod blijft zichtbaar en de header krijgt pas bij scrollen een achtergrond", async ({ page, isMobile }) => {
   await page.goto("/");
   const header = page.getByRole("banner");
   await expect(header).toHaveAttribute("data-surface", "hero");
-  await expect(header).toHaveCSS("background-color", "rgb(234, 243, 251)");
-  await expect(header.locator("img")).toHaveAttribute("src", "/images/mike-janssen-transparant.png");
-  await expect(header.locator("img")).toHaveCSS("filter", "none");
-  await expect(header.locator("img")).toHaveJSProperty("complete", true);
-  expect(await header.locator("img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(header.getByRole("navigation").getByRole("link")).toHaveCount(1);
+  await expect(header.getByRole("button")).toHaveCount(0);
+  if (!isMobile) await expect(header).toHaveCSS("backdrop-filter", "blur(14px)");
+  await expect(header).toHaveCSS("background-color", isMobile ? "rgba(0, 0, 0, 0)" : "rgba(255, 255, 255, 0.08)");
+  await expect(header.getByRole("img")).toHaveAttribute("src", "/images/mike-janssen.svg");
+  await expect(header.getByRole("img")).toHaveCSS("filter", "none");
+  await expect(header.getByRole("img")).toHaveJSProperty("complete", true);
+  expect(await header.getByRole("img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   const icon = await page.locator('head link[rel="icon"]').getAttribute("href");
   expect((await page.request.get(icon!)).ok()).toBe(true);
-  await expect(header.getByRole("link", { name: "Mail ons" }).locator("svg")).toBeAttached();
-  await expect(header.getByRole("link", { name: "Bel ons" }).locator("svg")).toBeAttached();
+  if (isMobile) {
+    await expect(header.getByRole("link", { name: "Aanbod", exact: true })).toBeInViewport();
+    await expect(header.getByRole("link", { name: "Bel ons" })).toBeHidden();
+    await expect(page.getByRole("link", { name: "Bel Mike Janssen" })).toBeInViewport();
+  } else {
+    await expect(header.getByRole("link", { name: "Mail ons" }).locator("svg")).toBeAttached();
+    await expect(header.getByRole("link", { name: "Bel ons" }).locator("svg")).toBeAttached();
+  }
   await page.getByRole("heading", { name: "Hoe werkt het?" }).scrollIntoViewIfNeeded();
   await expect(header).toHaveAttribute("data-surface", "solid");
-  await expect(header.locator("img")).toHaveAttribute("src", "/images/mike-janssen-transparant.png");
-  await expect(header.getByRole("link", { name: "Bekijk aanbod" })).toBeInViewport();
+  await expect(header.getByRole("img")).toHaveAttribute("src", "/images/mike-janssen.svg");
+  await expect(header).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(header.getByRole("link", { name: isMobile ? "Aanbod" : "Bekijk aanbod", exact: true })).toBeInViewport();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(header).toHaveCSS("background-color", isMobile ? "rgba(0, 0, 0, 0)" : "rgba(255, 255, 255, 0.08)");
   await page.reload();
-  await expect(header.locator("img")).toHaveAttribute("src", "/images/mike-janssen-transparant.png");
+  await expect(header).toHaveCSS("background-color", isMobile ? "rgba(0, 0, 0, 0)" : "rgba(255, 255, 255, 0.08)");
+  await expect(header.getByRole("img")).toHaveAttribute("src", "/images/mike-janssen.svg");
+});
+
+test("op een grote telefoon blijft er ruimte voor de categorieën en uitgelicht aanbod", async ({ page }) => {
+  await page.setViewportSize({ width: 440, height: 956 });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Uitgelicht aanbod" })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("banner").getByRole("link", { name: "Aanbod", exact: true })).toBeInViewport();
 });

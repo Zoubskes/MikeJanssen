@@ -9,6 +9,7 @@ import styles from "./inquiry-section.module.css";
 
 const topics = [
   { value: "bezichtiging", label: "Bezichtiging" },
+  { value: "zoekwensen", label: "Zoekwensen" },
   { value: "wonen", label: "Wonen" },
   { value: "bedrijfsmatig", label: "Bedrijfsruimte" },
   { value: "agrarisch", label: "Agrarische panden of grond" },
@@ -20,34 +21,53 @@ const topics = [
 
 const formSteps = ["Uw vraag", "Uw gegevens", "Controleren"];
 
+interface ListingInquiryTarget {
+  slug: string;
+  title: string;
+}
+
 export function InquirySection() {
   const [search] = useSearchParams();
-  const subject = search.get("pand")?.trim().slice(0, 120) ?? "";
   const requestedTopic = search.get("onderwerp");
-  const topic = subject ? "bezichtiging" : topics.find(({ value }) => value === requestedTopic)?.value ?? "";
+  const topic = topics.find(({ value }) => value === requestedTopic)?.value ?? "";
 
   return (
     <>
       <ProcessTimeline />
-      <section id="aanvraag" className={styles.anchor} aria-labelledby="aanvraag-titel">
-        <ScrollReveal className={`container section ${styles.section}`}>
-          <div>
-            <h2 id="aanvraag-titel">Doe een aanvraag</h2>
-            <p>Vraag om een bezichtiging, advies of hulp bij uw zoektocht. U kunt uw aanvraag nakijken voordat u deze afrondt.</p>
+      <InquiryPanel initialTopic={topic} />
+    </>
+  );
+}
+
+export function InquiryPanel({ listing, initialTopic = "" }: {
+  listing?: ListingInquiryTarget;
+  initialTopic?: string;
+}) {
+  return (
+    <section id="aanvraag" className={styles.anchor} aria-labelledby="aanvraag-titel">
+      <ScrollReveal className={`container section ${styles.section}`}>
+        <div>
+          <h2 id="aanvraag-titel">{listing ? "Interesse in dit pand?" : "Doe een aanvraag"}</h2>
+          <p>
+            {listing
+              ? "Vraag een bezichtiging aan of stel uw vraag over deze advertentie."
+              : "Vraag om een bezichtiging, advies of hulp bij uw zoektocht. U kunt uw aanvraag nakijken voordat u deze afrondt."}
+          </p>
+          {!listing && (
             <aside className={styles.directContact}>
               <h3>Liever direct overleggen?</h3>
               <a className="button button-outline" href={callLink}><PhoneIcon /> Bel 0418 635 862</a>
               <a className="button button-outline" href={`mailto:${contactEmail}`}><MailIcon /> Mail Mike</a>
             </aside>
-          </div>
-          <InquiryForm key={`${subject}:${topic}`} subject={subject} initialTopic={topic} />
-        </ScrollReveal>
-      </section>
-    </>
+          )}
+        </div>
+        <InquiryForm key={listing?.slug} listing={listing} initialTopic={listing ? "bezichtiging" : initialTopic} />
+      </ScrollReveal>
+    </section>
   );
 }
 
-function InquiryForm({ subject, initialTopic }: { subject: string; initialTopic: string }) {
+function InquiryForm({ listing, initialTopic }: { listing?: ListingInquiryTarget; initialTopic: string }) {
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const [values, setValues] = useState({
@@ -56,6 +76,15 @@ function InquiryForm({ subject, initialTopic }: { subject: string; initialTopic:
   const heading = useRef<HTMLHeadingElement>(null);
   const focusStep = useRef(false);
   const topicLabel = topics.find(({ value }) => value === values.topic)?.label;
+  const previousTopic = useRef(initialTopic);
+
+  useEffect(() => {
+    if (previousTopic.current === initialTopic) return;
+    previousTopic.current = initialTopic;
+    setValues((current) => ({ ...current, topic: initialTopic }));
+    setStep(0);
+    setSubmitted(false);
+  }, [initialTopic]);
 
   useEffect(() => {
     if (focusStep.current) {
@@ -86,7 +115,7 @@ function InquiryForm({ subject, initialTopic }: { subject: string; initialTopic:
   if (submitted) {
     return (
       <div className={styles.form}>
-        <div className={styles.confirmation} role="status">
+        <div className={styles.confirmation} role="status" data-listing-slug={listing?.slug}>
           <h3 ref={heading} tabIndex={-1}>Aanvraag gecontroleerd</h3>
           <p>Het formulier is correct ingevuld. Er is geen bericht verzonden.</p>
         </div>
@@ -100,7 +129,7 @@ function InquiryForm({ subject, initialTopic }: { subject: string; initialTopic:
   }
 
   return (
-    <form method="post" className={styles.form} aria-label="Aanvraagformulier" aria-describedby="aanvraag-demo" onSubmit={submit}>
+    <form method="post" className={styles.form} aria-label="Aanvraagformulier" aria-describedby="aanvraag-demo" data-listing-slug={listing?.slug} onSubmit={submit}>
       <ol className={styles.progress} aria-label="Voortgang aanvraag">
         {formSteps.map((label, index) => (
           <li key={label} aria-current={index === step ? "step" : undefined} data-completed={index < step}>
@@ -108,7 +137,7 @@ function InquiryForm({ subject, initialTopic }: { subject: string; initialTopic:
           </li>
         ))}
       </ol>
-      {subject && <p className={styles.subject}>Aanvraag over <strong>{subject}</strong></p>}
+      {listing && <p className={styles.subject}>Aanvraag over <strong>{listing.title}</strong></p>}
       <div className={styles.formStep} key={step}>
         <h3 ref={heading} tabIndex={-1}>{formSteps[step]}</h3>
         {step < 2 && <p className={styles.hint}>Velden met * zijn verplicht.</p>}

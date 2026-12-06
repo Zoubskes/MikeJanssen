@@ -17,7 +17,7 @@ export function ContactActions({ subject }: { subject?: string }) {
 function Logo() {
   return (
     <Link to="/" className={styles.logo} aria-label="Mike Janssen, naar home">
-      <img src="/images/mike-janssen-transparant.png" alt="Mike Janssen – Beheer, Taxatie en Beleggingspanden" width="284" height="74" />
+      <img src="/images/mike-janssen.svg" alt="Mike Janssen – Beheer, Taxatie en Beleggingspanden" width="284" height="74" />
     </Link>
   );
 }
@@ -28,21 +28,21 @@ export function SiteHeader() {
   const overHero = pathname === "/" && !scrolled;
 
   useEffect(() => {
-    if (pathname !== "/") return;
-    function syncHeader() {
-      setScrolled(window.scrollY > 24);
-    }
+    const syncHeader = () => setScrolled(window.scrollY > 0);
     syncHeader();
     window.addEventListener("scroll", syncHeader, { passive: true });
     return () => window.removeEventListener("scroll", syncHeader);
-  }, [pathname]);
+  }, []);
 
   return (
     <header className={styles.header} data-surface={overHero ? "hero" : "solid"}>
       <div className={`container ${styles.bar}`}>
         <Logo />
         <nav className={styles.nav} aria-label="Hoofdnavigatie">
-          <NavLink className={styles.navLink} to="/aanbod">Bekijk aanbod <span aria-hidden="true">↗</span></NavLink>
+          <NavLink className={styles.navLink} to="/aanbod">
+            <span className={styles.desktopLabel}>Bekijk aanbod <span aria-hidden="true">↗</span></span>
+            <span className={styles.mobileLabel}>Aanbod</span>
+          </NavLink>
         </nav>
         <ContactActions />
       </div>
@@ -56,7 +56,7 @@ export function SiteFooter({ categoryLinks }: { categoryLinks: { href: string; l
       <div className={`container ${styles.footerGrid}`}>
         <div className={styles.footerBrand}>
           <div className={styles.logoTile}><Logo /></div>
-          <p>Uw makelaar voor kopen, huren en verkopen in de Bommelerwaard.</p>
+          <p>Uw makelaar voor woningen, bedrijfsruimten en agrarische panden.</p>
         </div>
         <nav className={styles.footerLinks} aria-label="Aanbod in de voettekst">
           <h2>Aanbod</h2>

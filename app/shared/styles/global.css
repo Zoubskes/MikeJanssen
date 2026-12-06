@@ -5,36 +5,145 @@
   --color-ice: #e3f3fd;
   --color-text-muted: #42506a;
   --color-line: #d7e2ee;
-  --radius: .65rem;
+  --radius: 0.65rem;
   --container: 76rem;
   --site-header-height: 6rem;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
   color: var(--color-navy);
   background: #fff;
   line-height: 1.5;
   font-synthesis: none;
 }
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; }
-#inhoud:not([data-hero]) { padding-block-start: var(--site-header-height); }
-:target { scroll-margin-block-start: calc(var(--site-header-height) + .75rem); }
-img { display: block; max-width: 100%; }
-a { color: inherit; }
-button, select { font: inherit; }
-button { cursor: pointer; }
-:focus-visible { outline: 3px solid #087ab9; outline-offset: 3px; }
-h1, h2, h3 { margin: 0; line-height: 1.12; letter-spacing: -.025em; }
-h1 { font-size: clamp(2.15rem, 6vw, 4.55rem); }
-h2 { font-size: clamp(1.55rem, 3.4vw, 2.45rem); }
-h3 { font-size: clamp(1.05rem, 2vw, 1.35rem); }
-.container { width: min(var(--container), calc(100% - clamp(2rem, 7vw, 5rem))); margin-inline: auto; }
-.section { padding-block: clamp(2.25rem, 6vw, 4.5rem); }
-.button { display: inline-flex; justify-content: center; align-items: center; gap: .65rem; min-height: 44px; padding: .62rem 1rem; border: 1px solid transparent; border-radius: var(--radius); text-decoration: none; font-weight: 700; line-height: 1.25; }
-.button-primary { color: white; background: var(--color-blue); border-color: var(--color-blue); }
-.button-primary:hover { background: var(--color-blue-dark); border-color: var(--color-blue-dark); }
-.button-outline { color: var(--color-blue-dark); background: white; border-color: var(--color-blue); }
-.button-outline:hover { background: var(--color-ice); }
-.skip-link { position: fixed; z-index: 25; top: .5rem; left: .5rem; padding: .7rem; background: white; transform: translateY(-160%); }
-.skip-link:focus { transform: none; }
-.page-message .button { margin-top: .5rem; }
-@media (max-width: 39rem) { :root { --site-header-height: 6.95rem; } }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#inhoud:not([data-hero]) {
+  padding-block-start: var(--site-header-height);
+}
+
+:target {
+  scroll-margin-block-start: calc(var(--site-header-height) + 0.75rem);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #087ab9;
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: clamp(2.15rem, 6vw, 4.55rem);
+}
+
+h2 {
+  font-size: clamp(1.55rem, 3.4vw, 2.45rem);
+}
+
+h3 {
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
+.container {
+  width: min(var(--container), calc(100% - clamp(2rem, 7vw, 5rem)));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(2.25rem, 6vw, 4.5rem);
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.62rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.button-primary {
+  color: white;
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+}
+
+.button-primary:hover {
+  background: var(--color-blue-dark);
+  border-color: var(--color-blue-dark);
+}
+
+.button-outline {
+  color: var(--color-blue-dark);
+  background: white;
+  border-color: var(--color-blue);
+}
+
+.button-outline:hover {
+  background: var(--color-ice);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 25;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.7rem;
+  background: white;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.page-message .button {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 39rem) {
+  :root {
+    --site-header-height: clamp(4rem, calc(14.1vw + 0.8rem), 4.75rem);
+  }
+}

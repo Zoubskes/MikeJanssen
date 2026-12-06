@@ -11,8 +11,8 @@ import styles from "./home.module.css";
 const featuredQuery = { page: 1, pageSize: 8, sort: "newest" } as const;
 
 export const meta: Route.MetaFunction = () => [
-  { title: "Mike Janssen | Uw makelaar in de Bommelerwaard" },
-  { name: "description", content: "Een huis kopen, huren of verkopen? Ontdek hoe Mike Janssen u helpt in de Bommelerwaard." },
+  { title: "Mike Janssen | Uw makelaar voor huis en bedrijf" },
+  { name: "description", content: "Bekijk woningen, bedrijfsruimten en agrarische panden te koop of te huur. Mike Janssen begeleidt u persoonlijk bij aankoop, verkoop, huur en verhuur." },
 ];
 
 export async function loader() {
@@ -29,12 +29,12 @@ export default function Home({ loaderData }: Route.ComponentProps) {
     <>
       <section className={styles.hero}>
         <picture className={styles.heroPhoto}>
-          <source media="(max-width: 40rem)" srcSet="/images/rivierlicht-mobiel.webp" />
-          <img src="/images/rivierlicht.webp" alt="" width="1600" height="800" fetchPriority="high" />
+          <source media="(max-width: 40rem)" srcSet="/images/aan-het-water-mobiel.webp" />
+          <img src="/images/aan-het-water.webp" alt="" width="1938" height="812" fetchPriority="high" />
         </picture>
         <div className={`container ${styles.heroContent}`}>
-          <h1>Uw makelaar in de Bommelerwaard</h1>
-          <p>Een huis kopen, huren of verkopen? Mike helpt u graag verder. Ook voor bedrijfsruimte of agrarische panden.</p>
+          <h1>Uw makelaar voor huis en bedrijf</h1>
+          <p>Kopen, huren, verkopen of verhuren? Mike begeleidt u persoonlijk bij woningen, bedrijfsruimten en agrarische panden.</p>
           <div className={styles.heroActions}>
             <Link className="button button-primary" to="/aanbod">Bekijk het aanbod <span aria-hidden="true">→</span></Link>
             <a className="button button-outline" href="#aanvraag">Doe een aanvraag</a>

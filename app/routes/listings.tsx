@@ -4,6 +4,7 @@ import type { Route } from "./+types/listings";
 import { demoSource, getClientListingsSource } from "../features/listings/data/listings-source";
 import { listingSorts, parseListingQuery } from "../features/listings/model";
 import { CategoryLinks, ListingGrid } from "../features/listings/listing-ui";
+import { SearchRequest } from "../features/listings/search-request";
 import styles from "../features/listings/listings.module.css";
 
 export const meta: Route.MetaFunction = () => [
@@ -52,7 +53,18 @@ export default function Listings({ loaderData }: Route.ComponentProps) {
       </header>
       <section className={`container section ${styles.overview}`} aria-label="Zoekresultaten">
         <CategoryLinks current={query.category} onOverview search={search} />
-        <Form method="get" action="/aanbod" className={styles.filters} ref={formRef}>
+        <Form
+          method="get"
+          action="/aanbod"
+          className={styles.filters}
+          ref={formRef}
+          preventScrollReset
+          replace
+          onChange={(event) => {
+            // Each selection gets a history entry. Confirming it again should not add a duplicate.
+            void submit(event.currentTarget, { preventScrollReset: true, replace: false });
+          }}
+        >
           {query.category && <input type="hidden" name="categorie" value={query.category} />}
           <label>Plaats
             <select name="plaats" defaultValue={query.place ?? ""}>
@@ -69,10 +81,7 @@ export default function Listings({ loaderData }: Route.ComponentProps) {
             </select>
           </label>
           <label>Sorteer op
-            <select name="sortering" defaultValue={query.sort} onChange={(event) => {
-              const form = event.currentTarget.form;
-              if (form) void submit(form, { preventScrollReset: true });
-            }}>
+            <select name="sortering" defaultValue={query.sort}>
               {listingSorts.map(({ value, label }) => <option value={value} key={value}>{label}</option>)}
             </select>
           </label>
@@ -92,6 +101,7 @@ export default function Listings({ loaderData }: Route.ComponentProps) {
           </nav>
         )}
       </section>
+      <SearchRequest />
     </>
   );
 }

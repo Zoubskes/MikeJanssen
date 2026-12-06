@@ -3,8 +3,9 @@ import { expect, test } from "@playwright/test";
 test("aanvraag vanaf een objectdetail wordt gevalideerd en blijft lokaal", async ({ page }) => {
   await page.goto("/aanbod/vrijstaande-woning-well");
   await page.getByRole("main").getByRole("link", { name: "Doe een aanvraag" }).click();
-  await expect(page).toHaveURL(/#aanvraag$/);
+  await expect(page).toHaveURL(/\/aanbod\/vrijstaande-woning-well#aanvraag$/);
   const form = page.getByRole("form", { name: "Aanvraagformulier" });
+  await expect(form).toHaveAttribute("data-listing-slug", "vrijstaande-woning-well");
   await expect(form.getByText("Vrijstaande woning met tuin")).toBeVisible();
   await expect(form.getByLabel("Waar gaat uw vraag over?")).toHaveValue("bezichtiging");
   const message = form.getByLabel("Uw bericht");
@@ -27,6 +28,7 @@ test("aanvraag vanaf een objectdetail wordt gevalideerd en blijft lokaal", async
     if (request.method() === "POST") submissions.push(request.url());
   });
   await form.getByRole("button", { name: "Rond testaanvraag af" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Aanvraag gecontroleerd" })).toHaveAttribute("data-listing-slug", "vrijstaande-woning-well");
   await expect(page.getByRole("heading", { name: "Aanvraag gecontroleerd" })).toBeFocused();
   await expect(page.getByText("Het formulier is correct ingevuld. Er is geen bericht verzonden.")).toBeVisible();
   expect(page.url()).toBe(initialUrl);
@@ -37,6 +39,8 @@ test("cijfers tellen op bij scrollen, terwijl de footer bereikbaar blijft", asyn
   await page.goto("/");
   const stats = page.getByRole("region", { name: "Mike Janssen in cijfers" });
   const firstCounter = stats.locator("dd [aria-hidden=true]").first();
+  const expectedValue = await stats.locator("dd span:not([aria-hidden])").first().textContent();
+  expect(expectedValue).toMatch(/^[1-9]\d*\+$/);
 
   await firstCounter.evaluate((counter) => {
     counter.setAttribute("data-observed-values", "");
@@ -46,7 +50,7 @@ test("cijfers tellen op bij scrollen, terwijl de footer bereikbaar blijft", asyn
   });
   await stats.scrollIntoViewIfNeeded();
   await expect(firstCounter).toHaveAttribute("data-observed-values", /\|[0-9]\+/);
-  await expect(firstCounter).toHaveText("15+");
+  await expect(firstCounter).toHaveText(expectedValue!);
   const footer = page.getByRole("contentinfo");
   await expect(footer.getByRole("heading", { name: "Dienstverlening" })).toBeVisible();
   await expect(footer.getByRole("link", { name: "Agrarisch" })).toHaveAttribute("href", "/aanbod?categorie=agrarisch");
@@ -57,8 +61,18 @@ test("minder beweging toont direct de eindcijfers", async ({ page }) => {
   await page.goto("/");
   const stats = page.getByRole("region", { name: "Mike Janssen in cijfers" });
   await stats.scrollIntoViewIfNeeded();
-  await expect(stats.locator("dd [aria-hidden=true]").first()).toHaveText("15+");
+  const expectedValue = await stats.locator("dd span:not([aria-hidden])").first().textContent();
+  expect(expectedValue).toMatch(/^[1-9]\d*\+$/);
+  await expect(stats.locator("dd [aria-hidden=true]").first()).toHaveText(expectedValue!);
   await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("animation-name", "none");
+});
+
+test("een andere advertentie geeft het formulier zijn eigen referentie", async ({ page }) => {
+  await page.goto("/aanbod");
+  await page.getByRole("link", { name: "Bedrijfsruimte met kantoor", exact: true }).click();
+  const form = page.getByRole("form", { name: "Aanvraagformulier" });
+  await expect(form).toHaveAttribute("data-listing-slug", "bedrijfsruimte-hedel");
+  await expect(form).toContainText("Bedrijfsruimte met kantoor");
 });
 
 test("Bekijk aanbod en contactacties zijn beschikbaar", async ({ page }) => {
@@ -74,7 +88,7 @@ test("Bekijk aanbod en contactacties zijn beschikbaar", async ({ page }) => {
   await expect(whatsapp).toBeFocused();
   await expect(dock.getByText("WhatsApp volgt")).toBeHidden();
   const nav = page.getByRole("navigation", { name: "Hoofdnavigatie" });
-  await nav.getByRole("link", { name: "Bekijk aanbod" }).click();
+  await nav.getByRole("link", { name: /^(Bekijk aanbod|Aanbod)$/ }).click();
   await expect(page).toHaveURL(/\/aanbod$/);
 });
 
@@ -94,7 +108,7 @@ test("de laadindicator blijft zichtbaar tijdens een wachtende navigatie", async 
   await expect(indicator).toBeHidden();
 
   try {
-    await page.getByRole("link", { name: "Bekijk aanbod" }).click();
+    await page.getByRole("link", { name: "Bekijk het aanbod", exact: true }).click();
     await expect(indicator).toBeVisible();
   } finally {
     releaseRoute();
