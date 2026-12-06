@@ -1,0 +1,8 @@
+node_modules/
+.react-router/
+build/
+playwright-report/
+test-results/
+coverage/
+.env.local
+.env.*.local

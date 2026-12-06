@@ -5,15 +5,16 @@
 Mike kan de nieuwe website op desktop en mobiel doorlopen. De demo begint met het gekozen rivierontwerp, maakt wonen, bedrijfsmatig en agrarisch vastgoed direct vindbaar en ondersteunt de route van aanbod naar objectdetail en contact.
 
 - De homepage toont het bestaande logo, een brede hero, drie categorieën, een selectie objecten en de diensten Beheer, Taxatie en Beleggingspanden. Het contactblok gebruikt e-mail en telefoon. Het thuisadres en het kantoorblok vervallen.
-- De compacte header toont **Aanbod**, **Mail ons** en **Bel ons**. Het logo brengt bezoekers naar home. **Aanbod** blijft ook op mobiel direct zichtbaar en krijgt op aanbodroutes een herkenbare actieve staat.
+- De compacte header toont **Vastgoedaanbod**, **Mail ons** en **Bel ons**. Het logo brengt bezoekers naar home. **Vastgoedaanbod** blijft ook op mobiel direct zichtbaar en krijgt op aanbodroutes een herkenbare actieve staat.
+- **Hoe werkt het?** licht de aanvraagprocedure toe. Het aanvraagformulier is bereikbaar vanaf home en objectdetail. In de demo valideert de browser de invoer lokaal. De publieke site krijgt een telefoonknop en een configureerbare WhatsApp Business-knop. Subtiele scrollanimaties respecteren de voorkeur voor minder beweging.
 - De demo draait zelfstandig met statische voorbeeldobjecten en voorbeeldmedia. ASP.NET Core is de gekozen backend voor productie. In deze fase bouwen en testen we de frontendgrens voor die aansluiting. De backend, database en live publicatie via Kolibri of Funda worden in de vervolgfase gerealiseerd.
 
 ## Routes en gedrag
 
 | Route | Gedrag |
 | --- | --- |
-| `/` | **Bekijk het aanbod** en **Aanbod** openen het volledige overzicht. De drie categorieknoppen sturen de bezoeker rechtstreeks naar de bijpassende selectie. |
-| `/aanbod` | Toont alle objecten of een selectie. Filters voor categorie, plaats en koop of huur zijn combineerbaar. Nieuwste staat standaard bovenaan. Toon het aantal resultaten en geef bij nul resultaten een mogelijkheid om filters te wissen. |
+| `/` | **Bekijk het aanbod** en **Vastgoedaanbod** openen het volledige overzicht. De drie categorieknoppen sturen de bezoeker rechtstreeks naar de bijpassende selectie. |
+| `/aanbod` | Toont het volledige aanbod of een selectie. Filters voor categorie, plaats en koop of huur zijn combineerbaar. Sorteer op publicatiedatum of op prijs binnen hetzelfde prijstype. Nieuwste staat standaard bovenaan. Toon het aantal resultaten en geef bij nul resultaten een mogelijkheid om filters te wissen. |
 | `/aanbod/:slug` | Toont beelden, prijs, status, kenmerken en contactacties voor het geselecteerde object. Een onbekende slug krijgt een 404-weergave met een link naar het aanbod. |
 
 De URL is de bron van waarheid voor actieve filters en sortering. Gebruik bijvoorbeeld `/aanbod?categorie=agrarisch`. Een gedeelde link, herladen en de terugknop leveren dezelfde selectie op. Onbekende filterwaarden vallen veilig terug op ondersteunde waarden. De categorie **Alles** verschijnt op de aanbodpagina.
@@ -72,7 +73,7 @@ CI voert typecheck, lint, unit-, component- en datagrenstests, build en de Playw
 ## Bouwvolgorde
 
 1. **Fundament.** Initialiseer de frontend en de testomgeving. Leg runtimeversie, commando’s, routes, TypeScript, linting en productiebuild vast. Voeg de eerste tokens, gedeelde layout en een browsertest voor de basisroutes toe.
-2. **Eerste werkende bezoekersroute.** Bouw de homepage en maak **Aanbod**, **Bekijk het aanbod** en de categorieknoppen functioneel. Leg het eerste API-contract vast en bouw de demo-adapter en HTTP-adapter met ieder gerichte tests. Gebruik één representatief voorbeeldobject per categorie.
+2. **Eerste werkende bezoekersroute.** Bouw de homepage en maak **Vastgoedaanbod**, **Bekijk het aanbod** en de categorieknoppen functioneel. Leg het eerste API-contract vast en bouw de demo-adapter en HTTP-adapter met ieder gerichte tests. Gebruik één representatief voorbeeldobject per categorie.
 3. **Aanbod en objectdetail.** Werk kaarten, filters, sortering, lege resultaten en objectdetail uit. Voeg extra fictieve objecten toe om gemengde categorieën, prijzen en statussen te testen.
 4. **Demo gereedmaken.** Controleer ontwerp en interactie op mobiel, tablet en desktop. Valideer de productiebuild, eenvoudige statische hosting, directe URL’s en toetsenbordbediening. Leg de gemeten performance en lokale startinstructies vast.
 

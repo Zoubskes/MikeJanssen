@@ -4,22 +4,42 @@ De nieuwe publieke website voor Mike Janssen begint met een React-demo. De homep
 
 ## Status
 
-De scope en technische keuzes staan in [plan.md](plan.md). Het eerste bouwpakket is de frontend met React, TypeScript, React Router en Vite. De repository bevat op dit moment de projectdocumentatie.
+De eerste frontendversie gebruikt React, TypeScript, React Router en Vite. De scope en technische keuzes staan in [plan.md](plan.md).
 
 ## Wat de demo laat zien
 
-- **Home (`/`)** toont het rivierpanorama, drie vastgoedcategorieën, uitgelicht aanbod, dienstverlening en direct contact. De header bevat **Aanbod**, **Mail ons** en **Bel ons**. Het logo linkt naar home.
-- **Aanbod (`/aanbod`)** toont alle voorbeeldobjecten. Bezoekers kunnen filteren op categorie, plaats en koop of huur en sorteren op nieuwste. Een categorieknop op de homepage opent de aanbodpagina met die categorie geselecteerd.
-- **Objectdetail (`/aanbod/:slug`)** laat een voorbeeld van een objectpresentatie zien, met fotografie, kenmerken en contactacties.
+- **Home (`/`)** toont het rivierpanorama, de vastgoedcategorieën, een schermbrede carrousel, dienstverlening, **Hoe werkt het?** en een aanvraagformulier. De vaste navigatie toont op desktop de foto onscherp achter de balk en wordt wit bij scrollen. Op mobiel staat alleen **Aanbod** naast het logo. Het originele logo linkt naar home. Kies een dienst om beeld en uitleg te wisselen en het aanvraagformulier met het bijbehorende onderwerp te openen.
+- **Aanbod (`/aanbod`)** toont het volledige voorbeeldaanbod. Bezoekers kunnen filteren op categorie, plaats en koop of huur. Sortering op publicatiedatum of prijs blijft bewaard in de URL. Prijzen worden binnen hetzelfde prijstype vergeleken. Een categorieknop op de homepage opent de aanbodpagina met die categorie geselecteerd.
+- **Advertentie (`/aanbod/:slug`)** toont fotografie, kenmerken, contactacties en een aanvraagformulier op dezelfde pagina. **Doe een aanvraag** springt naar het formulier. De advertentiereferentie komt uit de geladen advertentie. Bij aansluiting van ASP.NET Core kan die referentie worden meegestuurd en door de API aan de advertentie worden gekoppeld.
 
-De demo gebruikt fictief aanbod via een getypeerde data-adapter. Voor productie sluiten we ASP.NET Core aan via een HTTP-adapter met hetzelfde frontendcontract. ASP.NET Core verwerkt het aanbod uit Kolibri SiteLink en stelt het via een eigen publieke API beschikbaar. De React-componenten kunnen dezelfde gegevensstructuur blijven gebruiken. Zie [Integratie met ASP.NET Core](plan.md#integratie-met-aspnet-core).
+Het formulier heeft drie stappen. Bezoekers beschrijven hun vraag, vullen hun contactgegevens in en controleren hun aanvraag. Direct bellen of mailen kan naast het formulier. De demo valideert lokaal. De stappen in **Hoe werkt het?** verschijnen bij scrollen en de cijferbalk telt op zodra die in beeld komt. Bij minder beweging blijven de stappen stil en zijn de eindwaarden direct zichtbaar. Laat feitelijke praktijkcijfers vóór lancering door Mike bevestigen.
+
+De vaste contactknoppen blijven op elke pagina beschikbaar. Stel zodra het WhatsApp Business-nummer bekend is `VITE_WHATSAPP_BUSINESS_NUMBER` in op een internationaal nummer met landcode, bijvoorbeeld in `.env.local`. Laat de variabele leeg voor de demo. De WhatsApp-knop toont dan een melding met de optie om te bellen.
+
+De demo gebruikt fictief aanbod via een getypeerde data-adapter. Voor productie sluiten we ASP.NET Core aan via de HTTP-adapter met hetzelfde frontendcontract. ASP.NET Core verwerkt het aanbod uit Kolibri SiteLink en stelt het via een eigen publieke API beschikbaar. Zie het [eerste OpenAPI-contract](docs/listings-api.openapi.yml) en het [integratieplan](plan.md#integratie-met-aspnet-core).
 
 ## Testen
 
-We richten testen in bij de start van het project. Vitest en React Testing Library dekken domeinlogica, componentgedrag en de datagrens. Playwright controleert de belangrijkste routes op desktop en mobiel tegen de productiebuild. Typecheck, lint, tests en build worden vaste CI-controles. Zie [Teststrategie](plan.md#teststrategie) voor de scenario’s en oplevercriteria.
+Vitest en React Testing Library dekken domeinlogica, componentgedrag en de datagrens. Playwright controleert de belangrijkste routes op desktop en mobiel tegen de productiebuild. Typecheck, lint, tests en build staan in de [CI-workflow](.github/workflows/frontend.yml). Zie [Teststrategie](plan.md#teststrategie) voor de scenario’s en oplevercriteria.
 
-## Starten met bouwen
+## Lokaal starten
 
-Volg de bouwvolgorde in [plan.md](plan.md#bouwvolgorde). De eerste oplevering is een werkende route van de homepage naar het volledige of gefilterde aanbod, met gedeelde componenten en een mobiel bruikbare interface. Zodra de frontend draait, voegen we hier de vereiste runtimeversies en de commando’s voor ontwikkeling, controle en de productiebuild toe.
+Gebruik Node.js 22.12 of hoger met npm. CI gebruikt Node.js 22.
 
-Voor de definitieve presentatie gebruiken we bij voorkeur het originele logo als SVG of hoogwaardige PNG, een vrijgegeven brede foto voor de hero en enkele vrijgegeven voorbeeldfoto’s. Geef daarnaast eventuele wijzigingen in de publieke contactgegevens door. In de tussentijd kan de bouw beginnen met het aangeleverde beeldmerk en duidelijk herkenbaar voorbeeldmateriaal.
+```sh
+npm ci
+npm run dev
+```
+
+```sh
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+De demo bouwt naar `build/client`. Serveer aanwezige HTML-bestanden rechtstreeks en gebruik `__spa-fallback.html` voor overige app-routes. Laat `VITE_LISTINGS_API_BASE` leeg voor de demo. De variabele is gereserveerd voor integratietests en productie, bijvoorbeeld met `/api/v1` op dezelfde origin. De productieversie met live aanbod heeft een aparte keuze nodig voor de rendering van de eerste paginaweergave. Zie het [integratieplan](plan.md#integratie-met-aspnet-core).
+
+De demo gebruikt een handmatig nagetekende vectorversie van het aangeleverde logo (`public/images/mike-janssen.svg`) en gegenereerd voorbeeldbeeld. Voor de definitieve presentatie gebruiken we bij voorkeur het originele vectorbestand, een vrijgegeven brede foto voor de hero en vrijgegeven objectfoto’s. Geef eventuele wijzigingen in de publieke contactgegevens door.

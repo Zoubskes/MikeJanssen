@@ -1,0 +1,372 @@
+.guide {
+  background: linear-gradient(120deg, #10243b, #1a3b60);
+  color: #f0f7ff;
+}
+
+.guide h2 {
+  scroll-margin-block-start: calc(var(--site-header-height) + 0.75rem);
+}
+
+.steps {
+  --progress: 0;
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin: 1.8rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.steps[data-stage="2"] {
+  --progress: 0.5;
+}
+
+.steps[data-stage="3"] {
+  --progress: 1;
+}
+
+.steps::before,
+.steps::after {
+  content: "";
+  position: absolute;
+  top: 1.38rem;
+  inset-inline: 16.67%;
+  height: 3px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.steps::before {
+  background: #7f9dbd;
+}
+
+.steps::after {
+  background: #71c8ff;
+  transform: scaleX(var(--progress));
+  transform-origin: left center;
+}
+
+.step {
+  z-index: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  align-items: start;
+  gap: 0.9rem;
+}
+
+.stepCard {
+  width: 100%;
+  height: 100%;
+  padding: clamp(1rem, 3vw, 1.55rem);
+  border: 1px solid #c9ddec;
+  border-radius: var(--radius);
+  background: #f4f9fe;
+  color: var(--color-navy);
+}
+
+.stepNumber {
+  display: grid;
+  place-items: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border: 2px solid #a9cdeb;
+  border-radius: 50%;
+  background: #f4faff;
+  color: var(--color-blue-dark);
+  font-size: 1.1rem;
+  font-weight: 780;
+}
+
+.step[data-state="active"] .stepNumber,
+.step[data-state="passed"] .stepNumber {
+  background: #75caff;
+  color: #10243b;
+  border-color: #75caff;
+}
+
+.step[data-state="active"] .stepNumber {
+  box-shadow: 0 0 0 0.35rem #82bcf065;
+}
+
+.step[data-state="active"] .stepCard {
+  border-color: #96bee3;
+  box-shadow: 0 10px 24px #172f5517;
+}
+
+.steps p {
+  margin: 0.55rem 0 0;
+  color: var(--color-text-muted);
+}
+
+.anchor {
+  scroll-margin-block-start: calc(var(--site-header-height) + 0.75rem);
+}
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: clamp(1.25rem, 5vw, 4rem);
+}
+
+.section p {
+  color: var(--color-text-muted);
+}
+
+.directContact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), max-content));
+  gap: 0.55rem;
+  padding-block-start: 1.1rem;
+  border-top: 1px solid var(--color-line);
+  margin-block-start: 1.4rem;
+}
+
+.directContact h3 {
+  grid-column: 1 / -1;
+  margin-block-end: 0.15rem;
+}
+
+.directContact a {
+  justify-content: flex-start;
+  border-color: #b7cde4;
+}
+
+.directContact svg {
+  width: 1.14rem;
+  height: 1.14rem;
+  flex: none;
+  color: var(--color-blue);
+}
+
+.form {
+  padding: clamp(1rem, 4vw, 1.9rem);
+  border: 1px solid var(--color-line);
+  background: #f7fbff;
+  border-radius: calc(var(--radius) * 1.35);
+  box-shadow: 0 15px 48px #163c6b0d;
+}
+
+.progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+.progress li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  padding-block-end: 0.65rem;
+  border-bottom: 2px solid var(--color-line);
+  font-size: 0.86rem;
+  font-weight: 720;
+  color: var(--color-text-muted);
+}
+
+.progress li span {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #e6eef7;
+  color: var(--color-navy);
+  flex: none;
+}
+
+.progress li[aria-current="step"] {
+  border-color: var(--color-blue);
+  color: var(--color-blue-dark);
+}
+
+.progress li[aria-current="step"] span {
+  background: var(--color-blue);
+  color: white;
+}
+
+.progress li[data-completed="true"] span {
+  background: #d7ecfd;
+  color: var(--color-blue-dark);
+}
+
+.formStep h3,
+.confirmation h3 {
+  font-size: clamp(1.3rem, 2.8vw, 1.65rem);
+}
+
+.hint {
+  margin: 0.35rem 0 0.85rem;
+  font-size: 0.87rem;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 650;
+}
+
+.fields input,
+.fields select,
+.fields textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #aebed0;
+  border-radius: 0.4rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.fields textarea {
+  resize: vertical;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.subject {
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+  border-radius: 0.4rem;
+  background: var(--color-ice);
+  padding: 0.6rem 0.75rem;
+}
+
+.demo {
+  margin: 0.85rem 0;
+  font-size: 0.9rem;
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.review {
+  display: grid;
+  grid-template-columns: minmax(5rem, auto) minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  padding: 0.85rem;
+  background: white;
+  border: 1px solid var(--color-line);
+  border-radius: 0.4rem;
+}
+
+.review dt {
+  color: var(--color-text-muted);
+}
+
+.review dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  white-space: pre-wrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .steps::after {
+    transition: transform 0.68s cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+
+  .stepNumber,
+  .stepCard {
+    transition:
+      background-color 0.28s,
+      border-color 0.28s,
+      box-shadow 0.28s,
+      color 0.28s;
+  }
+
+  .step[data-state="active"] .stepCard {
+    animation: step-reveal 0.56s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  }
+
+  @keyframes step-reveal {
+    from {
+      opacity: 0.4;
+      transform: translateY(16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .formStep {
+    animation: step-in 0.32s ease-out both;
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0.45;
+      transform: translateX(8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+@media (max-width: 46rem) {
+  .section,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .steps::before,
+  .steps::after {
+    top: 1.38rem;
+    bottom: 1.38rem;
+    left: 1.38rem;
+    right: auto;
+    width: 3px;
+    height: auto;
+  }
+
+  .steps::after {
+    transform: scaleY(var(--progress));
+    transform-origin: center top;
+  }
+
+  .step {
+    grid-template: auto / 2.85rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+  }
+}
+
+@media (max-width: 32rem) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .progress li {
+    align-content: start;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
