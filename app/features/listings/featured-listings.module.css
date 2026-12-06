@@ -1,0 +1,16 @@
+.header, .controls { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.4rem; flex-wrap: wrap; }
+.section { min-width: 0; }
+.all { color: var(--color-blue-dark); font-weight: 720; text-underline-offset: .24em; }
+.all span { margin-inline-start: .2rem; }
+.rail { display: grid; position: relative; grid-auto-flow: column; grid-auto-columns: clamp(18rem, 28vw, 39rem); gap: 1rem; width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding: .3rem .28rem .55rem; margin: 1.2rem 0 .45rem; list-style: none; scroll-padding-inline: .28rem; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > li { scroll-snap-align: start; min-width: 0; }
+.arrows { display: flex; gap: .5rem; }
+.arrows button { display: grid; place-items: center; width: 2.85rem; height: 2.85rem; border: 1px solid #c5d6e8; border-radius: 50%; background: white; color: var(--color-blue-dark); font-size: 1.2rem; }
+.arrows button:not(:disabled):hover { background: var(--color-ice); border-color: var(--color-blue); }
+.arrows button:disabled { color: #78889a; opacity: .6; cursor: default; }
+.track { height: 3px; flex: 1; background: var(--color-line); border-radius: 3px; overflow: hidden; }
+.track span { display: block; height: 100%; background: var(--color-blue); }
+@media (prefers-reduced-motion: no-preference) { .rail { scroll-behavior: smooth; } }
+@media (max-width: 62rem) { .rail { grid-auto-columns: 42%; } }
+@media (max-width: 39rem) { .rail { grid-auto-columns: 84%; gap: .75rem; } }

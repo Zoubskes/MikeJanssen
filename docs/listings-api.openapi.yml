@@ -1,0 +1,97 @@
+openapi: 3.1.0
+info:
+  title: Mike Janssen publieke aanbod-API
+  version: 1.0.0
+servers:
+  - url: /api/v1
+paths:
+  /listings:
+    get:
+      operationId: listListings
+      description: >
+        Sorteer op publicatiedatum of op prijs binnen hetzelfde prijstype.
+        Prijsgroepen staan in de volgorde vraagprijs, maandhuur, prijs per vierkante meter per jaar, prijs op aanvraag.
+        Gelijke prijzen sorteren op nieuwste publicatiedatum. Bij gelijke publicatiedata sorteert slug oplopend.
+      parameters:
+        - { in: query, name: category, schema: { $ref: '#/components/schemas/Category' } }
+        - { in: query, name: place, schema: { type: string }, description: Exacte plaatsnaam uit places. }
+        - { in: query, name: offer, schema: { $ref: '#/components/schemas/Offer' } }
+        - { in: query, name: page, schema: { type: integer, minimum: 1, default: 1 } }
+        - { in: query, name: pageSize, schema: { type: integer, minimum: 1, maximum: 100, default: 12 } }
+        - { in: query, name: sort, schema: { type: string, enum: [newest, oldest, price_asc, price_desc], default: newest } }
+      responses:
+        '200':
+          description: Gefilterd aanbod. Bij nul resultaten is items leeg.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total, places]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/Listing' } }
+                  total: { type: integer, minimum: 0, description: Aantal na filters en vóór paginering. }
+                  places:
+                    type: array
+                    description: Plaatsnamen in het volledige publieke aanbod.
+                    items: { type: string }
+        '400': { description: Ongeldige queryparameter. }
+        '503': { description: Aanbod tijdelijk onbeschikbaar. }
+  /listings/{slug}:
+    get:
+      operationId: getListing
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
+      responses:
+        '200':
+          description: Het publieke object.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Listing' }
+        '404': { description: Object bestaat niet of is niet publiek. }
+        '503': { description: Object tijdelijk onbeschikbaar. }
+components:
+  schemas:
+    Category: { type: string, enum: [wonen, bedrijfsmatig, agrarisch] }
+    Offer: { type: string, enum: [koop, huur] }
+    Listing:
+      type: object
+      required: [slug, title, place, category, offer, price, publishedAt, description, features]
+      properties:
+        slug: { type: string, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
+        title: { type: string }
+        place: { type: string }
+        category: { $ref: '#/components/schemas/Category' }
+        offer: { $ref: '#/components/schemas/Offer' }
+        publishedAt: { type: string, format: date-time }
+        description: { type: string }
+        price:
+          oneOf:
+            - type: object
+              required: [kind]
+              properties:
+                kind: { const: on_request }
+            - type: object
+              required: [kind, amount]
+              properties:
+                kind: { enum: [asking, monthly, square_meter_year] }
+                amount: { type: number, minimum: 0, description: Bedrag in euro. }
+        features:
+          type: array
+          items:
+            type: object
+            required: [label, value]
+            properties:
+              label: { type: string }
+              value: { type: string }
+        image:
+          type: object
+          description: Laat dit veld weg wanneer er geen beeld is.
+          required: [src, alt, width, height]
+          properties:
+            src: { type: string, description: HTTPS-URL of pad vanaf de root van de website. }
+            alt: { type: string }
+            width: { type: integer, minimum: 1 }
+            height: { type: integer, minimum: 1 }
