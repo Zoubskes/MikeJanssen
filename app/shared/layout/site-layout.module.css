@@ -192,6 +192,16 @@
   color: #c3d7e9;
 }
 
+.membership {
+  margin-top: 1rem;
+  color: #c3d7e9;
+}
+
+.contactAddress {
+  margin-top: 0.65rem;
+  font-style: normal;
+}
+
 .footerLinks h2 {
   font-size: 1.05rem;
   letter-spacing: 0;

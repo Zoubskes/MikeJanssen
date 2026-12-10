@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { Link } from "react-router";
-import { ScrollReveal } from "../../shared/ui/scroll-reveal";
+import { ScrollReveal } from "../../../shared/ui/scroll-reveal";
 import styles from "./services.module.css";
 
 const services = [

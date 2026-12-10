@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { useSearchParams } from "react-router";
-import { ScrollReveal } from "../../shared/ui/scroll-reveal";
-import { callLink, contactEmail } from "../../shared/layout/contact-settings";
-import { MailIcon, PhoneIcon } from "../../shared/ui/contact-icons";
+import { ScrollReveal } from "../../../shared/ui/scroll-reveal";
+import { callLink, contactEmail, phoneLabel } from "../../../shared/layout/contact-settings";
+import { MailIcon, PhoneIcon } from "../../../shared/ui/contact-icons";
 import { ProcessTimeline } from "./process-timeline";
 import styles from "./inquiry-section.module.css";
 
@@ -12,7 +12,7 @@ const topics = [
   { value: "zoekwensen", label: "Zoekwensen" },
   { value: "wonen", label: "Wonen" },
   { value: "bedrijfsmatig", label: "Bedrijfsruimte" },
-  { value: "agrarisch", label: "Agrarische panden of grond" },
+  { value: "agrarisch", label: "Agrarische objecten of grond" },
   { value: "advies", label: "Advies of taxatie" },
   { value: "beheer", label: "Beheer van een pand" },
   { value: "belegging", label: "Beleggingspanden" },
@@ -56,8 +56,14 @@ export function InquiryPanel({ listing, initialTopic = "" }: {
           {!listing && (
             <aside className={styles.directContact}>
               <h3>Liever direct overleggen?</h3>
-              <a className="button button-outline" href={callLink}><PhoneIcon /> Bel 0418 635 862</a>
-              <a className="button button-outline" href={`mailto:${contactEmail}`}><MailIcon /> Mail Mike</a>
+              <a className="button button-outline" href={callLink}><PhoneIcon /> Bel {phoneLabel}</a>
+              <a className="button button-outline" href={`mailto:${contactEmail}`}>
+                <MailIcon />
+                <span className={styles.mailLabel}>
+                  Mail Mike
+                  <small>{contactEmail}</small>
+                </span>
+              </a>
             </aside>
           )}
         </div>

@@ -26,7 +26,10 @@ test("dienstkeuze werkt door in de aanvraag en contact staat direct naast het fo
   expect(await services.locator("img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await services.getByRole("link", { name: "Vraag een taxatie aan" }).click();
   await expect(page.getByRole("form").getByLabel("Waar gaat uw vraag over?")).toHaveValue("advies");
-  await expect(page.getByRole("link", { name: "Bel 0418 635 862" })).toHaveAttribute("href", "tel:+31418635862");
+  await expect(page.getByRole("link", { name: "Bel (0418) 635862" })).toHaveAttribute("href", "tel:+31418635862");
+  const mail = page.getByRole("link", { name: /Mail Mike\s*info@mikejanssen\.nl/ });
+  await expect(mail).toBeVisible();
+  await expect(mail).toHaveAttribute("href", "mailto:info@mikejanssen.nl");
   const footer = page.getByRole("contentinfo");
   await expect(footer.getByText("Ontwikkeld door ZDMarketing")).toBeVisible();
   await expect(footer.getByRole("link", { name: "Doe een aanvraag" })).toHaveCount(0);

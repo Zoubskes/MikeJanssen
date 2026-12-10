@@ -3,7 +3,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it } from "vitest";
 import { CategoryLinks, ListingGrid } from "./listing-ui";
-import { demoListings } from "./data/demo-listings";
+import { demoListings } from "../data/demo-listings";
 
 afterEach(cleanup);
 

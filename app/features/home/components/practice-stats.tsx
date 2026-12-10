@@ -9,11 +9,11 @@ const stats = [
 ];
 
 export function PracticeStats() {
-  const section = useRef<HTMLElement>(null);
+  const metrics = useRef<HTMLDListElement>(null);
   const [progress, setProgress] = useState(1);
 
   useEffect(() => {
-    const node = section.current;
+    const node = metrics.current;
     if (!node || typeof IntersectionObserver === "undefined") return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reducedMotion.matches) return;
@@ -42,8 +42,8 @@ export function PracticeStats() {
   }, []);
 
   return (
-    <section ref={section} className={styles.band} aria-label="Mike Janssen in cijfers">
-      <dl className={`container ${styles.stats}`}>
+    <section className={styles.band} aria-label="Mike Janssen in cijfers">
+      <dl ref={metrics} className={`container ${styles.stats}`}>
         {stats.map(({ value, suffix, label }) => (
           <div className={styles.metric} key={label}>
             <dt>{label}</dt>

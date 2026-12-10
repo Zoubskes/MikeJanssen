@@ -111,11 +111,6 @@
   }
 }
 
-.categories {
-  background: var(--color-ice);
-  padding-block: 1.15rem;
-}
-
 @media (max-width: 40rem) {
   .hero {
     align-items: end;
