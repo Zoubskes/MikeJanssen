@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { callLink, contactEmail } from "./contact-settings";
+import { callLink, contactAddress, contactEmail, mobileLabel, mobileLink, phoneLabel } from "./contact-settings";
 import { MailIcon, PhoneIcon } from "../ui/contact-icons";
+import { VastgoedNedMembership } from "../ui/vastgoedned-membership";
 import styles from "./site-layout.module.css";
 
 export function ContactActions({ subject }: { subject?: string }) {
@@ -56,7 +57,7 @@ export function SiteFooter({ categoryLinks }: { categoryLinks: { href: string; l
       <div className={`container ${styles.footerGrid}`}>
         <div className={styles.footerBrand}>
           <div className={styles.logoTile}><Logo /></div>
-          <p>Uw makelaar voor woningen, bedrijfsruimten en agrarische panden.</p>
+          <p>Uw makelaar voor woningen, bedrijfsruimten en agrarische objecten.</p>
         </div>
         <nav className={styles.footerLinks} aria-label="Aanbod in de voettekst">
           <h2>Aanbod</h2>
@@ -74,10 +75,16 @@ export function SiteFooter({ categoryLinks }: { categoryLinks: { href: string; l
         </nav>
         <div className={styles.footerLinks}>
           <h2>Contact</h2>
+          <address className={styles.contactAddress}>
+            {contactAddress.street}<br />
+            {contactAddress.locality}
+          </address>
           <ul>
             <li><a href={`mailto:${contactEmail}`}>{contactEmail}</a></li>
-            <li><a href={callLink}>0418 635 862</a></li>
+            <li>Telefoon <a href={callLink}>{phoneLabel}</a></li>
+            <li>Mobiel <a href={mobileLink}>{mobileLabel}</a></li>
           </ul>
+          <VastgoedNedMembership className={styles.membership} />
         </div>
       </div>
       <div className={`container ${styles.footerBottom}`}><span>© Mike Janssen</span><span>Ontwikkeld door <strong>ZDMarketing</strong></span></div>

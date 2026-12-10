@@ -1,6 +1,6 @@
 export const categories = [
-  { value: "wonen", label: "Wonen" },
   { value: "bedrijfsmatig", label: "Bedrijfsmatig" },
+  { value: "wonen", label: "Wonen" },
   { value: "agrarisch", label: "Agrarisch" },
 ] as const;
 

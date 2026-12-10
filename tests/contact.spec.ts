@@ -56,11 +56,27 @@ test("cijfers tellen op bij scrollen, terwijl de footer bereikbaar blijft", asyn
   await expect(footer.getByRole("link", { name: "Agrarisch" })).toHaveAttribute("href", "/aanbod?categorie=agrarisch");
 });
 
+test("de footer toont het adres, beide telefoonnummers en het lidmaatschap", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.locator("address")).toContainText("Oude Weistraat 4");
+  await expect(footer.locator("address")).toContainText("5334 LL Velddriel");
+  await expect(footer.getByRole("link", { name: "(0418) 635862" })).toHaveAttribute("href", "tel:+31418635862");
+  await expect(footer.getByRole("link", { name: "06 54338008" })).toHaveAttribute("href", "tel:+31654338008");
+  await expect(footer.getByText("Lid van Vastgoed Nederland")).toBeVisible();
+  const logo = footer.locator('img[src="/images/vastgoedned.png"]');
+  await logo.scrollIntoViewIfNeeded();
+  await expect(logo).toHaveJSProperty("naturalWidth", 1773);
+  const categories = page.getByRole("navigation", { name: "Categorieën in het aanbod" });
+  await expect(categories.getByRole("link")).toHaveText(["Bedrijfsmatig", "Wonen", "Agrarisch"]);
+});
+
 test("minder beweging toont direct de eindcijfers", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const stats = page.getByRole("region", { name: "Mike Janssen in cijfers" });
   await stats.scrollIntoViewIfNeeded();
+  await expect(stats.locator("dt")).toHaveCount(4);
   const expectedValue = await stats.locator("dd span:not([aria-hidden])").first().textContent();
   expect(expectedValue).toMatch(/^[1-9]\d*\+$/);
   await expect(stats.locator("dd [aria-hidden=true]").first()).toHaveText(expectedValue!);

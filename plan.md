@@ -1,11 +1,11 @@
-# Bouwplan voor de frontenddemo
+# Projectplan voor de website
 
 ## Doel en scope
 
-Mike kan de nieuwe website op desktop en mobiel doorlopen. De demo begint met het gekozen rivierontwerp, maakt wonen, bedrijfsmatig en agrarisch vastgoed direct vindbaar en ondersteunt de route van aanbod naar objectdetail en contact.
+De frontenddemo is beschikbaar op desktop en mobiel. De demo begint met het gekozen rivierontwerp, maakt wonen, bedrijfsmatig en agrarisch vastgoed direct vindbaar en ondersteunt de route van aanbod naar objectdetail en contact.
 
-- De homepage toont het bestaande logo, een brede hero, drie categorieën, een selectie objecten en de diensten Beheer, Taxatie en Beleggingspanden. Het contactblok gebruikt e-mail en telefoon. Het thuisadres en het kantoorblok vervallen.
-- De compacte header toont **Vastgoedaanbod**, **Mail ons** en **Bel ons**. Het logo brengt bezoekers naar home. **Vastgoedaanbod** blijft ook op mobiel direct zichtbaar en krijgt op aanbodroutes een herkenbare actieve staat.
+- De homepage toont het bestaande logo, een brede hero, drie categorieën, een selectie objecten en de diensten Beheer, Taxatie en Beleggingspanden. De footer toont het bevestigde contactadres, e-mail, vaste en mobiele telefoon en het lidmaatschap van Vastgoed Nederland.
+- De compacte header toont **Bekijk aanbod**, **Mail ons** en **Bel ons**. Het logo brengt bezoekers naar home. **Vastgoedaanbod** blijft ook op mobiel direct zichtbaar en krijgt op aanbodroutes een herkenbare actieve staat.
 - **Hoe werkt het?** licht de aanvraagprocedure toe. Het aanvraagformulier is bereikbaar vanaf home en objectdetail. In de demo valideert de browser de invoer lokaal. De publieke site krijgt een telefoonknop en een configureerbare WhatsApp Business-knop. Subtiele scrollanimaties respecteren de voorkeur voor minder beweging.
 - De demo draait zelfstandig met statische voorbeeldobjecten en voorbeeldmedia. ASP.NET Core is de gekozen backend voor productie. In deze fase bouwen en testen we de frontendgrens voor die aansluiting. De backend, database en live publicatie via Kolibri of Funda worden in de vervolgfase gerealiseerd.
 
@@ -14,14 +14,16 @@ Mike kan de nieuwe website op desktop en mobiel doorlopen. De demo begint met he
 | Route | Gedrag |
 | --- | --- |
 | `/` | **Bekijk het aanbod** en **Vastgoedaanbod** openen het volledige overzicht. De drie categorieknoppen sturen de bezoeker rechtstreeks naar de bijpassende selectie. |
-| `/aanbod` | Toont het volledige aanbod of een selectie. Filters voor categorie, plaats en koop of huur zijn combineerbaar. Sorteer op publicatiedatum of op prijs binnen hetzelfde prijstype. Nieuwste staat standaard bovenaan. Toon het aantal resultaten en geef bij nul resultaten een mogelijkheid om filters te wissen. |
-| `/aanbod/:slug` | Toont beelden, prijs, status, kenmerken en contactacties voor het geselecteerde object. Een onbekende slug krijgt een 404-weergave met een link naar het aanbod. |
+| `/aanbod` | Toont het volledige aanbod of een selectie. Filters voor categorie, plaats en koop of huur werken direct en zijn combineerbaar. Onderaan opent **Geef uw wensen door** het aanvraagformulier met het onderwerp **Zoekwensen**. Sorteer op publicatiedatum of op prijs binnen hetzelfde prijstype. Nieuwste staat standaard bovenaan. Toon het aantal resultaten en geef bij nul resultaten een mogelijkheid om filters te wissen. |
+| `/aanbod/:slug` | Toont beelden, prijs, status, kenmerken en contactacties voor het geselecteerde pand. Het aanvraagformulier toont de naam van het pand en neemt de unieke referentie over uit de geladen advertentie. Een onbekende slug krijgt een 404-weergave met een link naar het aanbod. |
 
 De URL is de bron van waarheid voor actieve filters en sortering. Gebruik bijvoorbeeld `/aanbod?categorie=agrarisch`. Een gedeelde link, herladen en de terugknop leveren dezelfde selectie op. Onbekende filterwaarden vallen veilig terug op ondersteunde waarden. De categorie **Alles** verschijnt op de aanbodpagina.
 
 ## React-architectuur
 
-We kiezen React met strikte TypeScript-instellingen en React Router in framework mode op Vite. Route modules houden routing, metadata en data-invoer bij elkaar en geven routegewijze code splitting. De demo levert statische, vooraf gerenderde routepagina’s op. De eerste build verifieert direct openen en herladen van `/aanbod` en de bekende objectroutes op statische hosting. [React Router pre-rendering](https://reactrouter.com/how-to/pre-rendering)
+De ontwikkelafspraken voor deze architectuur staan in [conventions.md](conventions.md).
+
+We kiezen React met strikte TypeScript-instellingen en React Router in framework mode op Vite. Route modules houden routing, metadata en data-invoer bij elkaar en geven routegewijze code splitting. De demo levert statische, vooraf gerenderde routepagina’s op. De browsertests verifiëren direct openen en herladen van `/aanbod` en de bekende objectroutes op statische hosting. [React Router pre-rendering](https://reactrouter.com/how-to/pre-rendering)
 
 ```text
 app/
@@ -29,8 +31,12 @@ app/
   routes.ts             Declaratieve routeconfiguratie
   routes/               Dunne route modules voor home, aanbod en objectdetail
   features/
-    home/               Hero, categorie-ingangen en dienstverlening
-    listings/           Objectmodel, kaarten, filters en selectie
+    home/
+      components/       Hero, categorie-ingangen en dienstverlening
+    inquiry/
+      components/       Aanvraagformulier en stappenplan
+    listings/
+      components/       Overzicht, filters, resultaten, detail en kaarten
       data/             Datacontract, demo-adapter en tests voor de HTTP-grens
   shared/
     ui/                 Algemene knoppen, links, velden en layoutprimitieven
@@ -50,7 +56,7 @@ app/
 - **Meetwaarden.** Controleer in de demo op mobiel LCP en CLS als labmeting. Gebruik voor productie de richtwaarden LCP ≤ 2,5 s, INP ≤ 200 ms en CLS ≤ 0,1 op het 75e percentiel van echte bezoeken. Registreer voor de demo de mobiele meetconfiguratie en de JS- en beeldgrootte per route als basis voor latere wijzigingen. [Core Web Vitals](https://web.dev/articles/vitals)
 - **Toegankelijk en mobiel.** Ontwerp vanaf 320 px en controleer ook tablet en desktop. Richt op WCAG 2.2 AA met toetsenbordbediening, zichtbare focus, voldoende kleurcontrast, logische koppen, bruikbare tikdoelen en begrijpelijke labels en lege staten. Controleer focus en scrollgedrag bij navigatie.
 - **Consistent en verifieerbaar.** Gebruik een lockfile, TypeScript strict, linting en een reproduceerbare productiebuild. De teststrategie hieronder bepaalt welke controles een wijziging moet doorstaan.
-- **Vindbaarheid en privacy.** Geef routes eigen titels en beschrijvingen. Houd het thuisadres uit voorbeelddata, tekst, metadata en beeldbeschrijvingen. Houd een gedeelde demo met fictief aanbod buiten zoekindexen. Bereid productie-URL’s en redirects vanaf bestaande WordPress-objectpagina’s voor bij de overgang.
+- **Vindbaarheid en privacy.** Geef routes eigen titels en beschrijvingen. Gebruik alleen de door Mike bevestigde publieke contactgegevens. Houd een gedeelde demo met fictief aanbod buiten zoekindexen. Bereid productie-URL’s en redirects vanaf bestaande WordPress-objectpagina’s voor bij de overgang.
 
 ## Integratie met ASP.NET Core
 
@@ -70,7 +76,11 @@ app/
 
 CI voert typecheck, lint, unit-, component- en datagrenstests, build en de Playwright-controles uit. Verifieer daarnaast toetsenbordbediening, focus na navigatie en de mobiele labmetingen. Een demo-oplevering vereist geslaagde controles.
 
-## Bouwvolgorde
+## Gerealiseerde frontend
+
+De demo omvat de homepage, het aanbod en de advertentiedetails. De routebestanden combineren featurecomponenten voor onder meer de hero, filters, resultaten, advertentiedetails en zoekwensen. De demo- en HTTP-adapter delen het aanbodcontract. Het aanvraagformulier valideert lokaal.
+
+## Bouwvolgorde van de demo
 
 1. **Fundament.** Initialiseer de frontend en de testomgeving. Leg runtimeversie, commando’s, routes, TypeScript, linting en productiebuild vast. Voeg de eerste tokens, gedeelde layout en een browsertest voor de basisroutes toe.
 2. **Eerste werkende bezoekersroute.** Bouw de homepage en maak **Vastgoedaanbod**, **Bekijk het aanbod** en de categorieknoppen functioneel. Leg het eerste API-contract vast en bouw de demo-adapter en HTTP-adapter met ieder gerichte tests. Gebruik één representatief voorbeeldobject per categorie.
@@ -83,7 +93,7 @@ De demo is klaar wanneer Mike beide hoofdpagina’s en een objectdetail op mobie
 
 - Origineel logo als SVG of scherpe PNG indien beschikbaar. De aangeleverde versie volstaat voor de eerste uitwerking.
 - Een brede foto uit de regio die we mogen gebruiken voor de hero, plus enkele vrijgegeven objectfoto’s als Mike eigen beeld wil. Voor de eerste build werken we met voorbeeldmateriaal.
-- Publieke contactgegevens alleen controleren als ze afwijken van `info@mikejanssen.nl` en `0418 635862`. De presentatie toont geen thuisadres.
+- De footer gebruikt de bevestigde contactgegevens uit `app/shared/layout/contact-settings.ts`.
 
 ## Vervolg naar productie
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { ListingCard, ListingGrid } from "./listing-ui";
-import type { Listing } from "./model";
+import type { Listing } from "../model";
 import styles from "./featured-listings.module.css";
 
 export function FeaturedListings({ items }: { items: Listing[] }) {

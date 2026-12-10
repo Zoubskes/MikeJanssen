@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router";
-import { categories, formatPrice } from "./model";
-import type { Category, Listing } from "./model";
+import { categories, formatPrice } from "../model";
+import type { Category, Listing } from "../model";
 import styles from "./listings.module.css";
 
 const categoryPaths: Record<Category, string> = {

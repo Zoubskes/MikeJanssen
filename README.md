@@ -4,12 +4,12 @@ De nieuwe publieke website voor Mike Janssen begint met een React-demo. De homep
 
 ## Status
 
-De eerste frontendversie gebruikt React, TypeScript, React Router en Vite. De scope en technische keuzes staan in [plan.md](plan.md).
+De frontenddemo gebruikt React, TypeScript, React Router en Vite. Routebestanden laden gegevens en combineren componenten uit `app/features/<feature>/components/`. CSS Modules verzorgen lokale stijlen. Lees [plan.md](plan.md) voor de roadmap en [conventions.md](conventions.md) voor de ontwikkelafspraken.
 
 ## Wat de demo laat zien
 
-- **Home (`/`)** toont het rivierpanorama, de vastgoedcategorieën, een schermbrede carrousel, dienstverlening, **Hoe werkt het?** en een aanvraagformulier. De vaste navigatie toont op desktop de foto onscherp achter de balk en wordt wit bij scrollen. Op mobiel staat alleen **Aanbod** naast het logo. Het originele logo linkt naar home. Kies een dienst om beeld en uitleg te wisselen en het aanvraagformulier met het bijbehorende onderwerp te openen.
-- **Aanbod (`/aanbod`)** toont het volledige voorbeeldaanbod. Bezoekers kunnen filteren op categorie, plaats en koop of huur. Sortering op publicatiedatum of prijs blijft bewaard in de URL. Prijzen worden binnen hetzelfde prijstype vergeleken. Een categorieknop op de homepage opent de aanbodpagina met die categorie geselecteerd.
+- **Home (`/`)** toont het rivierpanorama, de vastgoedcategorieën, een schermbrede carrousel, dienstverlening, **Hoe werkt het?** en een aanvraagformulier. De vaste navigatie toont op desktop de foto onscherp achter de balk en wordt wit bij scrollen. Op mobiel staat alleen **Aanbod** naast het logo. Het nagetekende SVG-logo linkt naar home. Kies een dienst om beeld en uitleg te wisselen en het aanvraagformulier met het bijbehorende onderwerp te openen.
+- **Aanbod (`/aanbod`)** toont het volledige voorbeeldaanbod. Bezoekers kunnen filteren op categorie, plaats en koop of huur. Filter- en sorteerkeuzes werken direct en blijven bewaard in de URL. Sorteer op publicatiedatum of prijs. Prijzen worden binnen hetzelfde prijstype vergeleken. Een categorieknop op de homepage opent de aanbodpagina met die categorie geselecteerd. Onderaan leidt **Geef uw wensen door** naar het formulier met **Zoekwensen** geselecteerd.
 - **Advertentie (`/aanbod/:slug`)** toont fotografie, kenmerken, contactacties en een aanvraagformulier op dezelfde pagina. **Doe een aanvraag** springt naar het formulier. De advertentiereferentie komt uit de geladen advertentie. Bij aansluiting van ASP.NET Core kan die referentie worden meegestuurd en door de API aan de advertentie worden gekoppeld.
 
 Het formulier heeft drie stappen. Bezoekers beschrijven hun vraag, vullen hun contactgegevens in en controleren hun aanvraag. Direct bellen of mailen kan naast het formulier. De demo valideert lokaal. De stappen in **Hoe werkt het?** verschijnen bij scrollen en de cijferbalk telt op zodra die in beeld komt. Bij minder beweging blijven de stappen stil en zijn de eindwaarden direct zichtbaar. Laat feitelijke praktijkcijfers vóór lancering door Mike bevestigen.

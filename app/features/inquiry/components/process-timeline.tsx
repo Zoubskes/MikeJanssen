@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./inquiry-section.module.css";
 
 const steps = [
-  { title: "Vertel wat u zoekt", description: "Gaat het om een woning, bedrijfsruimte of agrarisch pand? Vertel kort waarmee Mike u kan helpen." },
+  { title: "Vertel wat u zoekt", description: "Gaat het om een woning, bedrijfsruimte of agrarisch object? Vertel kort waarmee Mike u kan helpen." },
   { title: "We nemen contact op", description: "Mike bespreekt uw wensen en vertelt wat hij voor u kan betekenen." },
   { title: "Samen bepalen we het vervolg", description: "Afhankelijk van uw vraag maken we bijvoorbeeld een afspraak, plannen we een bezichtiging of spreken we advies af." },
 ];
