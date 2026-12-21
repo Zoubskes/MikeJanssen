@@ -2,7 +2,14 @@
 
 Deze afspraken gelden voor ontwikkelaars en AI-assistenten in deze repository.
 
-## Architectuur en componenten
+## Laravel/Inertia-app
+
+- Volg voor `website/` de [systeemgrenzen](docs/architecture/index.md) en [afspraken over Inertia-paginaprops](docs/architecture/inertia.md). Houd publieke gegevensselectie en validatie in Laravel.
+- Gebruik voor de publieke UI [Mantine en de ontwerpafspraken](docs/design/index.md). Houd de TypeScript-pagina dun en plaats herbruikbare componenten bij hun feature.
+- Gebruik Engelse domeintermen in code en tests en behoud Nederlandse bezoekerstekst en URL’s. Controleer naamgeving en tests bij de [review](docs/development/workflow.md).
+- Houd Kolibri-toegang, geheimen en de verwerking van aanvragen server-side in Laravel. Behandel `VITE_*` als publieke configuratie.
+
+## Architectuur en componenten van de React-demo
 
 - Houd routebestanden in `app/routes` dun. Gebruik ze voor metadata, loaders, routeparameters en de compositie van paginaonderdelen. Plaats de markup, lokale stijlen en interactie van die onderdelen bij de feature.
 - Plaats React-componenten in `app/features/<feature>/components/`. Zet bijbehorende CSS Modules en componenttests in diezelfde map. Importeer componenten via hun eigen bestand.
@@ -21,7 +28,6 @@ Deze afspraken gelden voor ontwikkelaars en AI-assistenten in deze repository.
 
 - Gebruik de URL als bron voor categorie, plaats, koop of huur, sortering en pagina. Behoud deelbare links, herladen, teruggaan en lege resultaten bij wijzigingen.
 - Gebruik `ListingsSource` voor demo- en HTTP-data. Wijzig bij een contractwijziging ook de adaptertests en [het OpenAPI-contract](docs/listings-api.openapi.yml).
-- Houd Kolibri-toegang, geheimen en toekomstige verwerking van aanvragen in ASP.NET Core. Behandel `VITE_*` als publieke configuratie.
 - Gebruik tijdens de demo fictief aanbod. Houd de demo-aanvragen lokaal. Haal de referentie van een pand uit de geladen advertentie.
 
 ## Wijzigingen controleren
@@ -29,4 +35,4 @@ Deze afspraken gelden voor ontwikkelaars en AI-assistenten in deze repository.
 - Beperk wijzigingen tot de opdracht en behoud werk dat al in de werkmap staat. Maak architectuurkeuzes en aannames zichtbaar in de oplevering.
 - Gebruik Vitest voor domeinlogica en adapters, React Testing Library voor componentgedrag en Playwright voor bezoekersroutes op desktop en mobiel.
 - Reproduceer regressies via de normale bezoekersroute en voeg waar nodig een gerichte test toe. Controleer typecheck, lint, tests en productiebuild zoals beschreven in [README.md](README.md).
-- Werk documentatie bij als routes, configuratie, API-contract of ontwikkelworkflow wijzigen. Vermeld welke controles zijn uitgevoerd.
+- Werk documentatie bij als routes, configuratie, datacontract of ontwikkelworkflow wijzigen. Vermeld welke controles zijn uitgevoerd. [Documentatie beheren](docs/development/documentation.md)
