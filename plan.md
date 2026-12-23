@@ -1,5 +1,7 @@
 # Projectplan voor de website
 
+De [technische documentatie](docs/index.md) bevat de uitgewerkte architectuurbesluiten, gebruiksscenario’s en handleidingen. Dit plan bewaart de scope en bouwvolgorde.
+
 ## Doel en scope
 
 De frontenddemo is beschikbaar op desktop en mobiel. De demo begint met het gekozen rivierontwerp, maakt wonen, bedrijfsmatig en agrarisch vastgoed direct vindbaar en ondersteunt de route van aanbod naar objectdetail en contact.
@@ -69,7 +71,7 @@ We bouwen één Laravel-app met React, TypeScript en Inertia, verdeeld in aanbod
 | Webroutes en controllers | Benoemde Laravel-routes verbinden de publieke URL’s met hun controllers. De controller coördineert de query of schrijfoperatie en levert een Inertia-response of redirect. |
 | Aanbod en opslag | Eloquent leest het gepubliceerde aanbod. De database bewaakt unieke slugs en relaties. Een aanbodquery bepaalt zichtbaarheid, filters, sortering en paginering. Introduceer een gedeelde query of actie zodra dezelfde regel op meerdere plekken nodig is of de controller er moeilijk leesbaar door wordt. |
 | Grens tussen Laravel en React | Geef via `Inertia::render()` expliciet geselecteerde publieke velden door. Typeer de props in React per pagina. Het beknopte overzicht en het detail kunnen verschillende props krijgen. De website gebruikt Inertia-paginaprops als contract. Een aparte REST-API hoort bij een concrete externe afnemer. Gebruik voor de aanbodvelden en het gedrag het [bestaande OpenAPI-contract](docs/listings-api.openapi.yml) als referentie. |
-| React | Pagina’s in `resources/js/pages` combineren componenten en verwerken paginaprops. Hergebruik de kaartcomponenten, CSS Modules en de bestaande publieke layout. Vervang React Router-afhankelijkheden gericht door Inertia-navigatie. React bewaart lokale interactie zoals een open filterpaneel. |
+| React | Pagina’s in `resources/js/pages` combineren componenten en verwerken paginaprops. Gebruik Mantine voor nieuwe publieke UI-elementen zoals filters, formuliervelden en knoppen. Leg gedeelde kleuren en typografie vast in het publieke Mantine-thema. Hergebruik de bestaande kaartcomponenten, CSS Modules en layout voor de vormgeving van de site. Vervang React Router-afhankelijkheden gericht door Inertia-navigatie. [Mantine met Vite](https://mantine.dev/guides/vite/) |
 | Aanvragen | Inertia `useForm` verstuurt het formulier naar een POST-route. Een Form Request valideert de invoer. Laravel zoekt de pandreferentie op, slaat de aanvraag op en stuurt een redirect terug. React toont veldfouten en bevestigt een geslaagde aanvraag. |
 | Kolibri | Een geplande servertaak verwerkt de externe feed. Publieke pagina’s lezen het laatst succesvol verwerkte aanbod uit de eigen database. Geheimen blijven server-side. |
 
