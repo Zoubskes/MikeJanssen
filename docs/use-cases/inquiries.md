@@ -1,0 +1,22 @@
+# Een aanvraag versturen
+
+**Status** · De demo valideert lokaal. De verwerking in Laravel is gepland.
+
+Een bezoeker kan vanaf home of een panddetail een aanvraag doen. Begin met een klein formulier dat de volledige keten bewijst. Neem daarna de drie bestaande stappen over voor vraag, contactgegevens en controle.
+
+## Verloop
+
+1. De bezoeker vult de aanvraag in en verstuurt via Inertia.
+2. Laravel valideert de velden via een Form Request. Koppel een aanvraag aan een pand uitsluitend wanneer de ingestuurde referentie naar een geldig publiek pand verwijst.
+3. Bij een veldfout blijven corrigeerbare invoer en foutmelding zichtbaar. Bij een geslaagde opslag toont de site een bevestiging.
+4. Herhaalde verzending moet dezelfde aanvraag kunnen herkennen. Leg de gekozen bescherming vast vóór verwerking van echte gegevens. Een uitgeschakelde knop tijdens verzending helpt de gebruiker. De server bewaakt het resultaat.
+
+## Acceptatie
+
+- Een ongeldig e-mailadres wordt als veldfout getoond en levert geen record op.
+- Een algemene aanvraag kan zonder pandreferentie worden opgeslagen.
+- Een ongeldige of niet-publieke pandreferentie wordt afgewezen.
+- Eenzelfde verzending tijdens een retry resulteert in één aanvraag.
+- De interface toont alleen succes wanneer de aanvraag is opgeslagen. Toekomstige notificaties krijgen hun eigen foutafhandeling.
+
+Toegang, bewaartermijn en afhandeling door de makelaar worden vóór gebruik met echte aanvragen afgesproken. [Privacy en gegevens](../operations/privacy.md)
