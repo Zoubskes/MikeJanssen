@@ -9,7 +9,7 @@ De doelarchitectuur is één Laravel-webapplicatie met React, TypeScript en Iner
 | Bezoeker | Bekijkt en filtert publiek aanbod, opent een pand en kan contact opnemen. |
 | Laravel | Levert de publieke routes, selecteert gegevens, valideert invoer en verwerkt aanvragen. |
 | Inertia en React | Tonen de gekozen pagina en props. Inertia verzorgt de interne navigatie en geeft het antwoord op een formulier door aan React. |
-| Database | Bewaart het eigen aanbod en later de aanvragen. SQLite is gekozen voor lokaal ontwikkelen. |
+| Database | Bewaart het eigen aanbod en later de aanvragen. We gebruiken [SQLite lokaal en PostgreSQL in productie](./decisions/0004-postgresql-production.md). |
 | Kolibri SiteLink | Levert aanbod aan de import. De Laravel-app leest voor bezoekers uit de eigen database. |
 | Funda | Een externe bestemming. Een pand kan ernaar linken zodra de juiste openbare URL beschikbaar is. |
 
