@@ -38,6 +38,10 @@ export default function ListingsIndex({
     listings,
     activeCategory,
 }: ListingIndexProps) {
+    const emptyMessage =
+        activeCategory === null
+            ? 'Er is momenteel geen vastgoedaanbod.'
+            : 'Er zijn momenteel geen panden in deze categorie.';
     return (
         <Container component="main" py="xl">
             <Head title={title} />
