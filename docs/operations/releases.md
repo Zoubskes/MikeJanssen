@@ -1,13 +1,13 @@
 # Uitrol en herstel
 
-**Status** · Productierunbook in voorbereiding. De hosting, productie-engine, monitoring en uitvoerende rollen worden voor de eerste website-release vastgesteld.
+**Status** · Productierunbook in voorbereiding. PostgreSQL is gekozen voor productie. De hosting, monitoring en uitvoerende rollen worden voor de eerste website-release vastgesteld. [Databasebesluit](../architecture/decisions/0004-postgresql-production.md)
 
 ## Vóór de uitrol
 
 | Controle | Bewijs |
 | --- | --- |
 | Build en configuratie | PHP- en frontendafhankelijkheden komen uit de lockfiles. De productie-assets zijn gebouwd en de beoogde omgevingsvariabelen zijn vastgesteld. |
-| Database | Migraties op een lege en representatieve database zijn gecontroleerd. De vorige applicatieversie kan tijdens uitrol de gewijzigde schema’s gebruiken, of de uitrol heeft een expliciet onderhoudsvenster en herstelplan. |
+| Database | Controleer migrations tegen een lege en een representatieve PostgreSQL-database en draai de databasegevoelige tests. De vorige applicatieversie kan tijdens uitrol het gewijzigde schema gebruiken, of de uitrol heeft een expliciet onderhoudsvenster en herstelplan. |
 | Publieke routes | Bekende URL’s en WordPress-redirects werken. Fictief aanbod komt niet in de publieke index. |
 | Metadata en rendering | Controleer echte objectlinks met een direct HTTP-verzoek. Leg vast of titel, metadata en inhoud van aanbod in de eerste HTML staan en hoe Inertia SSR wordt beheerd als het aanstaat. |
 | Herstel | De vorige release is identificeerbaar. Er is een geteste back-up en een herstelroute voor databasewijzigingen die niet veilig terug te draaien zijn. |

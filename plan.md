@@ -9,7 +9,7 @@ De frontenddemo is beschikbaar op desktop en mobiel. De demo begint met het geko
 - De homepage toont het bestaande logo, een brede hero, drie categorieën, een selectie objecten en de diensten Beheer, Taxatie en Beleggingspanden. De footer toont het bevestigde contactadres, e-mail, vaste en mobiele telefoon en het lidmaatschap van Vastgoed Nederland.
 - De compacte header toont **Bekijk aanbod**, **Mail ons** en **Bel ons**. Het logo brengt bezoekers naar home. **Vastgoedaanbod** blijft ook op mobiel direct zichtbaar en krijgt op aanbodroutes een herkenbare actieve staat.
 - **Hoe werkt het?** licht de aanvraagprocedure toe. Het aanvraagformulier is bereikbaar vanaf home en objectdetail. In de demo valideert de browser de invoer lokaal. De publieke site krijgt een telefoonknop en een configureerbare WhatsApp Business-knop. Subtiele scrollanimaties respecteren de voorkeur voor minder beweging.
-- De huidige demo draait zelfstandig met fictief aanbod. De volgende fase brengt de website naar één Laravel-app met React, TypeScript en Inertia. We beginnen lokaal met SQLite en gebruiken dit project als voorbereiding op het assessment van 29 december.
+- De huidige demo draait zelfstandig met fictief aanbod. De volgende fase brengt de website naar één Laravel-app met React, TypeScript en Inertia. We beginnen lokaal met SQLite en gebruiken dit project als voorbereiding op het assessment van 29 december. Voor productie gebruiken we PostgreSQL. [Databasebesluit](docs/architecture/decisions/0004-postgresql-production.md)
 
 ## Routes en gedrag
 
@@ -145,7 +145,7 @@ Jij schrijft de applicatiecode. Per stap krijg je de codevoorbeelden en uitleg i
 | Backend | Laravel-featuretests | Inertia-pagina en props, URL-filters, sortering, paginering, leeg aanbod, onbekende slug en formulierverwerking met geldige en ongeldige invoer. |
 | End-to-end | Playwright tegen de draaiende applicatie met productie-assets | Home → alle aanbod, homepagecategorie → gefilterd aanbod, filters wissen, herladen, terug navigeren, objectdetail en formulier. Voer de belangrijkste route ook op een mobiele viewport uit. |
 
-Neem bij de migratie migrations op een lege testdatabase, PHP-linting, PHP-analyse, TypeScript-check, frontendtests, Laravel-featuretests, de build en Playwright op in CI. Draai databasegevoelige tests ook tegen de beoogde productiedatabase vóór uitrol. Verifieer daarnaast toetsenbordbediening, focus na navigatie en de mobiele labmetingen.
+Neem bij de migratie migrations op een lege testdatabase, PHP-linting, PHP-analyse, TypeScript-check, frontendtests, Laravel-featuretests, de build en Playwright op in CI. Draai de migrations en databasegevoelige tests ook tegen PostgreSQL vóór uitrol. Verifieer daarnaast toetsenbordbediening, focus na navigatie en de mobiele labmetingen.
 
 ## Gerealiseerde frontend
 
