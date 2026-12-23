@@ -136,8 +136,8 @@
     * {
         @apply border-border outline-ring/50;
     }
+}
 
-    body {
-        @apply bg-background text-foreground;
-    }
+body {
+    @apply bg-background leading-normal text-foreground;
 }
