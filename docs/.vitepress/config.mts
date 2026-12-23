@@ -45,7 +45,9 @@ export default defineConfig({
         items: [
           { text: 'Lokaal starten', link: '/development/' },
           { text: 'Werkwijze en code-review', link: '/development/workflow' },
-          { text: 'Testen en CI', link: '/development/testing' },
+          { text: 'Laravel en gegevensverwerking', link: '/development/laravel-inertia-standards' },
+          { text: 'React en Inertia', link: '/development/react-inertia-standards' },
+          { text: 'Tests, review en CI', link: '/development/testing' },
           { text: 'Documentatie beheren', link: '/development/documentation' },
         ],
       },

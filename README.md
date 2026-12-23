@@ -46,4 +46,4 @@ De demo gebruikt een handmatig nagetekende vectorversie van het aangeleverde log
 
 ## Laravel en documentatiesite
 
-Volg [lokaal ontwikkelen](docs/development/index.md) voor Laravel. De documentatiesite heeft een eigen installatie en publicatieworkflow. [Documentatie beheren](docs/development/documentation.md)
+Begin bij de [ontwikkelconventies](conventions.md) voordat je code wijzigt en volg [lokaal ontwikkelen](docs/development/index.md) voor Laravel. De documentatiesite heeft een eigen installatie en publicatieworkflow. [Documentatie beheren](docs/development/documentation.md)

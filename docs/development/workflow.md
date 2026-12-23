@@ -2,6 +2,8 @@
 
 Wijzig één bezoekersscenario per keer. Leg vast wat de gebruiker moet kunnen doen, wat als bewijs telt en welk gedrag van de demo behouden moet blijven.
 
+Begin bij de [ontwikkelconventies](https://github.com/Zoubskes/MikeJanssen/blob/main/conventions.md). Daar vind je de standaarden voor Laravel, React/Inertia en de review die bij de wijziging hoort.
+
 ## Van vraag naar wijziging
 
 | Moment | Vastleggen |
@@ -11,12 +13,6 @@ Wijzig één bezoekersscenario per keer. Leg vast wat de gebruiker moet kunnen d
 | Tijdens implementatie | Gericht verschil in code, fixtures en tests. Houd tijdelijke ontwerpen als ontwerp herkenbaar. |
 | In de review | Gedrag, correcte gegevensgrenzen, gebruik op mobiel en toetsenbord en uitgevoerde controles. |
 | Bij afronding | Werk de bijbehorende use case en projectstatus bij voor wijzigingen die werkelijk zijn ingevoerd. |
-
-## Naamgeving
-
-- Gebruik dezelfde Engelse domeintermen in modellen, queries, componenten en tests. Een publieke URL mag Nederlands zijn. Gebruik bijvoorbeeld `Listing`, `listings.index` en `/aanbod`.
-- Benoem wat een klasse of methode doet. Een query voor gepubliceerde panden verdient een naam die die selectie laat zien. Gebruik een generieke map als `utils` alleen voor daadwerkelijk algemene routines.
-- Houd routebeschrijvingen en props leesbaar voor ontwikkelaars die de feature voor het eerst openen. Gebruik een specifieke naam voor de externe Kolibri-identificatie en de publieke slug.
 
 ## Kleine commits
 

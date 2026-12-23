@@ -4,7 +4,7 @@ De repo bevat tijdens de migratie een React-demo in de hoofdmap en een Laravel/I
 
 ## Laravel/Inertia-app op Windows
 
-Gebruik PHP 8.3 of hoger met `pdo_sqlite`, Composer 2 en een ondersteunde Node 22-versie. De huidige Vite Plus-lockfile vereist in de Node 22-reeks minimaal Node 22.18. Gebruik de vastgelegde lockfiles voor een reproduceerbare installatie.
+Gebruik PHP 8.4 vanaf 8.4.1 met `pdo_sqlite`, Composer 2 en een ondersteunde Node 22-versie. De Composer-lockfile bevat Symfony-pakketten die PHP 8.4.1 of hoger vereisen. De frontend-lockfile vereist in de Node 22-reeks minimaal Node 22.18. Gebruik de vastgelegde lockfiles voor een reproduceerbare installatie.
 
 Vanuit de hoofdmap ga je eerst naar de applicatie.
 

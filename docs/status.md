@@ -17,4 +17,4 @@ Een gast ziet op `/aanbod` een lijst uit SQLite. Een test toont aan dat een onge
 
 ## Afspraken vóór een merge
 
-Controleer de React-demo en Laravel-app elk met hun eigen kwaliteitschecks. De Laravel-workflow moet nog naar de hoofdmap om automatisch op GitHub te draaien. [Testen en CI](./development/testing.md)
+Controleer de uitkomst van de GitHub-workflows op de actuele PR-commit. De React-demo en Laravel-app hebben elk hun eigen kwaliteitschecks. De Laravel-workflow wordt gestart bij wijzigingen aan de applicatie of haar workflow. [Testen en CI](./development/testing.md)

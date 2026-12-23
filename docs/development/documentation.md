@@ -7,6 +7,7 @@ De Markdown-bestanden in `docs/` vormen de VitePress-site. De site leest links, 
 | Informatie | Plaats |
 | --- | --- |
 | Mijlpalen en prioriteit | `plan.md` in de hoofdmap |
+| Ontwikkelregels en toegang tot de standaarden | `conventions.md` in de hoofdmap |
 | Technische richting en grenzen | `docs/architecture/` |
 | Context en gevolgen van blijvende besluiten | `docs/architecture/decisions/` |
 | Bezoekersgedrag en acceptatie | `docs/use-cases/` |
