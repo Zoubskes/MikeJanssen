@@ -17,4 +17,4 @@ Een gast ziet op `/aanbod` een lijst uit SQLite. Een test toont aan dat een onge
 
 ## Afspraken vóór een merge
 
-Controleer de React-demo en Laravel-app elk met hun eigen kwaliteitschecks. De huidige lintscope en de plaats van de Laravel-workflow vragen nog om een aanpassing. [Testen en CI](./development/testing.md)
+Controleer de React-demo en Laravel-app elk met hun eigen kwaliteitschecks. De Laravel-workflow moet nog naar de hoofdmap om automatisch op GitHub te draaien. [Testen en CI](./development/testing.md)

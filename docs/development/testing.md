@@ -32,6 +32,6 @@ Vanuit de hoofdmap draait de demo onder meer `npm run typecheck`, `npm run lint`
 
 ## Stand van CI
 
-- De hoofdmap heeft een React-demo-workflow. De ESLint-opdracht `eslint .` scant ook `website/` zolang die map buiten de demo-lintscope moet worden gebracht. Tijdens de eerdere review slaagde de demo-lint met `website/` uitgesloten.
+- De hoofdmap heeft een React-demo-workflow. De ESLint-configuratie sluit `website/` en de gegenereerde VitePress-bestanden uit. Controleer de Laravel-frontend vanuit `website/` met Vite Plus.
 - De gegenereerde Laravel-workflow staat onder `website/.github/workflows/`. GitHub zoekt in de hoofdmap onder `.github/workflows/`. Verplaats en configureer de Laravel-check als aparte workflow zodra de projectopzet wordt afgerond. Voer de Laravel-commando’s uit vanuit `website/`. [GitHub Actions-workflows](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows)
 - De documentatiesite gebruikt een aparte build met eigen lockbestand. Een pull request kan de documenten bouwen. De publicatiestap gebruikt de hoofdbranch. [Documentatie beheren](./documentation.md)
