@@ -134,6 +134,7 @@ class IndexTest extends TestCase
                 ->where('activeCity', 'Waalwijk')
                 ->where('activeOffer', null)
                 ->where('availableCities', ['Drongelen', 'Veldriel'])
+                ->where('pagination', ['currentPage' => 1, 'lastPage' => 1, 'total' => 0])
                 ->has('listings', 0));
 
         $this->get(route('listings.index', ['plaats' => ['Veldriel'], 'aanbod' => ['koop']]))
@@ -195,6 +196,33 @@ class IndexTest extends TestCase
                 ->assertOk()
                 ->assertInertia(fn (Assert $page) => $page
                     ->where('activeSort', $sort)
+                    ->where('listings', fn ($listings) => $listings->pluck('slug')->all() === $slugs));
+        }
+    }
+
+    public function test_guest_can_page_through_a_stable_filtered_result(): void
+    {
+        $this->freezeTime();
+
+        $listing = ['title' => 'Pand', 'city' => 'Drunen', 'category' => 'wonen', 'published_at' => now()];
+
+        Listing::query()->insert([
+            ...array_map(fn (int $number) => [...$listing, 'slug' => "pand-{$number}"], range(1, 13)),
+            [...$listing, 'slug' => 'elders', 'city' => 'Veldriel'],
+            [...$listing, 'slug' => 'concept', 'published_at' => null],
+        ]);
+
+        foreach ([1, 2, 99999, ['2']] as $requestedPage) {
+            $firstPage = $requestedPage === 1 || is_array($requestedPage);
+            $page = $firstPage ? 1 : 2;
+            $slugs = $firstPage ? array_map(fn (int $number) => "pand-{$number}", range(13, 2)) : ['pand-1'];
+
+            $this->get(route('listings.index', ['plaats' => 'Drunen', 'sortering' => 'oldest', 'pagina' => $requestedPage]))
+                ->assertOk()
+                ->assertInertia(fn (Assert $response) => $response
+                    ->where('activeCity', 'Drunen')
+                    ->where('activeSort', 'oldest')
+                    ->where('pagination', ['currentPage' => $page, 'lastPage' => 2, 'total' => 13])
                     ->where('listings', fn ($listings) => $listings->pluck('slug')->all() === $slugs));
         }
     }

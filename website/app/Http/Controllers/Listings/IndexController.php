@@ -18,6 +18,13 @@ class IndexController extends Controller
     public function __invoke(Request $request): Response
     {
         $queryParameters = $request->query();
+
+        $requestedPage = filter_var(
+            $queryParameters['pagina'] ?? null,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]],
+        ) ?: 1;
+
         $category = $queryParameters['categorie'] ?? null;
 
         if (! in_array($category, ['wonen', 'bedrijfsmatig', 'agrarisch'], true)) {
@@ -49,6 +56,11 @@ class IndexController extends Controller
             ->when($city !== null, static fn ($query) => $query->where('city', $city))
             ->when($offer !== null, static fn ($query) => $query->where('offer_type', $offer));
 
+        $perPage = 12;
+        $total = $listingsQuery->count();
+        $lastPage = max(1, (int) ceil($total / $perPage));
+        $page = min($requestedPage, $lastPage);
+
         if ($sort === 'price_asc' || $sort === 'price_desc') {
             $priceDirection = $sort === 'price_desc' ? 'desc' : 'asc';
 
@@ -64,11 +76,17 @@ class IndexController extends Controller
                 ->orderByRaw("CASE WHEN price_kind IN ('asking', 'monthly', 'square_meter_year') THEN price_amount_cents END {$priceDirection}");
         }
 
-        $listings = $listingsQuery
+        $paginator = $listingsQuery
             ->orderBy('published_at', $sort === 'oldest' ? 'asc' : 'desc')
             ->orderByDesc('id')
-            ->get(['title', 'slug', 'city', 'category', 'cover_image_path', 'cover_image_alt', 'offer_type', 'price_kind', 'price_amount_cents'])
-            ->map(static fn (Listing $listing): array => [
+            ->paginate(
+                $perPage,
+                ['title', 'slug', 'city', 'category', 'cover_image_path', 'cover_image_alt', 'offer_type', 'price_kind', 'price_amount_cents'],
+                'pagina',
+                $page,
+                $total,
+            )
+            ->through(static fn (Listing $listing): array => [
                 'title' => $listing->title,
                 'slug' => $listing->slug,
                 'city' => $listing->city,
@@ -86,8 +104,7 @@ class IndexController extends Controller
                         'kind' => $listing->price_kind,
                         'amountCents' => $listing->price_amount_cents,
                     ],
-            ])
-            ->all();
+            ]);
 
         $availableCities = Listing::query()
             ->published()
@@ -99,7 +116,12 @@ class IndexController extends Controller
         return Inertia::render('public/listings/index', [
             'activeCategory' => $category,
             'title' => 'Vastgoedaanbod',
-            'listings' => $listings,
+            'listings' => $paginator->items(),
+            'pagination' => [
+                'currentPage' => $paginator->currentPage(),
+                'lastPage' => $paginator->lastPage(),
+                'total' => $paginator->total(),
+            ],
             'activeCity' => $city,
             'activeOffer' => $offer,
             'activeSort' => $sort,

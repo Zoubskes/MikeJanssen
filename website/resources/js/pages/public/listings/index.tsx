@@ -29,6 +29,11 @@ type ListingSort = 'newest' | 'oldest' | 'price_asc' | 'price_desc';
 type ListingIndexProps = {
     title: string;
     listings: Listing[];
+    pagination: {
+        currentPage: number;
+        lastPage: number;
+        total: number;
+    };
     activeCategory: ListingCategory | null;
     activeCity: string | null;
     activeOffer: ListingOffer | null;
@@ -62,6 +67,7 @@ function filterUrl(
     city: string | null,
     offer: string | null,
     sort: string,
+    page = 1,
 ) {
     return listingsIndex.url({
         query: {
@@ -69,6 +75,7 @@ function filterUrl(
             plaats: city,
             aanbod: offer,
             sortering: sort === 'newest' ? null : sort,
+            pagina: page === 1 ? null : page,
         },
     });
 }
@@ -76,6 +83,7 @@ function filterUrl(
 export default function ListingsIndex({
     title,
     listings,
+    pagination: { currentPage, lastPage, total },
     activeCategory,
     activeCity,
     activeOffer,
@@ -229,8 +237,7 @@ export default function ListingsIndex({
                     order={2}
                     className={styles.resultsHeading}
                 >
-                    {listings.length}{' '}
-                    {listings.length === 1 ? 'resultaat' : 'resultaten'}
+                    {total} {total === 1 ? 'resultaat' : 'resultaten'}
                 </Title>
 
                 {listings.length === 0 ? (
@@ -261,6 +268,43 @@ export default function ListingsIndex({
                             ),
                         )}
                     </SimpleGrid>
+                )}
+
+                {lastPage > 1 && (
+                    <nav
+                        className={styles.pagination}
+                        aria-label="Resultaatpagina’s"
+                    >
+                        {currentPage > 1 && (
+                            <Link
+                                href={filterUrl(
+                                    activeCategory,
+                                    activeCity,
+                                    activeOffer,
+                                    activeSort,
+                                    currentPage - 1,
+                                )}
+                            >
+                                Vorige
+                            </Link>
+                        )}
+                        <span>
+                            Pagina {currentPage} van {lastPage}
+                        </span>
+                        {currentPage < lastPage && (
+                            <Link
+                                href={filterUrl(
+                                    activeCategory,
+                                    activeCity,
+                                    activeOffer,
+                                    activeSort,
+                                    currentPage + 1,
+                                )}
+                            >
+                                Volgende
+                            </Link>
+                        )}
+                    </nav>
                 )}
             </section>
         </main>
