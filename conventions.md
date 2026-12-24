@@ -7,7 +7,7 @@ Dit bestand is het startpunt voor de ontwikkelregels van Mike Janssen. De drie s
 | Als je werkt aan | Volg deze standaard |
 | --- | --- |
 | Laravel-routes, requests, toegangscontrole, Eloquent, aanvragen of imports | [Laravel en gegevensverwerking](docs/development/laravel-inertia-standards.md) |
-| Inertia-pagina’s, TypeScript, Mantine, navigatie of formulieren | [React en Inertia](docs/development/react-inertia-standards.md) |
+| Inertia-pagina’s, TypeScript, Mantine, navigatie of formulieren | [React en Inertia](docs/development/react-inertia-standards.md) · [Componentcatalogus](docs/design/components.md) |
 | Tests, code-review, tooling of CI | [Tests, review en CI](docs/development/testing.md) |
 
 De [architectuur en ADR’s](docs/architecture/index.md) leggen uit waarom de grenzen bestaan. De use case bepaalt het gewenste bezoekersgedrag. Het [projectplan](plan.md) bepaalt scope en bouwvolgorde. Werk bij een gewijzigde afspraak de betreffende standaard en het bijbehorende testbewijs bij.

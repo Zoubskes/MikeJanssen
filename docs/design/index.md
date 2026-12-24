@@ -15,6 +15,6 @@ De bestaande demo is de visuele referentie voor de publieke website. Mantine lev
 
 ## Wanneer een component gedeeld is
 
-Een pandkaart hoort bij aanbod en kan op home, de lijst en verwante routes worden gebruikt. Een generieke knop of een lege staat kan gedeeld worden zodra meerdere schermen hetzelfde patroon vragen. Een publieke layout kan merk, navigatie en footer delen.
+De componentcatalogus helpt je kiezen tussen Mantine, gedeelde UI en een component die bij een feature hoort. Een publieke layout deelt merk, navigatie en footer. [Componentcatalogus](./components.md)
 
 Controleer tekstcontrast, leesbare fotobijsnedes en aansluiting op de huisstijl bij het migreren van componenten. Test van 320 px tot desktop en behoud de Nederlandse aanspreekvorm ‘u’. [Schermgedrag](./patterns.md) · [Mantine-thema’s](https://mantine.dev/theming/mantine-provider/)

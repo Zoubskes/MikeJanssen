@@ -8,7 +8,7 @@ import {
     Text,
     Title,
 } from '@mantine/core';
-import { ListingCard } from '@/features/listings';
+import { ListingCard, type ListingCoverImage } from '@/features/listings';
 import { index as listingsIndex } from '@/routes/listings';
 
 type Listing = {
@@ -16,6 +16,7 @@ type Listing = {
     slug: string;
     city: string;
     category: string;
+    coverImage: ListingCoverImage | null;
 };
 
 type ListingCategory = 'wonen' | 'bedrijfsmatig' | 'agrarisch';
@@ -42,6 +43,7 @@ export default function ListingsIndex({
         activeCategory === null
             ? 'Er is momenteel geen vastgoedaanbod.'
             : 'Er zijn momenteel geen panden in deze categorie.';
+
     return (
         <Container component="main" py="xl">
             <Head title={title} />
@@ -76,11 +78,16 @@ export default function ListingsIndex({
                 </nav>
 
                 {listings.length === 0 ? (
-                    <Text>Er is momenteel geen vastgoedaanbod.</Text>
+                    <Text>{emptyMessage}</Text>
                 ) : (
                     <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }}>
-                        {listings.map(({ slug, title, city }) => (
-                            <ListingCard key={slug} title={title} city={city} />
+                        {listings.map(({ slug, title, city, coverImage }) => (
+                            <ListingCard
+                                key={slug}
+                                title={title}
+                                city={city}
+                                coverImage={coverImage}
+                            />
                         ))}
                     </SimpleGrid>
                 )}

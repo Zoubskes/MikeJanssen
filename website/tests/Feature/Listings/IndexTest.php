@@ -35,13 +35,14 @@ class IndexTest extends TestCase
                     ->component('public/listings/index')
                     ->where('title', 'Vastgoedaanbod')
                     ->where('activeCategory', null)
-                    ->where('listings', [$publicFields]));
+                    ->where('listings', [[...$publicFields, 'coverImage' => null]]));
         }
     }
 
     public function test_category_filter_keeps_unpublished_listings_hidden(): void
     {
         $this->freezeTime();
+        config(['filesystems.disks.public.url' => 'https://media.example.test/storage']);
 
         $publicFields = [
             'title' => 'Landbouwgrond in Veldriel',
@@ -50,16 +51,27 @@ class IndexTest extends TestCase
             'category' => 'agrarisch',
         ];
 
+        $imageFields = [
+            'cover_image_path' => 'listings/landbouwgrond-veldriel.webp',
+            'cover_image_alt' => 'Voorbeeldfoto van landbouwgrond',
+        ];
+
         Listing::query()->insert([
-            [...$publicFields, 'published_at' => now()->subDay()],
-            [...$publicFields, 'slug' => 'agrarisch-concept', 'published_at' => null],
-            [...$publicFields, 'slug' => 'woonboerderij', 'category' => 'wonen', 'published_at' => now()->subDay()],
+            [...$publicFields, ...$imageFields, 'published_at' => now()->subDay()],
+            [...$publicFields, ...$imageFields, 'slug' => 'agrarisch-concept', 'published_at' => null],
+            [...$publicFields, ...$imageFields, 'slug' => 'woonboerderij', 'category' => 'wonen', 'published_at' => now()->subDay()],
         ]);
 
         $this->get(route('listings.index', ['categorie' => 'agrarisch']))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->where('activeCategory', 'agrarisch')
-                ->where('listings', [$publicFields]));
+                ->where('listings', [[
+                    ...$publicFields,
+                    'coverImage' => [
+                        'url' => 'https://media.example.test/storage/listings/landbouwgrond-veldriel.webp',
+                        'alt' => 'Voorbeeldfoto van landbouwgrond',
+                    ],
+                ]]));
     }
 }
