@@ -19,11 +19,13 @@ type ListingShowProps = {
         coverImage: ListingCoverImage | null;
         offerType: ListingOffer | null;
         price: ListingPrice | null;
+        description: string | null;
+        features: { label: string; value: string }[];
     };
 };
 
 export default function ListingsShow({ title, listing }: ListingShowProps) {
-    const { coverImage, offerType, price } = listing;
+    const { coverImage, offerType, price, description, features } = listing;
     const priceText = formatListingPrice(price);
 
     return (
@@ -53,6 +55,30 @@ export default function ListingsShow({ title, listing }: ListingShowProps) {
                             <Text fw={700} size="lg">
                                 {priceText}
                             </Text>
+                        )}
+                        {description && (
+                            <Text className={styles.description}>
+                                {description}
+                            </Text>
+                        )}
+                        {features.length > 0 && (
+                            <section aria-labelledby="listing-features">
+                                <Title
+                                    id="listing-features"
+                                    order={2}
+                                    size="h4"
+                                >
+                                    Kenmerken
+                                </Title>
+                                <dl className={styles.features}>
+                                    {features.map(({ label, value }, index) => (
+                                        <div key={`${label}-${index}`}>
+                                            <dt>{label}</dt>
+                                            <dd>{value}</dd>
+                                        </div>
+                                    ))}
+                                </dl>
+                            </section>
                         )}
                     </Stack>
                 </div>

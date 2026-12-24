@@ -18,3 +18,27 @@
 .detail h1 {
     font-size: clamp(2rem, 4vw, 3rem);
 }
+
+.description {
+    white-space: pre-line;
+}
+
+.features {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.5rem 0 0;
+}
+
+.features > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+}
+
+.features dt {
+    font-weight: 650;
+}
+
+.features dd {
+    margin: 0;
+}

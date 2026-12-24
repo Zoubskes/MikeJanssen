@@ -14,4 +14,11 @@ class Listing extends Model
     {
         $query->where('published_at', '<=', now());
     }
+
+    protected function casts(): array
+    {
+        return [
+            'features' => 'array',
+        ];
+    }
 }

@@ -29,6 +29,8 @@ class ShowController extends Controller
                 'offer_type',
                 'price_kind',
                 'price_amount_cents',
+                'description',
+                'features',
             ]);
 
         /** @var FilesystemAdapter $disk */
@@ -41,6 +43,8 @@ class ShowController extends Controller
                 'slug' => $listing->slug,
                 'city' => $listing->city,
                 'category' => $listing->category,
+                'description' => $listing->description,
+                'features' => $listing->features ?? [],
                 'coverImage' => $listing->cover_image_path === null
                     ? null
                     : [

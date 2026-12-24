@@ -34,12 +34,19 @@ class ShowTest extends TestCase
                     'coverImage' => null,
                     'offerType' => null,
                     'price' => null,
+                    'description' => null,
+                    'features' => [],
                 ]));
     }
 
-    public function test_guest_receives_the_cover_url_offer_and_price_for_a_published_listing(): void
+    public function test_guest_receives_public_details_for_a_published_listing(): void
     {
         config(['filesystems.disks.public.url' => 'https://media.example.test/storage']);
+
+        $features = [
+            ['label' => 'Bedrijfsruimte', 'value' => '240 m²'],
+            ['label' => 'Hoogte', 'value' => '5 m'],
+        ];
 
         Listing::query()->insert([
             'title' => 'Bedrijfspand',
@@ -52,6 +59,8 @@ class ShowTest extends TestCase
             'offer_type' => 'huur',
             'price_kind' => 'monthly',
             'price_amount_cents' => 325000,
+            'description' => 'Een bedrijfsruimte met een eigen kantoor.',
+            'features' => json_encode($features, JSON_THROW_ON_ERROR),
         ]);
 
         $this->get(route('listings.show', ['slug' => 'bedrijfspand']))
@@ -63,6 +72,8 @@ class ShowTest extends TestCase
                 ])
                 ->where('listing.offerType', 'huur')
                 ->where('listing.price', ['kind' => 'monthly', 'amountCents' => 325000])
+                ->where('listing.description', 'Een bedrijfsruimte met een eigen kantoor.')
+                ->where('listing.features', $features)
                 ->missing('listing.cover_image_path'));
     }
 

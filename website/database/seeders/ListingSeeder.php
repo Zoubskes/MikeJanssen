@@ -24,6 +24,11 @@ class ListingSeeder extends Seeder
                 'offer_type' => 'koop',
                 'price_kind' => 'asking',
                 'price_amount_cents' => 67500000,
+                'description' => 'Een vrijstaande woning met een ruime tuin.',
+                'features' => json_encode([
+                    ['label' => 'Woonoppervlakte', 'value' => '162 m²'],
+                    ['label' => 'Kamers', 'value' => '5'],
+                ], JSON_THROW_ON_ERROR),
             ],
             [
                 'title' => 'Bedrijfspand in Waalwijk',
@@ -36,6 +41,8 @@ class ListingSeeder extends Seeder
                 'offer_type' => 'huur',
                 'price_kind' => 'monthly',
                 'price_amount_cents' => 325000,
+                'description' => null,
+                'features' => null,
             ],
             [
                 'title' => 'Landbouwgrond in Veldriel',
@@ -48,6 +55,10 @@ class ListingSeeder extends Seeder
                 'offer_type' => 'koop',
                 'price_kind' => 'on_request',
                 'price_amount_cents' => null,
+                'description' => 'Een open perceel landbouwgrond in het rivierengebied, omzoomd door sloten.',
+                'features' => json_encode([
+                    ['label' => 'Perceel', 'value' => '2,4 ha'],
+                ], JSON_THROW_ON_ERROR),
             ],
         ];
 
@@ -70,7 +81,7 @@ class ListingSeeder extends Seeder
         Listing::query()->upsert(
             $listings,
             ['slug'],
-            ['title', 'city', 'category', 'published_at', 'cover_image_path', 'cover_image_alt', 'offer_type', 'price_kind', 'price_amount_cents'],
+            ['title', 'city', 'category', 'published_at', 'cover_image_path', 'cover_image_alt', 'offer_type', 'price_kind', 'price_amount_cents', 'description', 'features'],
         );
     }
 }
