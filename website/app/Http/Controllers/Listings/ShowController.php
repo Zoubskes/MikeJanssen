@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Listings;
 
 use App\Http\Controllers\Controller;
 use App\Models\Listing;
+use Illuminate\Filesystem\FilesystemAdapter;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -17,7 +19,20 @@ class ShowController extends Controller
         $listing = Listing::query()
             ->published()
             ->where('slug', $slug)
-            ->firstOrFail(['title', 'slug', 'city', 'category']);
+            ->firstOrFail([
+                'title',
+                'slug',
+                'city',
+                'category',
+                'cover_image_path',
+                'cover_image_alt',
+                'offer_type',
+                'price_kind',
+                'price_amount_cents',
+            ]);
+
+        /** @var FilesystemAdapter $disk */
+        $disk = Storage::disk('public');
 
         return Inertia::render('public/listings/show', [
             'title' => $listing->title,
@@ -26,6 +41,19 @@ class ShowController extends Controller
                 'slug' => $listing->slug,
                 'city' => $listing->city,
                 'category' => $listing->category,
+                'coverImage' => $listing->cover_image_path === null
+                    ? null
+                    : [
+                        'url' => $disk->url($listing->cover_image_path),
+                        'alt' => $listing->cover_image_alt ?? '',
+                    ],
+                'offerType' => $listing->offer_type,
+                'price' => $listing->price_kind === null
+                    ? null
+                    : [
+                        'kind' => $listing->price_kind,
+                        'amountCents' => $listing->price_amount_cents,
+                    ],
             ],
         ]);
     }

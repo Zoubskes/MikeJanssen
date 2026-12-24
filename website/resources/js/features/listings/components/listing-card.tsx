@@ -1,18 +1,13 @@
 import { Link } from '@inertiajs/react';
 import { Text, Title } from '@mantine/core';
+import {
+    formatListingPrice,
+    listingOfferLabels,
+    type ListingCoverImage,
+    type ListingOffer,
+    type ListingPrice,
+} from '../listing-presentation';
 import styles from './listing-card.module.css';
-
-export type ListingCoverImage = {
-    url: string;
-    alt: string;
-};
-
-export type ListingOffer = 'koop' | 'huur';
-
-export type ListingPrice = {
-    kind: 'asking' | 'monthly' | 'square_meter_year' | 'on_request';
-    amountCents: number | null;
-};
 
 type ListingCardProps = {
     title: string;
@@ -23,36 +18,6 @@ type ListingCardProps = {
     price: ListingPrice | null;
 };
 
-const euro = new Intl.NumberFormat('nl-NL', {
-    style: 'currency',
-    currency: 'EUR',
-    trailingZeroDisplay: 'stripIfInteger',
-});
-
-const priceSuffix = {
-    asking: '',
-    monthly: ' per maand',
-    square_meter_year: ' per m² per jaar',
-};
-
-function formatPrice(price: ListingPrice | null): string | null {
-    if (price === null) {
-        return null;
-    }
-
-    if (price.kind === 'on_request') {
-        return 'Prijs op aanvraag';
-    }
-
-    if (price.amountCents === null) {
-        return null;
-    }
-
-    return euro.format(price.amountCents / 100) + priceSuffix[price.kind];
-}
-
-const offerLabels = { koop: 'Te koop', huur: 'Te huur' };
-
 export function ListingCard({
     title,
     city,
@@ -61,7 +26,7 @@ export function ListingCard({
     offerType,
     price,
 }: ListingCardProps) {
-    const priceText = formatPrice(price);
+    const priceText = formatListingPrice(price);
 
     return (
         <article className={styles.card}>
@@ -79,7 +44,7 @@ export function ListingCard({
                 )}
                 {offerType && (
                     <span className={styles.offer} data-offer={offerType}>
-                        {offerLabels[offerType]}
+                        {listingOfferLabels[offerType]}
                     </span>
                 )}
             </div>

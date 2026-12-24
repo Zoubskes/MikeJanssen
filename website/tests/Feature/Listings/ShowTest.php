@@ -29,7 +29,41 @@ class ShowTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('public/listings/show')
                 ->where('title', $listing['title'])
-                ->where('listing', $listing));
+                ->where('listing', [
+                    ...$listing,
+                    'coverImage' => null,
+                    'offerType' => null,
+                    'price' => null,
+                ]));
+    }
+
+    public function test_guest_receives_the_cover_url_offer_and_price_for_a_published_listing(): void
+    {
+        config(['filesystems.disks.public.url' => 'https://media.example.test/storage']);
+
+        Listing::query()->insert([
+            'title' => 'Bedrijfspand',
+            'slug' => 'bedrijfspand',
+            'city' => 'Waalwijk',
+            'category' => 'bedrijfsmatig',
+            'published_at' => now()->subDay(),
+            'cover_image_path' => 'listings/bedrijfspand.webp',
+            'cover_image_alt' => 'Voorgevel van het bedrijfspand',
+            'offer_type' => 'huur',
+            'price_kind' => 'monthly',
+            'price_amount_cents' => 325000,
+        ]);
+
+        $this->get(route('listings.show', ['slug' => 'bedrijfspand']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('listing.coverImage', [
+                    'url' => 'https://media.example.test/storage/listings/bedrijfspand.webp',
+                    'alt' => 'Voorgevel van het bedrijfspand',
+                ])
+                ->where('listing.offerType', 'huur')
+                ->where('listing.price', ['kind' => 'monthly', 'amountCents' => 325000])
+                ->missing('listing.cover_image_path'));
     }
 
     public function test_guest_cannot_open_an_unknown_unpublished_or_scheduled_listing(): void

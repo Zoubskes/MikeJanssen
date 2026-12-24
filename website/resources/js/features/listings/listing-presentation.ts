@@ -1,0 +1,41 @@
+export type ListingCoverImage = {
+    url: string;
+    alt: string;
+};
+
+export type ListingOffer = 'koop' | 'huur';
+
+export type ListingPrice = {
+    kind: 'asking' | 'monthly' | 'square_meter_year' | 'on_request';
+    amountCents: number | null;
+};
+
+const euro = new Intl.NumberFormat('nl-NL', {
+    style: 'currency',
+    currency: 'EUR',
+    trailingZeroDisplay: 'stripIfInteger',
+});
+
+const priceSuffix = {
+    asking: '',
+    monthly: ' per maand',
+    square_meter_year: ' per m² per jaar',
+};
+
+export function formatListingPrice(price: ListingPrice | null): string | null {
+    if (price === null) {
+        return null;
+    }
+
+    if (price.kind === 'on_request') {
+        return 'Prijs op aanvraag';
+    }
+
+    if (price.amountCents === null) {
+        return null;
+    }
+
+    return euro.format(price.amountCents / 100) + priceSuffix[price.kind];
+}
+
+export const listingOfferLabels = { koop: 'Te koop', huur: 'Te huur' };
