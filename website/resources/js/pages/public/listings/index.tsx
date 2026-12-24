@@ -7,7 +7,10 @@ import {
     type ListingPrice,
 } from '@/features/listings';
 import layoutStyles from '@/layouts/public-layout.module.css';
-import { index as listingsIndex } from '@/routes/listings';
+import {
+    index as listingsIndex,
+    show as listingsShow,
+} from '@/routes/listings';
 import styles from './index.module.css';
 
 type Listing = {
@@ -139,6 +142,7 @@ export default function ListingsIndex({
                                     key={slug}
                                     title={title}
                                     city={city}
+                                    href={listingsShow.url({ slug })}
                                     coverImage={coverImage}
                                     offerType={offerType}
                                     price={price}

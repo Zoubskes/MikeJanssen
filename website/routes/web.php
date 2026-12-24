@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\Listings\IndexController;
+use App\Http\Controllers\Listings\ShowController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
 
 Route::get('/aanbod', IndexController::class)->name('listings.index');
+Route::get('/aanbod/{slug}', ShowController::class)->name('listings.show');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');

@@ -1,9 +1,30 @@
 .card {
+    position: relative;
     overflow: hidden;
     height: 100%;
     border: 1px solid var(--site-color-line);
     border-radius: var(--site-radius);
     background: white;
+}
+
+.card:focus-within {
+    outline: 3px solid #087ab9;
+    outline-offset: 3px;
+}
+
+.detailLink {
+    text-decoration: none;
+}
+
+.detailLink:hover,
+.detailLink:focus-visible {
+    text-decoration: underline;
+}
+
+.detailLink::after {
+    position: absolute;
+    inset: 0;
+    content: '';
 }
 
 .cardMedia {

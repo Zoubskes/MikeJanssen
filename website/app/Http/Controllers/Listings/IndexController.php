@@ -27,7 +27,7 @@ class IndexController extends Controller
         $disk = Storage::disk('public');
 
         $listings = Listing::query()
-            ->where('published_at', '<=', now())
+            ->published()
             ->when($category !== null, static fn ($query) => $query->where('category', $category))
             ->orderByDesc('published_at')
             ->orderByDesc('id')

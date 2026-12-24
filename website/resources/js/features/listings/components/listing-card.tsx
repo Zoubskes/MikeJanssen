@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { Text, Title } from '@mantine/core';
 import styles from './listing-card.module.css';
 
@@ -16,6 +17,7 @@ export type ListingPrice = {
 type ListingCardProps = {
     title: string;
     city: string;
+    href: string;
     coverImage: ListingCoverImage | null;
     offerType: ListingOffer | null;
     price: ListingPrice | null;
@@ -54,6 +56,7 @@ const offerLabels = { koop: 'Te koop', huur: 'Te huur' };
 export function ListingCard({
     title,
     city,
+    href,
     coverImage,
     offerType,
     price,
@@ -83,7 +86,9 @@ export function ListingCard({
 
             <div className={styles.cardBody}>
                 <Title order={3} size="h4">
-                    {title}
+                    <Link className={styles.detailLink} href={href}>
+                        {title}
+                    </Link>
                 </Title>
                 <Text>{city}</Text>
                 {priceText && (
