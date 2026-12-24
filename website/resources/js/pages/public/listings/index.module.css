@@ -53,6 +53,31 @@
     border-color: var(--site-color-blue);
 }
 
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.65rem;
+    margin-block: 1rem;
+}
+
+.filterInput {
+    min-height: 44px;
+    color: var(--site-color-navy);
+    border-color: var(--site-color-line);
+    border-radius: var(--site-radius);
+    background: white;
+}
+
+.clearFilters {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding-inline: 0.75rem;
+    color: var(--site-color-blue-dark);
+    text-decoration: underline;
+}
+
 .resultsHeading {
     margin-block: 1.6rem 1.2rem;
     font-size: clamp(1.55rem, 3.4vw, 2.45rem);

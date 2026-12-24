@@ -17,10 +17,21 @@ class IndexController extends Controller
      */
     public function __invoke(Request $request): Response
     {
-        $category = $request->query()['categorie'] ?? null;
+        $queryParameters = $request->query();
+        $category = $queryParameters['categorie'] ?? null;
 
         if (! in_array($category, ['wonen', 'bedrijfsmatig', 'agrarisch'], true)) {
             $category = null;
+        }
+
+        $city = $queryParameters['plaats'] ?? null;
+        $city = is_string($city) ? trim($city) : '';
+        $city = $city === '' ? null : $city;
+
+        $offer = $queryParameters['aanbod'] ?? null;
+
+        if (! in_array($offer, ['koop', 'huur'], true)) {
+            $offer = null;
         }
 
         /** @var FilesystemAdapter $disk */
@@ -29,6 +40,8 @@ class IndexController extends Controller
         $listings = Listing::query()
             ->published()
             ->when($category !== null, static fn ($query) => $query->where('category', $category))
+            ->when($city !== null, static fn ($query) => $query->where('city', $city))
+            ->when($offer !== null, static fn ($query) => $query->where('offer_type', $offer))
             ->orderByDesc('published_at')
             ->orderByDesc('id')
             ->get(['title', 'slug', 'city', 'category', 'cover_image_path', 'cover_image_alt', 'offer_type', 'price_kind', 'price_amount_cents'])
@@ -53,10 +66,20 @@ class IndexController extends Controller
             ])
             ->all();
 
+        $availableCities = Listing::query()
+            ->published()
+            ->distinct()
+            ->orderBy('city')
+            ->pluck('city')
+            ->all();
+
         return Inertia::render('public/listings/index', [
             'activeCategory' => $category,
             'title' => 'Vastgoedaanbod',
             'listings' => $listings,
+            'activeCity' => $city,
+            'activeOffer' => $offer,
+            'availableCities' => $availableCities,
         ]);
     }
 }

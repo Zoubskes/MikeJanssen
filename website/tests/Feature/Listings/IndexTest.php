@@ -103,4 +103,44 @@ class IndexTest extends TestCase
                 ->where('listings.0.offerType', 'huur')
                 ->where('listings.0.price', ['kind' => 'monthly', 'amountCents' => 325050]));
     }
+
+    public function test_guest_can_combine_filters_and_still_receives_all_public_city_options(): void
+    {
+        $this->freezeTime();
+
+        $published = ['title' => 'Pand', 'city' => 'Veldriel', 'category' => 'agrarisch', 'offer_type' => 'koop', 'published_at' => now()];
+
+        Listing::query()->insert([
+            [...$published, 'slug' => 'grond-veldriel'],
+            [...$published, 'slug' => 'grond-drongelen', 'city' => 'Drongelen'],
+            [...$published, 'slug' => 'huur-veldriel', 'offer_type' => 'huur'],
+            [...$published, 'slug' => 'woning-veldriel', 'category' => 'wonen'],
+            [...$published, 'slug' => 'concept', 'city' => 'Waalwijk', 'published_at' => null],
+        ]);
+
+        $this->get(route('listings.index', ['categorie' => 'agrarisch', 'plaats' => ' Veldriel ', 'aanbod' => 'koop']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('activeCategory', 'agrarisch')
+                ->where('activeCity', 'Veldriel')
+                ->where('activeOffer', 'koop')
+                ->where('availableCities', ['Drongelen', 'Veldriel'])
+                ->has('listings', 1)
+                ->where('listings.0.slug', 'grond-veldriel'));
+
+        $this->get(route('listings.index', ['plaats' => 'Waalwijk', 'aanbod' => 'onbekend']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('activeCity', 'Waalwijk')
+                ->where('activeOffer', null)
+                ->where('availableCities', ['Drongelen', 'Veldriel'])
+                ->has('listings', 0));
+
+        $this->get(route('listings.index', ['plaats' => ['Veldriel'], 'aanbod' => ['koop']]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('activeCity', null)
+                ->where('activeOffer', null)
+                ->has('listings', 4));
+    }
 }

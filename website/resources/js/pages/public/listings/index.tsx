@@ -1,5 +1,5 @@
-import { Head, Link } from '@inertiajs/react';
-import { SimpleGrid, Text, Title } from '@mantine/core';
+import { Head, Link, router } from '@inertiajs/react';
+import { NativeSelect, SimpleGrid, Text, Title } from '@mantine/core';
 import {
     ListingCard,
     type ListingCoverImage,
@@ -29,6 +29,9 @@ type ListingIndexProps = {
     title: string;
     listings: Listing[];
     activeCategory: ListingCategory | null;
+    activeCity: string | null;
+    activeOffer: ListingOffer | null;
+    availableCities: string[];
 };
 
 const categoryOptions: { label: string; value: ListingCategory | null }[] = [
@@ -45,15 +48,33 @@ const categoryPaths: Record<ListingCategory, string> = {
         'M5 13V6h6l2 7h6l2 4M6 17h7m-1-8h4m-7 9a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm13 1a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
 };
 
+function filterUrl(
+    category: ListingCategory | null,
+    city: string | null,
+    offer: string | null,
+) {
+    return listingsIndex.url({
+        query: { categorie: category, plaats: city, aanbod: offer },
+    });
+}
+
 export default function ListingsIndex({
     title,
     listings,
     activeCategory,
+    activeCity,
+    activeOffer,
+    availableCities,
 }: ListingIndexProps) {
-    const emptyMessage =
-        activeCategory === null
-            ? 'Er is momenteel geen vastgoedaanbod.'
-            : 'Er zijn momenteel geen panden in deze categorie.';
+    const hasFilters =
+        activeCategory !== null || activeCity !== null || activeOffer !== null;
+    const emptyMessage = hasFilters
+        ? 'Er zijn geen panden gevonden met deze filters.'
+        : 'Er is momenteel geen vastgoedaanbod.';
+    const cities =
+        activeCity !== null && !availableCities.includes(activeCity)
+            ? [activeCity, ...availableCities]
+            : availableCities;
 
     return (
         <main>
@@ -79,17 +100,13 @@ export default function ListingsIndex({
                 >
                     {categoryOptions.map(({ label, value }) => {
                         const isActive = value === activeCategory;
-                        const href =
-                            value === null
-                                ? listingsIndex.url()
-                                : listingsIndex.url({
-                                      query: { categorie: value },
-                                  });
+                        const href = filterUrl(value, activeCity, activeOffer);
 
                         return (
                             <Link
                                 key={label}
                                 href={href}
+                                preserveScroll
                                 aria-current={isActive ? 'page' : undefined}
                             >
                                 {value !== null && (
@@ -112,6 +129,59 @@ export default function ListingsIndex({
                         );
                     })}
                 </nav>
+
+                <div className={styles.filters}>
+                    <NativeSelect
+                        label="Plaats"
+                        value={activeCity ?? ''}
+                        data={[
+                            { label: 'Alle plaatsen', value: '' },
+                            ...cities,
+                        ]}
+                        classNames={{ input: styles.filterInput }}
+                        onChange={(event) =>
+                            router.get(
+                                filterUrl(
+                                    activeCategory,
+                                    event.currentTarget.value || null,
+                                    activeOffer,
+                                ),
+                                {},
+                                { preserveScroll: true },
+                            )
+                        }
+                    />
+                    <NativeSelect
+                        label="Koop of huur"
+                        value={activeOffer ?? ''}
+                        data={[
+                            { label: 'Koop en huur', value: '' },
+                            { label: 'Te koop', value: 'koop' },
+                            { label: 'Te huur', value: 'huur' },
+                        ]}
+                        classNames={{ input: styles.filterInput }}
+                        onChange={(event) =>
+                            router.get(
+                                filterUrl(
+                                    activeCategory,
+                                    activeCity,
+                                    event.currentTarget.value || null,
+                                ),
+                                {},
+                                { preserveScroll: true },
+                            )
+                        }
+                    />
+                    {hasFilters && (
+                        <Link
+                            className={styles.clearFilters}
+                            href={listingsIndex.url()}
+                            preserveScroll
+                        >
+                            Wis filters
+                        </Link>
+                    )}
+                </div>
 
                 <Title
                     id="listing-results"
