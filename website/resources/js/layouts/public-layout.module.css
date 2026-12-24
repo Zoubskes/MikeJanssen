@@ -1,0 +1,131 @@
+.site {
+    --site-color-navy: #141d49;
+    --site-color-blue: #0649b7;
+    --site-color-blue-dark: #063880;
+    --site-color-ice: #e3f3fd;
+    --site-color-muted: #42506a;
+    --site-color-line: #d7e2ee;
+    --site-radius: 0.65rem;
+    min-height: 100dvh;
+    color: var(--site-color-navy);
+    background: white;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.container {
+    width: min(76rem, calc(100% - clamp(2rem, 7vw, 5rem)));
+    margin-inline: auto;
+}
+
+.header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 18;
+    background: white;
+    box-shadow:
+        0 1px 0 #1456951a,
+        0 4px 20px #091a2c0d;
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.6rem, 3vw, 2rem);
+    min-height: 6rem;
+    padding-block: 0.4rem;
+}
+
+.bar nav {
+    margin-inline-start: auto;
+}
+
+.logo {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: clamp(10rem, 23vw, 17.4rem);
+    height: auto;
+}
+
+.listingsLink,
+.contactActions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding-inline: 0.85rem;
+    text-decoration: none;
+    font-weight: 720;
+    white-space: nowrap;
+}
+
+.listingsLink {
+    color: white;
+    background: #254562;
+    border-radius: 2rem;
+}
+
+.listingsLink:hover {
+    background: #365d80;
+}
+
+.listingsLink[aria-current='page'] {
+    box-shadow: inset 0 0 0 1px #8fbfe5;
+}
+
+.contactActions {
+    display: flex;
+    gap: 0.55rem;
+}
+
+.contactActions a {
+    color: var(--site-color-blue-dark);
+    border: 1px solid #85a8cb;
+    border-radius: var(--site-radius);
+}
+
+.contactActions a:hover {
+    background: var(--site-color-ice);
+}
+
+.contactActions a:last-child {
+    color: white;
+    border-color: #0867b6;
+    background: #0867b6;
+}
+
+.contactActions a:last-child:hover {
+    background: #07538f;
+}
+
+.mobileLabel {
+    display: none;
+}
+
+.site :focus-visible {
+    outline: 3px solid #087ab9;
+    outline-offset: 3px;
+}
+
+@media (max-width: 39rem) {
+    .bar {
+        gap: 0.35rem;
+        min-height: clamp(4rem, calc(14.1vw + 0.8rem), 4.75rem);
+    }
+
+    .logo img {
+        width: min(54vw, 15rem);
+    }
+
+    .contactActions,
+    .desktopLabel {
+        display: none;
+    }
+
+    .mobileLabel {
+        display: inline;
+    }
+}

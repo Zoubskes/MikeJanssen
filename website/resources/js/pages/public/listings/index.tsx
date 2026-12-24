@@ -1,15 +1,9 @@
 import { Head, Link } from '@inertiajs/react';
-import {
-    Button,
-    Container,
-    Group,
-    SimpleGrid,
-    Stack,
-    Text,
-    Title,
-} from '@mantine/core';
+import { SimpleGrid, Text, Title } from '@mantine/core';
 import { ListingCard, type ListingCoverImage } from '@/features/listings';
+import layoutStyles from '@/layouts/public-layout.module.css';
 import { index as listingsIndex } from '@/routes/listings';
+import styles from './index.module.css';
 
 type Listing = {
     title: string;
@@ -29,10 +23,17 @@ type ListingIndexProps = {
 
 const categoryOptions: { label: string; value: ListingCategory | null }[] = [
     { label: 'Alles', value: null },
-    { label: 'Wonen', value: 'wonen' },
     { label: 'Bedrijfsmatig', value: 'bedrijfsmatig' },
+    { label: 'Wonen', value: 'wonen' },
     { label: 'Agrarisch', value: 'agrarisch' },
 ];
+
+const categoryPaths: Record<ListingCategory, string> = {
+    bedrijfsmatig: 'M3 21V7l18-4v18H3Zm5 0v-8h8v8M8 9h2m4 0h2',
+    wonen: 'M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10',
+    agrarisch:
+        'M5 13V6h6l2 7h6l2 4M6 17h7m-1-8h4m-7 9a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm13 1a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+};
 
 export default function ListingsIndex({
     title,
@@ -45,42 +46,79 @@ export default function ListingsIndex({
             : 'Er zijn momenteel geen panden in deze categorie.';
 
     return (
-        <Container component="main" py="xl">
+        <main>
             <Head title={title} />
 
-            <Stack gap="lg">
-                <Title order={1}>{title}</Title>
+            <header className={styles.titleBand}>
+                <div className={layoutStyles.container}>
+                    <Title order={1}>Actueel aanbod</Title>
+                    <p>
+                        Een huis kopen of huren? Bekijk ook onze bedrijfsruimtes
+                        en agrarische objecten.
+                    </p>
+                </div>
+            </header>
 
-                <nav aria-label="Aanbodcategorieën">
-                    <Group gap="xs">
-                        {categoryOptions.map(({ label, value }) => {
-                            const isActive = value === activeCategory;
-                            const href =
-                                value === null
-                                    ? listingsIndex.url()
-                                    : listingsIndex.url({
-                                          query: { categorie: value },
-                                      });
+            <section
+                className={`${layoutStyles.container} ${styles.overview}`}
+                aria-labelledby="listing-results"
+            >
+                <nav
+                    aria-label="Aanbodcategorieën"
+                    className={styles.categoryLinks}
+                >
+                    {categoryOptions.map(({ label, value }) => {
+                        const isActive = value === activeCategory;
+                        const href =
+                            value === null
+                                ? listingsIndex.url()
+                                : listingsIndex.url({
+                                      query: { categorie: value },
+                                  });
 
-                            return (
-                                <Button
-                                    key={label}
-                                    component={Link}
-                                    href={href}
-                                    variant={isActive ? 'filled' : 'default'}
-                                    aria-current={isActive ? 'page' : undefined}
-                                >
-                                    {label}
-                                </Button>
-                            );
-                        })}
-                    </Group>
+                        return (
+                            <Link
+                                key={label}
+                                href={href}
+                                aria-current={isActive ? 'page' : undefined}
+                            >
+                                {value !== null && (
+                                    <svg
+                                        aria-hidden="true"
+                                        width="27"
+                                        height="27"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="1.55"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    >
+                                        <path d={categoryPaths[value]} />
+                                    </svg>
+                                )}
+                                {label}
+                            </Link>
+                        );
+                    })}
                 </nav>
+
+                <Title
+                    id="listing-results"
+                    order={2}
+                    className={styles.resultsHeading}
+                >
+                    {listings.length}{' '}
+                    {listings.length === 1 ? 'resultaat' : 'resultaten'}
+                </Title>
 
                 {listings.length === 0 ? (
                     <Text>{emptyMessage}</Text>
                 ) : (
-                    <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }}>
+                    <SimpleGrid
+                        cols={{ base: 1, sm: 2, lg: 3 }}
+                        spacing="clamp(0.85rem, 2vw, 1.4rem)"
+                    >
                         {listings.map(({ slug, title, city, coverImage }) => (
                             <ListingCard
                                 key={slug}
@@ -91,7 +129,7 @@ export default function ListingsIndex({
                         ))}
                     </SimpleGrid>
                 )}
-            </Stack>
-        </Container>
+            </section>
+        </main>
     );
 }

@@ -30,10 +30,10 @@ export function ListingCard({ title, city, coverImage }: ListingCardProps) {
             </div>
 
             <div className={styles.cardBody}>
-                <Title order={2} size="h4">
+                <Title order={3} size="h4">
                     {title}
                 </Title>
-                <Text c="dimmed">{city}</Text>
+                <Text>{city}</Text>
             </div>
         </article>
     );

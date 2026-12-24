@@ -1,14 +1,14 @@
 .card {
     overflow: hidden;
     height: 100%;
-    border: 1px solid var(--mantine-color-gray-3);
-    border-radius: var(--mantine-radius-md);
-    background-color: var(--mantine-color-body);
+    border: 1px solid var(--site-color-line);
+    border-radius: var(--site-radius);
+    background: white;
 }
 
 .cardMedia {
     aspect-ratio: 1.6;
-    background-color: var(--mantine-color-blue-0);
+    background: var(--site-color-ice);
 }
 
 .cardMedia img {
@@ -24,4 +24,5 @@
 
 .cardBody p {
     margin-top: 0.35rem;
+    color: var(--site-color-muted);
 }
