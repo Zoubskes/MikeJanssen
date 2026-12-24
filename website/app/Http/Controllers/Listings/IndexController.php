@@ -34,15 +34,38 @@ class IndexController extends Controller
             $offer = null;
         }
 
+        $sort = $queryParameters['sortering'] ?? null;
+
+        if (! in_array($sort, ['newest', 'oldest', 'price_asc', 'price_desc'], true)) {
+            $sort = 'newest';
+        }
+
         /** @var FilesystemAdapter $disk */
         $disk = Storage::disk('public');
 
-        $listings = Listing::query()
+        $listingsQuery = Listing::query()
             ->published()
             ->when($category !== null, static fn ($query) => $query->where('category', $category))
             ->when($city !== null, static fn ($query) => $query->where('city', $city))
-            ->when($offer !== null, static fn ($query) => $query->where('offer_type', $offer))
-            ->orderByDesc('published_at')
+            ->when($offer !== null, static fn ($query) => $query->where('offer_type', $offer));
+
+        if ($sort === 'price_asc' || $sort === 'price_desc') {
+            $priceDirection = $sort === 'price_desc' ? 'desc' : 'asc';
+
+            $listingsQuery->orderByRaw(<<<'SQL'
+                CASE
+                    WHEN price_amount_cents IS NULL THEN 3
+                    WHEN price_kind = 'asking' THEN 0
+                    WHEN price_kind = 'monthly' THEN 1
+                    WHEN price_kind = 'square_meter_year' THEN 2
+                    ELSE 3
+                END
+                SQL)
+                ->orderByRaw("CASE WHEN price_kind IN ('asking', 'monthly', 'square_meter_year') THEN price_amount_cents END {$priceDirection}");
+        }
+
+        $listings = $listingsQuery
+            ->orderBy('published_at', $sort === 'oldest' ? 'asc' : 'desc')
             ->orderByDesc('id')
             ->get(['title', 'slug', 'city', 'category', 'cover_image_path', 'cover_image_alt', 'offer_type', 'price_kind', 'price_amount_cents'])
             ->map(static fn (Listing $listing): array => [
@@ -79,6 +102,7 @@ class IndexController extends Controller
             'listings' => $listings,
             'activeCity' => $city,
             'activeOffer' => $offer,
+            'activeSort' => $sort,
             'availableCities' => $availableCities,
         ]);
     }

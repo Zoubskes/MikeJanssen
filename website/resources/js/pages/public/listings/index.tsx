@@ -24,6 +24,7 @@ type Listing = {
 };
 
 type ListingCategory = 'wonen' | 'bedrijfsmatig' | 'agrarisch';
+type ListingSort = 'newest' | 'oldest' | 'price_asc' | 'price_desc';
 
 type ListingIndexProps = {
     title: string;
@@ -31,6 +32,7 @@ type ListingIndexProps = {
     activeCategory: ListingCategory | null;
     activeCity: string | null;
     activeOffer: ListingOffer | null;
+    activeSort: ListingSort;
     availableCities: string[];
 };
 
@@ -39,6 +41,13 @@ const categoryOptions: { label: string; value: ListingCategory | null }[] = [
     { label: 'Bedrijfsmatig', value: 'bedrijfsmatig' },
     { label: 'Wonen', value: 'wonen' },
     { label: 'Agrarisch', value: 'agrarisch' },
+];
+
+const sortOptions: { label: string; value: ListingSort }[] = [
+    { label: 'Nieuwste eerst', value: 'newest' },
+    { label: 'Oudste eerst', value: 'oldest' },
+    { label: 'Prijs laag naar hoog', value: 'price_asc' },
+    { label: 'Prijs hoog naar laag', value: 'price_desc' },
 ];
 
 const categoryPaths: Record<ListingCategory, string> = {
@@ -52,9 +61,15 @@ function filterUrl(
     category: ListingCategory | null,
     city: string | null,
     offer: string | null,
+    sort: string,
 ) {
     return listingsIndex.url({
-        query: { categorie: category, plaats: city, aanbod: offer },
+        query: {
+            categorie: category,
+            plaats: city,
+            aanbod: offer,
+            sortering: sort === 'newest' ? null : sort,
+        },
     });
 }
 
@@ -64,6 +79,7 @@ export default function ListingsIndex({
     activeCategory,
     activeCity,
     activeOffer,
+    activeSort,
     availableCities,
 }: ListingIndexProps) {
     const hasFilters =
@@ -100,7 +116,12 @@ export default function ListingsIndex({
                 >
                     {categoryOptions.map(({ label, value }) => {
                         const isActive = value === activeCategory;
-                        const href = filterUrl(value, activeCity, activeOffer);
+                        const href = filterUrl(
+                            value,
+                            activeCity,
+                            activeOffer,
+                            activeSort,
+                        );
 
                         return (
                             <Link
@@ -145,6 +166,7 @@ export default function ListingsIndex({
                                     activeCategory,
                                     event.currentTarget.value || null,
                                     activeOffer,
+                                    activeSort,
                                 ),
                                 {},
                                 { preserveScroll: true },
@@ -166,6 +188,25 @@ export default function ListingsIndex({
                                     activeCategory,
                                     activeCity,
                                     event.currentTarget.value || null,
+                                    activeSort,
+                                ),
+                                {},
+                                { preserveScroll: true },
+                            )
+                        }
+                    />
+                    <NativeSelect
+                        label="Sorteer op"
+                        value={activeSort}
+                        data={sortOptions}
+                        classNames={{ input: styles.filterInput }}
+                        onChange={(event) =>
+                            router.get(
+                                filterUrl(
+                                    activeCategory,
+                                    activeCity,
+                                    activeOffer,
+                                    event.currentTarget.value,
                                 ),
                                 {},
                                 { preserveScroll: true },
@@ -175,7 +216,7 @@ export default function ListingsIndex({
                     {hasFilters && (
                         <Link
                             className={styles.clearFilters}
-                            href={listingsIndex.url()}
+                            href={filterUrl(null, null, null, activeSort)}
                             preserveScroll
                         >
                             Wis filters
