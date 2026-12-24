@@ -35,7 +35,12 @@ class IndexTest extends TestCase
                     ->component('public/listings/index')
                     ->where('title', 'Vastgoedaanbod')
                     ->where('activeCategory', null)
-                    ->where('listings', [[...$publicFields, 'coverImage' => null]]));
+                    ->where('listings', [[
+                        ...$publicFields,
+                        'coverImage' => null,
+                        'offerType' => null,
+                        'price' => null,
+                    ]]));
         }
     }
 
@@ -51,15 +56,17 @@ class IndexTest extends TestCase
             'category' => 'agrarisch',
         ];
 
-        $imageFields = [
+        $storedFields = [
             'cover_image_path' => 'listings/landbouwgrond-veldriel.webp',
             'cover_image_alt' => 'Voorbeeldfoto van landbouwgrond',
+            'offer_type' => 'koop',
+            'price_kind' => 'on_request',
         ];
 
         Listing::query()->insert([
-            [...$publicFields, ...$imageFields, 'published_at' => now()->subDay()],
-            [...$publicFields, ...$imageFields, 'slug' => 'agrarisch-concept', 'published_at' => null],
-            [...$publicFields, ...$imageFields, 'slug' => 'woonboerderij', 'category' => 'wonen', 'published_at' => now()->subDay()],
+            [...$publicFields, ...$storedFields, 'published_at' => now()->subDay()],
+            [...$publicFields, ...$storedFields, 'slug' => 'agrarisch-concept', 'published_at' => null],
+            [...$publicFields, ...$storedFields, 'slug' => 'woonboerderij', 'category' => 'wonen', 'published_at' => now()->subDay()],
         ]);
 
         $this->get(route('listings.index', ['categorie' => 'agrarisch']))
@@ -72,6 +79,28 @@ class IndexTest extends TestCase
                         'url' => 'https://media.example.test/storage/listings/landbouwgrond-veldriel.webp',
                         'alt' => 'Voorbeeldfoto van landbouwgrond',
                     ],
+                    'offerType' => 'koop',
+                    'price' => ['kind' => 'on_request', 'amountCents' => null],
                 ]]));
+    }
+
+    public function test_guest_receives_monthly_rent_in_integer_cents(): void
+    {
+        Listing::query()->insert([
+            'title' => 'Bedrijfspand',
+            'slug' => 'bedrijfspand',
+            'city' => 'Waalwijk',
+            'category' => 'bedrijfsmatig',
+            'published_at' => now()->subDay(),
+            'offer_type' => 'huur',
+            'price_kind' => 'monthly',
+            'price_amount_cents' => 325050,
+        ]);
+
+        $this->get(route('listings.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('listings.0.offerType', 'huur')
+                ->where('listings.0.price', ['kind' => 'monthly', 'amountCents' => 325050]));
     }
 }

@@ -7,8 +7,25 @@
 }
 
 .cardMedia {
+    position: relative;
     aspect-ratio: 1.6;
     background: var(--site-color-ice);
+}
+
+.offer {
+    position: absolute;
+    inset-block-start: 0.7rem;
+    inset-inline-start: 0.7rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.3rem;
+    color: white;
+    background: #186040;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.offer[data-offer='huur'] {
+    background: var(--site-color-blue-dark);
 }
 
 .cardMedia img {
@@ -25,4 +42,10 @@
 .cardBody p {
     margin-top: 0.35rem;
     color: var(--site-color-muted);
+}
+
+.price {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 1.1rem;
 }

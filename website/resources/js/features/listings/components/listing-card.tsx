@@ -6,18 +6,65 @@ export type ListingCoverImage = {
     alt: string;
 };
 
+export type ListingOffer = 'koop' | 'huur';
+
+export type ListingPrice = {
+    kind: 'asking' | 'monthly' | 'square_meter_year' | 'on_request';
+    amountCents: number | null;
+};
+
 type ListingCardProps = {
     title: string;
     city: string;
     coverImage: ListingCoverImage | null;
+    offerType: ListingOffer | null;
+    price: ListingPrice | null;
 };
 
-export function ListingCard({ title, city, coverImage }: ListingCardProps) {
+const euro = new Intl.NumberFormat('nl-NL', {
+    style: 'currency',
+    currency: 'EUR',
+    trailingZeroDisplay: 'stripIfInteger',
+});
+
+const priceSuffix = {
+    asking: '',
+    monthly: ' per maand',
+    square_meter_year: ' per m² per jaar',
+};
+
+function formatPrice(price: ListingPrice | null): string | null {
+    if (price === null) {
+        return null;
+    }
+
+    if (price.kind === 'on_request') {
+        return 'Prijs op aanvraag';
+    }
+
+    if (price.amountCents === null) {
+        return null;
+    }
+
+    return euro.format(price.amountCents / 100) + priceSuffix[price.kind];
+}
+
+const offerLabels = { koop: 'Te koop', huur: 'Te huur' };
+
+export function ListingCard({
+    title,
+    city,
+    coverImage,
+    offerType,
+    price,
+}: ListingCardProps) {
+    const priceText = formatPrice(price);
+
     return (
         <article className={styles.card}>
             <div
                 className={styles.cardMedia}
-                aria-hidden={coverImage ? undefined : true}
+                aria-hidden={coverImage || offerType ? undefined : true}
             >
                 {coverImage && (
                     <img
@@ -27,6 +74,11 @@ export function ListingCard({ title, city, coverImage }: ListingCardProps) {
                         decoding="async"
                     />
                 )}
+                {offerType && (
+                    <span className={styles.offer} data-offer={offerType}>
+                        {offerLabels[offerType]}
+                    </span>
+                )}
             </div>
 
             <div className={styles.cardBody}>
@@ -34,6 +86,9 @@ export function ListingCard({ title, city, coverImage }: ListingCardProps) {
                     {title}
                 </Title>
                 <Text>{city}</Text>
+                {priceText && (
+                    <strong className={styles.price}>{priceText}</strong>
+                )}
             </div>
         </article>
     );

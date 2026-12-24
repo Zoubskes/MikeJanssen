@@ -1,6 +1,11 @@
 import { Head, Link } from '@inertiajs/react';
 import { SimpleGrid, Text, Title } from '@mantine/core';
-import { ListingCard, type ListingCoverImage } from '@/features/listings';
+import {
+    ListingCard,
+    type ListingCoverImage,
+    type ListingOffer,
+    type ListingPrice,
+} from '@/features/listings';
 import layoutStyles from '@/layouts/public-layout.module.css';
 import { index as listingsIndex } from '@/routes/listings';
 import styles from './index.module.css';
@@ -11,6 +16,8 @@ type Listing = {
     city: string;
     category: string;
     coverImage: ListingCoverImage | null;
+    offerType: ListingOffer | null;
+    price: ListingPrice | null;
 };
 
 type ListingCategory = 'wonen' | 'bedrijfsmatig' | 'agrarisch';
@@ -119,14 +126,25 @@ export default function ListingsIndex({
                         cols={{ base: 1, sm: 2, lg: 3 }}
                         spacing="clamp(0.85rem, 2vw, 1.4rem)"
                     >
-                        {listings.map(({ slug, title, city, coverImage }) => (
-                            <ListingCard
-                                key={slug}
-                                title={title}
-                                city={city}
-                                coverImage={coverImage}
-                            />
-                        ))}
+                        {listings.map(
+                            ({
+                                slug,
+                                title,
+                                city,
+                                coverImage,
+                                offerType,
+                                price,
+                            }) => (
+                                <ListingCard
+                                    key={slug}
+                                    title={title}
+                                    city={city}
+                                    coverImage={coverImage}
+                                    offerType={offerType}
+                                    price={price}
+                                />
+                            ),
+                        )}
                     </SimpleGrid>
                 )}
             </section>

@@ -21,6 +21,9 @@ class ListingSeeder extends Seeder
                 'published_at' => '2025-01-15 09:00:00',
                 'cover_image_path' => 'listings/woonboerderij-drunen.webp',
                 'cover_image_alt' => 'Voorbeeldfoto van een woning',
+                'offer_type' => 'koop',
+                'price_kind' => 'asking',
+                'price_amount_cents' => 67500000,
             ],
             [
                 'title' => 'Bedrijfspand in Waalwijk',
@@ -30,6 +33,9 @@ class ListingSeeder extends Seeder
                 'published_at' => null,
                 'cover_image_path' => null,
                 'cover_image_alt' => null,
+                'offer_type' => 'huur',
+                'price_kind' => 'monthly',
+                'price_amount_cents' => 325000,
             ],
             [
                 'title' => 'Landbouwgrond in Veldriel',
@@ -39,6 +45,9 @@ class ListingSeeder extends Seeder
                 'published_at' => '2025-01-16 09:00:00',
                 'cover_image_path' => 'listings/landbouwgrond-veldriel.webp',
                 'cover_image_alt' => 'Voorbeeldfoto van landbouwgrond',
+                'offer_type' => 'koop',
+                'price_kind' => 'on_request',
+                'price_amount_cents' => null,
             ],
         ];
 
@@ -61,7 +70,7 @@ class ListingSeeder extends Seeder
         Listing::query()->upsert(
             $listings,
             ['slug'],
-            ['title', 'city', 'category', 'published_at', 'cover_image_path', 'cover_image_alt'],
+            ['title', 'city', 'category', 'published_at', 'cover_image_path', 'cover_image_alt', 'offer_type', 'price_kind', 'price_amount_cents'],
         );
     }
 }

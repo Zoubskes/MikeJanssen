@@ -31,7 +31,7 @@ class IndexController extends Controller
             ->when($category !== null, static fn ($query) => $query->where('category', $category))
             ->orderByDesc('published_at')
             ->orderByDesc('id')
-            ->get(['title', 'slug', 'city', 'category', 'cover_image_path', 'cover_image_alt'])
+            ->get(['title', 'slug', 'city', 'category', 'cover_image_path', 'cover_image_alt', 'offer_type', 'price_kind', 'price_amount_cents'])
             ->map(static fn (Listing $listing): array => [
                 'title' => $listing->title,
                 'slug' => $listing->slug,
@@ -42,6 +42,13 @@ class IndexController extends Controller
                     : [
                         'url' => $disk->url($listing->cover_image_path),
                         'alt' => $listing->cover_image_alt ?? '',
+                    ],
+                'offerType' => $listing->offer_type,
+                'price' => $listing->price_kind === null
+                    ? null
+                    : [
+                        'kind' => $listing->price_kind,
+                        'amountCents' => $listing->price_amount_cents,
                     ],
             ])
             ->all();
