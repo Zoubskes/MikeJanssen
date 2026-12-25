@@ -1,12 +1,11 @@
 export { ListingCard } from './components/listing-card';
-export {
-    ListingCategoryLinks,
-    type ListingCategory,
-} from './components/listing-category-links';
+export { ListingCategoryLinks } from './components/listing-category-links';
 export {
     formatListingPrice,
     listingOfferLabels,
     type ListingCardData,
+    type ListingCategory,
+    listingCategories,
     type ListingCoverImage,
     type ListingOffer,
     type ListingPrice,

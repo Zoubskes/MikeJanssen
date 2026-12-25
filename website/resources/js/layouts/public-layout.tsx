@@ -5,6 +5,8 @@ import '@mantine/core/styles.layer.css';
 import { home } from '@/routes';
 import { index as listingsIndex } from '@/routes/listings';
 import { PublicContactActions } from './public-contact-actions';
+import { PublicFloatingContact } from './public-floating-contact';
+import { PublicFooter } from './public-footer';
 import styles from './public-layout.module.css';
 
 export default function PublicLayout({ children }: PropsWithChildren) {
@@ -48,6 +50,8 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                     </div>
                 </header>
                 {children}
+                <PublicFooter />
+                <PublicFloatingContact key={url.split('?')[0]} />
             </div>
         </MantineProvider>
     );

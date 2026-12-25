@@ -1,0 +1,105 @@
+.footer {
+    background: #10243b;
+    color: #e7f2fc;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(
+            0,
+            1fr
+        ) minmax(0, 1fr);
+    gap: clamp(1.2rem, 4vw, 2.8rem);
+    padding-block: clamp(2.15rem, 6vw, 3.4rem);
+}
+
+.logo {
+    display: inline-flex;
+    max-width: 100%;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.45rem;
+    background: #e7f2fe;
+}
+
+.logo img {
+    width: clamp(9rem, 20vw, 12.5rem);
+    height: auto;
+}
+
+.brand p {
+    max-width: 32ch;
+    margin-block-start: 0.75rem;
+    color: #c3d7e9;
+}
+
+.address {
+    margin-block-start: 0.65rem;
+    font-style: normal;
+}
+
+.grid ul {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0.65rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.grid li a {
+    display: inline-block;
+    padding-block: 0.2rem;
+    color: #cbe0f2;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.25em;
+}
+
+.grid li a:hover,
+.grid li a:focus-visible {
+    color: white;
+    text-decoration-color: currentColor;
+}
+
+.membership {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-block-start: 1rem;
+    color: #c3d7e9;
+    font-size: 0.9rem;
+}
+
+.membership img {
+    flex: none;
+}
+
+.bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    padding-block: 0.9rem 1.1rem;
+    padding-inline-end: 3.4rem;
+    border-block-start: 1px solid #accde338;
+    color: #c3d7e9;
+    font-size: 0.85rem;
+}
+
+.bottom strong {
+    color: white;
+}
+
+@media (max-width: 56rem) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 31rem) {
+    .grid {
+        grid-template-columns: 1fr;
+        padding-inline-end: 3.4rem;
+    }
+}

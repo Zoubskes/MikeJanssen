@@ -4,6 +4,13 @@ export type ListingCoverImage = {
 };
 
 export type ListingOffer = 'koop' | 'huur';
+export type ListingCategory = 'wonen' | 'bedrijfsmatig' | 'agrarisch';
+
+export const listingCategories: { value: ListingCategory; label: string }[] = [
+    { value: 'bedrijfsmatig', label: 'Bedrijfsmatig' },
+    { value: 'wonen', label: 'Wonen' },
+    { value: 'agrarisch', label: 'Agrarisch' },
+];
 
 export type ListingPrice = {
     kind: 'asking' | 'monthly' | 'square_meter_year' | 'on_request';

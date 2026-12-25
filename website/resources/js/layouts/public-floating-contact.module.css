@@ -1,0 +1,75 @@
+.dock {
+    position: fixed;
+    z-index: 15;
+    inset-inline-end: max(0.8rem, env(safe-area-inset-right));
+    inset-block-end: max(0.8rem, env(safe-area-inset-bottom));
+    display: grid;
+    justify-items: end;
+    gap: 0.6rem;
+    pointer-events: none;
+}
+
+.icon {
+    display: grid;
+    place-items: center;
+    width: 3.15rem;
+    height: 3.15rem;
+    border-radius: 50%;
+    color: white;
+    box-shadow: 0 5px 16px #132a4d36;
+    text-decoration: none;
+    pointer-events: auto;
+}
+
+.icon svg {
+    width: 1.55rem;
+    height: 1.55rem;
+}
+
+.whatsapp {
+    background: #136f44;
+}
+
+.whatsapp:hover {
+    background: #0c5936;
+}
+
+.phone {
+    background: var(--site-color-blue);
+}
+
+.phone:hover {
+    background: var(--site-color-blue-dark);
+}
+
+.notice {
+    position: absolute;
+    inset-inline-end: 3.85rem;
+    inset-block-end: 0;
+    width: min(15rem, calc(100vw - 5.5rem));
+    padding: 0.85rem;
+    border: 1px solid var(--site-color-line);
+    border-radius: var(--site-radius);
+    background: white;
+    box-shadow: 0 5px 24px #132a4d24;
+    pointer-events: auto;
+}
+
+.notice p {
+    margin: 0.25rem 0 0.45rem;
+}
+
+.noticeActions {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.noticeActions a,
+.noticeActions button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--site-color-blue-dark);
+    text-decoration: underline;
+}

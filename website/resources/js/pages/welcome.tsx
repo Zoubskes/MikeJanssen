@@ -2,6 +2,7 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { Button, Group, Text, Title } from '@mantine/core';
 import { FeaturedListings } from '@/features/home/components/featured-listings';
 import { HomeServices } from '@/features/home/components/home-services';
+import { RequestProcess } from '@/features/home/components/request-process';
 import { InquiryForm } from '@/features/inquiries/components/inquiry-form';
 import {
     type ListingCardData,
@@ -71,6 +72,7 @@ export default function Welcome({
 
             <FeaturedListings listings={featuredListings} />
             <HomeServices />
+            <RequestProcess />
 
             <div className={[layoutStyles.container, styles.inquiry].join(' ')}>
                 <InquiryForm key={initialTopic} initialTopic={initialTopic} />
