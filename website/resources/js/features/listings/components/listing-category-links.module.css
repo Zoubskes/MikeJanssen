@@ -1,0 +1,30 @@
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.links a {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 3.25rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--site-color-line);
+    border-radius: var(--site-radius);
+    background: white;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.links a:hover {
+    border-color: var(--site-color-blue);
+}
+
+.links a[aria-current='page'] {
+    color: white;
+    background: var(--site-color-blue);
+    border-color: var(--site-color-blue);
+}

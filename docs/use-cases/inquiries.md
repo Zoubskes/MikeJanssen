@@ -1,8 +1,8 @@
 # Een aanvraag versturen
 
-**Status** · De demo valideert lokaal. De verwerking in Laravel is gepland.
+**Status** · Hetzelfde formulier staat op de Laravel-homepage en het panddetail. Het heeft drie stappen voor onderwerp en bericht, contactgegevens en controle. Het telefoonnummer is optioneel.
 
-Een bezoeker kan vanaf home of een panddetail een aanvraag doen. Begin met een klein formulier dat de volledige keten bewijst. Neem daarna de drie bestaande stappen over voor vraag, contactgegevens en controle.
+Op de homepage doet een bezoeker een algemene aanvraag. **Geef uw wensen door** op de aanbodpagina opent het formulier met **Zoekwensen** geselecteerd. Een aanvraag vanaf een panddetail is gekoppeld aan dat pand.
 
 ## Verloop
 
@@ -14,6 +14,7 @@ Een bezoeker kan vanaf home of een panddetail een aanvraag doen. Begin met een k
 ## Acceptatie
 
 - Een ongeldig e-mailadres wordt als veldfout getoond en levert geen record op.
+- Een onbekend onderwerp wordt afgewezen. Een opgegeven telefoonnummer blijft als tekst behouden.
 - Een algemene aanvraag kan zonder pandreferentie worden opgeslagen.
 - Een ongeldige of niet-publieke pandreferentie wordt afgewezen.
 - Eenzelfde verzending tijdens een retry resulteert in één aanvraag.

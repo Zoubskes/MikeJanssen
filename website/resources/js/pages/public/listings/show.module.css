@@ -24,8 +24,7 @@
 }
 
 .inquiry {
-    margin-top: 1.5rem;
-    max-width: 36rem;
+    margin-top: clamp(2.5rem, 8vw, 9.5rem);
 }
 
 .features {

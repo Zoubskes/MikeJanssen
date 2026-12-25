@@ -1,6 +1,8 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Button, Group, Text, Title } from '@mantine/core';
+import { HomeServices } from '@/features/home/components/home-services';
 import { InquiryForm } from '@/features/inquiries/components/inquiry-form';
+import { ListingCategoryLinks } from '@/features/listings';
 import layoutStyles from '@/layouts/public-layout.module.css';
 import { index as listingsIndex } from '@/routes/listings';
 import styles from './welcome.module.css';
@@ -52,6 +54,14 @@ export default function Welcome() {
                     </Group>
                 </div>
             </section>
+
+            <div className={styles.categories}>
+                <div className={layoutStyles.container}>
+                    <ListingCategoryLinks />
+                </div>
+            </div>
+
+            <HomeServices />
 
             <div className={[layoutStyles.container, styles.inquiry].join(' ')}>
                 <InquiryForm key={initialTopic} initialTopic={initialTopic} />

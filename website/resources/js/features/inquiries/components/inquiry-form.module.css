@@ -1,34 +1,205 @@
 .form {
-    scroll-margin-top: 7.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+    align-items: start;
+    gap: clamp(1.25rem, 5vw, 4rem);
+    scroll-margin-block-start: 7.5rem;
 }
 
-.progress {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
+.intro {
+    display: grid;
+    gap: 0.9rem;
+}
+
+.title {
+    font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+}
+
+.intro p,
+.hint {
     color: var(--site-color-muted);
 }
 
-.progress [aria-current='step'] {
+.intro p {
+    max-width: 46ch;
+    line-height: 1.55;
+}
+
+.contact {
+    margin-block-start: 0.5rem;
+    padding-block-start: 1.1rem;
+    border-block-start: 1px solid var(--site-color-line);
+}
+
+.panel {
+    min-width: 0;
+    padding: clamp(1rem, 4vw, 1.9rem);
+    border: 1px solid var(--site-color-line);
+    border-radius: calc(var(--site-radius) * 1.35);
+    background: #f4f9fd;
+    box-shadow: 0 15px 48px #163c6b0d;
+}
+
+.progress {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    list-style: none;
+    margin: 0 0 0.65rem;
+    padding: 0;
+}
+
+.progress li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.6rem;
+    padding-block-end: 0.65rem;
+    border-block-end: 2px solid var(--site-color-line);
+    color: var(--site-color-muted);
+    font-size: 0.86rem;
+    font-weight: 720;
+}
+
+.stepNumber {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: #e6eef7;
     color: var(--site-color-navy);
+}
+
+.progress [aria-current='step'] {
+    border-color: var(--site-color-blue);
+    color: var(--site-color-blue-dark);
+}
+
+.progress [aria-current='step'] .stepNumber {
+    background: var(--site-color-blue);
+    color: white;
+}
+
+.progress [data-completed='true'] .stepNumber {
+    background: var(--site-color-ice);
+    color: var(--site-color-blue-dark);
+}
+
+.subject {
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.4rem;
+    background: var(--site-color-ice);
+    color: var(--site-color-muted);
+    overflow-wrap: anywhere;
+}
+
+.stepTitle {
+    font-size: clamp(1.3rem, 2.8vw, 1.65rem);
+    scroll-margin-block-start: 7.5rem;
+}
+
+.hint {
+    margin-block-start: -0.55rem;
+    font-size: 0.87rem;
+}
+
+.label {
+    margin-block-end: 0.25rem;
+    color: var(--site-color-navy);
+    font-size: 0.95rem;
     font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+}
+
+.input {
+    min-height: 44px;
+    border-radius: 0.4rem;
+    background: white;
+    color: var(--site-color-navy);
+    font-size: 1rem;
+}
+
+.input:not([data-error]):not([aria-invalid='true']) {
+    border-color: #aebed0;
+}
+
+.input:not([data-error]):not([aria-invalid='true']):focus {
+    border-color: var(--site-color-blue);
+    outline: 2px solid var(--site-color-blue);
+    outline-offset: 1px;
+}
+
+textarea.input {
+    min-height: 7.2rem;
+    resize: vertical;
+}
+
+.contactFields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.fullWidth {
+    grid-column: 1 / -1;
+}
+
+.primary,
+.secondary {
+    min-height: 44px;
+    border-radius: var(--site-radius);
+    font-size: 0.95rem;
+    font-weight: 720;
+}
+
+.primary {
+    --button-bg: var(--site-color-blue);
+    --button-hover: var(--site-color-blue-dark);
+}
+
+.secondary {
+    --button-bd: 1px solid #aebed0;
+    --button-color: var(--site-color-blue-dark);
 }
 
 .review {
+    display: grid;
+    grid-template-columns: minmax(5rem, auto) minmax(0, 1fr);
+    gap: 0.5rem 1rem;
     margin: 0;
+    padding: 0.85rem;
+    border: 1px solid var(--site-color-line);
+    border-radius: 0.4rem;
+    background: white;
 }
 
 .review dt {
+    color: var(--site-color-muted);
     font-weight: 700;
 }
 
 .review dd {
-    margin: 0 0 0.75rem;
+    margin: 0;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
+}
+
+@media (max-width: 46rem) {
+    .form {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 32rem) {
+    .contactFields {
+        grid-template-columns: 1fr;
+    }
+
+    .progress li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }

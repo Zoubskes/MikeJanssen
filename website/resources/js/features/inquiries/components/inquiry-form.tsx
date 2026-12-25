@@ -9,7 +9,9 @@ import {
     TextInput,
     Title,
 } from '@mantine/core';
+import { ArrowRight } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { PublicContactActions } from '@/layouts/public-contact-actions';
 import { store as inquiriesStore } from '@/routes/inquiries';
 import styles from './inquiry-form.module.css';
 
@@ -38,6 +40,7 @@ const initialFields = {
     phone: '',
 };
 const steps = ['Uw vraag', 'Uw gegevens', 'Controleren'] as const;
+const fieldClassNames = { input: styles.input, label: styles.label };
 const submissionError =
     'De verzending kon niet worden bevestigd. Probeer het opnieuw.';
 
@@ -143,18 +146,38 @@ export function InquiryForm({
             aria-labelledby="aanvraag-title"
             tabIndex={-1}
         >
-            <Stack gap="sm">
-                <Title id="aanvraag-title" order={2}>
-                    Doe een aanvraag
+            <div className={styles.intro}>
+                <Title id="aanvraag-title" order={2} className={styles.title}>
+                    {listing ? 'Interesse in dit pand?' : 'Doe een aanvraag'}
                 </Title>
-                {listing && <Text>Uw aanvraag gaat over {listing.title}.</Text>}
+                <Text>
+                    {listing
+                        ? 'Vraag een bezichtiging aan of stel uw vraag over deze advertentie.'
+                        : 'Vraag om een bezichtiging, advies of hulp bij uw zoektocht. U kunt uw aanvraag nakijken voordat u deze verstuurt.'}
+                </Text>
+                {!listing && (
+                    <Stack gap="xs" className={styles.contact}>
+                        <Title order={3} size="h5">
+                            Liever direct overleggen?
+                        </Title>
+                        <PublicContactActions />
+                    </Stack>
+                )}
+            </div>
+            <div className={styles.panel}>
                 {submitted ? (
                     <Stack gap="sm" align="flex-start">
-                        <Title ref={heading} order={3} size="h4" tabIndex={-1}>
+                        <Title
+                            ref={heading}
+                            order={3}
+                            className={styles.stepTitle}
+                            tabIndex={-1}
+                        >
                             Bedankt. Uw aanvraag is ontvangen.
                         </Title>
                         <Button
                             variant="outline"
+                            className={styles.secondary}
                             type="button"
                             onClick={() => {
                                 goToStep(0);
@@ -183,24 +206,45 @@ export function InquiryForm({
                                         aria-current={
                                             index === step ? 'step' : undefined
                                         }
+                                        data-completed={
+                                            index < step || undefined
+                                        }
                                     >
-                                        {index + 1}. {label}
+                                        <span
+                                            className={styles.stepNumber}
+                                            aria-hidden="true"
+                                        >
+                                            {index < step ? '✓' : index + 1}
+                                        </span>
+                                        {label}
                                     </li>
                                 ))}
                             </ol>
+                            {listing && (
+                                <Text className={styles.subject}>
+                                    Aanvraag over{' '}
+                                    <strong>{listing.title}</strong>
+                                </Text>
+                            )}
                             <Title
                                 ref={heading}
                                 order={3}
-                                size="h4"
+                                className={styles.stepTitle}
                                 tabIndex={-1}
                             >
                                 {steps[step]}
                             </Title>
+                            {step < 2 && (
+                                <Text className={styles.hint}>
+                                    Velden met * zijn verplicht.
+                                </Text>
+                            )}
                             {step === 0 && (
                                 <>
                                     <NativeSelect
                                         name="topic"
-                                        label="Onderwerp"
+                                        label="Waar gaat uw vraag over?"
+                                        classNames={fieldClassNames}
                                         data={topicOptions}
                                         required
                                         value={form.data.topic}
@@ -214,10 +258,11 @@ export function InquiryForm({
                                     />
                                     <Textarea
                                         name="message"
-                                        label="Bericht"
+                                        label="Uw bericht"
+                                        classNames={fieldClassNames}
                                         required
                                         maxLength={3000}
-                                        minRows={4}
+                                        rows={4}
                                         value={form.data.message}
                                         error={form.errors.message}
                                         onChange={(event) =>
@@ -230,10 +275,12 @@ export function InquiryForm({
                                 </>
                             )}
                             {step === 1 && (
-                                <>
+                                <div className={styles.contactFields}>
                                     <TextInput
                                         name="name"
                                         label="Naam"
+                                        className={styles.fullWidth}
+                                        classNames={fieldClassNames}
                                         autoComplete="name"
                                         required
                                         maxLength={120}
@@ -250,6 +297,7 @@ export function InquiryForm({
                                         name="email"
                                         type="email"
                                         label="E-mailadres"
+                                        classNames={fieldClassNames}
                                         autoComplete="email"
                                         required
                                         maxLength={254}
@@ -266,6 +314,7 @@ export function InquiryForm({
                                         name="phone"
                                         type="tel"
                                         label="Telefoonnummer (optioneel)"
+                                        classNames={fieldClassNames}
                                         autoComplete="tel"
                                         maxLength={40}
                                         value={form.data.phone}
@@ -277,7 +326,7 @@ export function InquiryForm({
                                             )
                                         }
                                     />
-                                </>
+                                </div>
                             )}
                             {step === 2 && (
                                 <dl className={styles.review}>
@@ -310,13 +359,24 @@ export function InquiryForm({
                                     <Button
                                         type="button"
                                         variant="outline"
+                                        className={styles.secondary}
                                         disabled={form.processing}
                                         onClick={() => goToStep(step - 1)}
                                     >
                                         Vorige stap
                                     </Button>
                                 )}
-                                <Button type="submit" loading={form.processing}>
+                                <Button
+                                    type="submit"
+                                    loading={form.processing}
+                                    className={styles.primary}
+                                    rightSection={
+                                        <ArrowRight
+                                            size={16}
+                                            aria-hidden="true"
+                                        />
+                                    }
+                                >
                                     {step === 2
                                         ? 'Aanvraag versturen'
                                         : 'Volgende stap'}
@@ -325,7 +385,7 @@ export function InquiryForm({
                         </Stack>
                     </form>
                 )}
-            </Stack>
+            </div>
         </section>
     );
 }

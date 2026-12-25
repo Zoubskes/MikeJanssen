@@ -9,6 +9,8 @@ import {
 } from '@mantine/core';
 import {
     ListingCard,
+    type ListingCategory,
+    ListingCategoryLinks,
     type ListingCoverImage,
     type ListingOffer,
     type ListingPrice,
@@ -31,7 +33,6 @@ type Listing = {
     price: ListingPrice | null;
 };
 
-type ListingCategory = 'wonen' | 'bedrijfsmatig' | 'agrarisch';
 type ListingSort = 'newest' | 'oldest' | 'price_asc' | 'price_desc';
 
 type ListingIndexProps = {
@@ -49,26 +50,12 @@ type ListingIndexProps = {
     availableCities: string[];
 };
 
-const categoryOptions: { label: string; value: ListingCategory | null }[] = [
-    { label: 'Alles', value: null },
-    { label: 'Bedrijfsmatig', value: 'bedrijfsmatig' },
-    { label: 'Wonen', value: 'wonen' },
-    { label: 'Agrarisch', value: 'agrarisch' },
-];
-
 const sortOptions: { label: string; value: ListingSort }[] = [
     { label: 'Nieuwste eerst', value: 'newest' },
     { label: 'Oudste eerst', value: 'oldest' },
     { label: 'Prijs laag naar hoog', value: 'price_asc' },
     { label: 'Prijs hoog naar laag', value: 'price_desc' },
 ];
-
-const categoryPaths: Record<ListingCategory, string> = {
-    bedrijfsmatig: 'M3 21V7l18-4v18H3Zm5 0v-8h8v8M8 9h2m4 0h2',
-    wonen: 'M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10',
-    agrarisch:
-        'M5 13V6h6l2 7h6l2 4M6 17h7m-1-8h4m-7 9a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm13 1a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
-};
 
 function filterUrl(
     category: ListingCategory | null,
@@ -126,46 +113,18 @@ export default function ListingsIndex({
                 className={`${layoutStyles.container} ${styles.overview}`}
                 aria-labelledby="listing-results"
             >
-                <nav
-                    aria-label="Aanbodcategorieën"
-                    className={styles.categoryLinks}
-                >
-                    {categoryOptions.map(({ label, value }) => {
-                        const isActive = value === activeCategory;
-                        const href = filterUrl(
-                            value,
-                            activeCity,
-                            activeOffer,
-                            activeSort,
-                        );
-
-                        return (
-                            <Link
-                                key={label}
-                                href={href}
-                                preserveScroll
-                                aria-current={isActive ? 'page' : undefined}
-                            >
-                                {value !== null && (
-                                    <svg
-                                        aria-hidden="true"
-                                        width="27"
-                                        height="27"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="1.55"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    >
-                                        <path d={categoryPaths[value]} />
-                                    </svg>
-                                )}
-                                {label}
-                            </Link>
-                        );
-                    })}
-                </nav>
+                <ListingCategoryLinks
+                    overview={{
+                        activeCategory,
+                        categoryUrl: (category) =>
+                            filterUrl(
+                                category,
+                                activeCity,
+                                activeOffer,
+                                activeSort,
+                            ),
+                    }}
+                />
 
                 <div className={styles.filters}>
                     <NativeSelect
