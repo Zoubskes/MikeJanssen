@@ -1,0 +1,136 @@
+.section {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    background: var(--site-color-ice);
+    scroll-margin-block-start: 7.5rem;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.intro {
+    max-width: 32ch;
+    margin-block: 0.8rem 1.35rem;
+    color: var(--site-color-muted);
+}
+
+.choices {
+    display: grid;
+    gap: 0.38rem;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 46px;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid transparent;
+    border-bottom-color: var(--site-color-line);
+    border-radius: var(--site-radius);
+    color: var(--site-color-navy);
+    text-align: left;
+    font-weight: 720;
+}
+
+.choice:hover,
+.choice[aria-pressed='true'] {
+    border-color: var(--site-color-line);
+    background: white;
+}
+
+.choice[aria-pressed='true'] {
+    padding-inline-start: calc(0.85rem - 2px);
+    border-inline-start: 3px solid var(--site-color-blue);
+    color: var(--site-color-blue-dark);
+}
+
+.panel {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--site-radius);
+    background: #142a47;
+}
+
+.scene {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
+    min-height: clamp(21rem, 34vw, 28rem);
+}
+
+.scene img,
+.scene::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.scene img {
+    z-index: -2;
+    object-fit: cover;
+}
+
+.scene::before {
+    z-index: -1;
+    background: linear-gradient(0deg, #10243bf5, #10243bc9 42%, #10243b00 96%);
+    content: '';
+}
+
+.sceneText {
+    padding: clamp(1.15rem, 4vw, 2.4rem);
+    color: white;
+}
+
+.sceneText h3 {
+    font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+}
+
+.sceneText p {
+    max-width: 43ch;
+    margin-block: 0.45rem 1rem;
+}
+
+@media (max-width: 48rem) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .choices {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    }
+
+    .choice {
+        gap: 0.35rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .scene img {
+        animation: service-image 540ms ease-out both;
+    }
+
+    .sceneText {
+        animation: service-copy 380ms ease-out both;
+    }
+
+    @keyframes service-image {
+        from {
+            opacity: 0.35;
+            transform: scale(1.035);
+        }
+    }
+
+    @keyframes service-copy {
+        from {
+            opacity: 0.35;
+            transform: translateY(11px);
+        }
+    }
+}

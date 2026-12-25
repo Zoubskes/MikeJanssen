@@ -14,7 +14,7 @@ De frontenddemo gebruikt React, TypeScript, React Router en Vite. De opvolger in
 
 Het formulier heeft drie stappen. Bezoekers beschrijven hun vraag, vullen hun contactgegevens in en controleren hun aanvraag. Direct bellen of mailen kan naast het formulier. De demo valideert lokaal. De stappen in **Hoe werkt het?** verschijnen bij scrollen en de cijferbalk telt op zodra die in beeld komt. Bij minder beweging blijven de stappen stil en zijn de eindwaarden direct zichtbaar. Laat feitelijke praktijkcijfers vóór lancering door Mike bevestigen.
 
-De vaste contactknoppen blijven op elke pagina beschikbaar. Stel zodra het WhatsApp Business-nummer bekend is `VITE_WHATSAPP_BUSINESS_NUMBER` in op een internationaal nummer met landcode, bijvoorbeeld in `.env.local`. Laat de variabele leeg voor de demo. De WhatsApp-knop toont dan een melding met de optie om te bellen.
+De vaste contactknoppen blijven op de publieke pagina’s beschikbaar. Stel zodra het WhatsApp Business-nummer bekend is `VITE_WHATSAPP_BUSINESS_NUMBER` in op een internationaal nummer met landcode. Gebruik `website/.env` voor de Laravel-app en `.env.local` voor de React-demo. Bij een lege waarde toont de WhatsApp-knop een melding met de optie om te bellen.
 
 De demo gebruikt fictief aanbod via een getypeerde data-adapter. De Laravel-app leest straks het aanbod uit de eigen database en geeft het via Inertia door aan React. Het [OpenAPI-contract](docs/listings-api.openapi.yml) van de HTTP-adapter blijft een referentie voor de aanbodvelden. [Architectuurbesluit Laravel en Inertia](docs/architecture/decisions/0001-laravel-inertia.md)
 

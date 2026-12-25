@@ -1,0 +1,101 @@
+.titleBand {
+    padding-block: clamp(2.25rem, 6vw, 4.5rem);
+    background: var(--site-color-ice);
+}
+
+.titleBand h1,
+.resultsHeading {
+    font-weight: 750;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .resultsGrid > article {
+        animation: card-entrance 460ms cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
+    }
+
+    .resultsGrid > :nth-child(2) {
+        animation-delay: 45ms;
+    }
+
+    .resultsGrid > :nth-child(3) {
+        animation-delay: 90ms;
+    }
+
+    .resultsGrid > :nth-child(n + 4) {
+        animation-delay: 135ms;
+    }
+
+    @keyframes card-entrance {
+        from {
+            opacity: 0.24;
+            transform: translateY(12px);
+        }
+    }
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.4rem;
+}
+
+.pagination a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.85rem;
+    border: 1px solid var(--site-color-line);
+    border-radius: var(--site-radius);
+    color: var(--site-color-blue-dark);
+    font-weight: 720;
+}
+
+.pagination a:hover {
+    border-color: var(--site-color-blue);
+}
+
+.titleBand h1 {
+    font-size: clamp(2.15rem, 5vw, 3.6rem);
+}
+
+.titleBand p {
+    margin-block: 1rem;
+}
+
+.overview {
+    padding-block: 1.5rem clamp(2.25rem, 6vw, 4.5rem);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.65rem;
+    margin-block: 1rem;
+}
+
+.filterInput {
+    min-height: 44px;
+    color: var(--site-color-navy);
+    border-color: var(--site-color-line);
+    border-radius: var(--site-radius);
+    background: white;
+}
+
+.clearFilters {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding-inline: 0.75rem;
+    color: var(--site-color-blue-dark);
+    text-decoration: underline;
+}
+
+.resultsHeading {
+    margin-block: 1.6rem 1.2rem;
+    font-size: clamp(1.55rem, 3.4vw, 2.45rem);
+}

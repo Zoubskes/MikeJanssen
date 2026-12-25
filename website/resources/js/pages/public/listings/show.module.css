@@ -1,0 +1,48 @@
+.page {
+    padding-block: clamp(2.25rem, 6vw, 4.5rem);
+}
+
+.detail {
+    display: grid;
+    align-items: start;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.detail img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--site-radius);
+}
+
+.detail h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.description {
+    white-space: pre-line;
+}
+
+.inquiry {
+    margin-top: clamp(2.5rem, 8vw, 9.5rem);
+}
+
+.features {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.5rem 0 0;
+}
+
+.features > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+}
+
+.features dt {
+    font-weight: 650;
+}
+
+.features dd {
+    margin: 0;
+}

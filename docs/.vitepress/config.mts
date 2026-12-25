@@ -55,6 +55,7 @@ export default defineConfig({
         text: 'UI en productie',
         items: [
           { text: 'Mantine en ontwerp', link: '/design/' },
+          { text: 'Componentcatalogus', link: '/design/components' },
           { text: 'Schermgedrag', link: '/design/patterns' },
           { text: 'Privacy en gegevens', link: '/operations/privacy' },
           { text: 'Uitrol en herstel', link: '/operations/releases' },

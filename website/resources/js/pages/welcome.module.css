@@ -1,0 +1,128 @@
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: clamp(34rem, 49vw, 48rem);
+    margin-block-start: calc(-1 * var(--site-header-height));
+    padding-block: calc(var(--site-header-height) + 2.4rem) 4rem;
+    overflow: hidden;
+    background: #17364e;
+    color: white;
+}
+
+.photo,
+.photo img,
+.hero::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@media (width > 40rem) {
+    .hero::after {
+        mask-image: linear-gradient(transparent 5.5rem, black 13rem);
+    }
+}
+
+.photo {
+    z-index: -2;
+}
+
+.photo img {
+    object-fit: cover;
+    object-position: center top;
+}
+
+.hero::after {
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        #10243bf0 0%,
+        #10243bc4 32%,
+        #10243b57 66%,
+        #10243b12 100%
+    );
+    content: '';
+}
+
+.title {
+    max-width: 17ch;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+}
+
+.intro {
+    max-width: 35ch;
+    margin-block: 0.9rem 1.4rem;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.heroContent .secondaryAction {
+    border-color: #e5f1fb;
+    background: #10243b6e;
+    color: white;
+}
+
+.heroContent .secondaryAction:hover {
+    background: #10243bce;
+}
+
+.categories {
+    padding-block: 1.15rem;
+    background: var(--site-color-ice);
+}
+
+.inquiry {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+@media (max-width: 40rem) {
+    .hero {
+        align-items: end;
+        min-height: clamp(26rem, 53svh, 31rem);
+        padding-block: calc(var(--site-header-height) + 3.5rem) 2rem;
+    }
+
+    .hero::after {
+        background: linear-gradient(
+            180deg,
+            transparent var(--site-header-height),
+            #10243b78 29%,
+            #10243bd9 53%,
+            #10243be8 100%
+        );
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .photo img {
+        animation: river-entrance 2.2s cubic-bezier(0.15, 0.55, 0.3, 1) both;
+    }
+
+    .heroContent > * {
+        animation: hero-entrance 680ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+    }
+
+    .heroContent > :nth-child(2) {
+        animation-delay: 80ms;
+    }
+
+    .heroContent > :nth-child(3) {
+        animation-delay: 160ms;
+    }
+
+    @keyframes hero-entrance {
+        from {
+            opacity: 0.15;
+            transform: translateY(15px);
+        }
+    }
+
+    @keyframes river-entrance {
+        from {
+            transform: scale(1.055);
+        }
+    }
+}

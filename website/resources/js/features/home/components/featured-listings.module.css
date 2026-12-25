@@ -1,0 +1,67 @@
+.section {
+    min-width: 0;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--site-color-blue-dark);
+    font-weight: 720;
+}
+
+.rail {
+    --rail-inset: max(calc((100% - 76rem) / 2), clamp(1rem, 3.5vw, 2.5rem));
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(18rem, 28vw, 39rem);
+    gap: 1rem;
+    margin: 1.2rem 0 0.6rem;
+    padding: 0.3rem var(--rail-inset) 0.55rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--rail-inset);
+    scrollbar-width: none;
+    list-style: none;
+}
+
+.rail > li {
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.track {
+    flex: 1;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--site-color-line);
+}
+
+.track span {
+    display: block;
+    height: 100%;
+    background: var(--site-color-blue);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rail {
+        scroll-behavior: smooth;
+    }
+}
+
+@media (max-width: 62rem) {
+    .rail {
+        grid-auto-columns: 42%;
+    }
+}
+
+@media (max-width: 39rem) {
+    .rail {
+        grid-auto-columns: 84%;
+        gap: 0.75rem;
+    }
+}

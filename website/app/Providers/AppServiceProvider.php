@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Inertia\ExceptionResponse;
+use Inertia\Inertia;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,6 +26,18 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+
+        Inertia::handleExceptionsUsing(static function (ExceptionResponse $response): ?ExceptionResponse {
+            if (
+                $response->statusCode() !== 404
+                || $response->request->expectsJson()
+                || $response->request->is('api', 'api/*')
+            ) {
+                return null;
+            }
+
+            return $response->render('public/not-found')->withSharedData();
+        });
     }
 
     /**

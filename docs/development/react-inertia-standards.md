@@ -8,11 +8,19 @@ De React-frontend van de Laravel-app staat onder `website/resources/js/`. Larave
 | --- | --- |
 | `pages/public/<feature>/` | Paginaprops, metadata en compositie van een publieke route. De Inertia-paginanaam komt overeen met het pad onder `pages/` zonder extensie. |
 | `layouts/` | Shell en gedeelde providers voor een groep pagina’s. De publieke layout draagt de huisstijl, header en footer. |
-| `features/<feature>/` | Herbruikbare componenten, UI-interactie en presentatietypes van één functie. Houd gerichte CSS Modules bij de component. |
-| Bestaande gedeelde componenten | Algemene bediening met stabiele props. Gebruik een nieuwe gedeelde component zodra meerdere features hetzelfde gedrag nodig hebben. |
+| `features/<feature>/components/` | Componenten die domeinbegrippen kennen. Houd gerichte CSS Modules en componenttests bij de component. |
+| `components/ui/` | Gedeelde componenten met getypeerde, domeinonafhankelijke props. De [componentcatalogus](../design/components.md) geeft aan wanneer je ze gebruikt. |
 | Wayfinder-output | Gegenereerde TypeScript-routes en acties in `resources/js/routes/`, `actions/` en `wayfinder/`. De build genereert ze vanuit Laravel. |
 
-Een feature mag gedeelde UI gebruiken. Gedeelde UI kent geen specifieke route, Inertia-pagina of domeinmodel. Een pandkaart krijgt haar weergavegegevens en bestemming als props. De pagina geeft die door en bepaalt waar de kaart in het overzicht staat.
+### Gedeelde componenten en imports
+
+1. Raadpleeg de [componentcatalogus](../design/components.md) voordat je een nieuw UI-patroon bouwt. Gebruik een bestaande bouwsteen of Mantine direct. Leg gedeelde visuele defaults vast in het publieke thema.
+2. Plaats herbruikbaar gedrag in `components/ui/` zodra meerdere features hetzelfde patroon nodig hebben. Maak de API klein en getypeerd. Geef tekst, inhoud en acties door als props, `children` of callbacks. De feature bepaalt de labels, domeinstatussen, bestemmingen en gegevens. Gedeelde UI heeft geen afhankelijkheid van features, pagina’s, Laravel-routes of Inertia-paginaprops.
+3. Exporteer gedeelde componenten die klaar zijn voor gebruik expliciet via `components/ui/index.ts`. Importeer ze van buiten de map via `@/components/ui`. Bestaande imports van starterkitcomponenten blijven via hun huidige bestand lopen totdat zo’n component bewust wordt opgenomen in de gedeelde API.
+4. Houd domeincomponenten bij hun eigenaar. `ListingCard` hoort bij `features/listings/`, ook als home die kaart gebruikt. Exporteer de kaart in dat geval via `features/listings/index.ts` en importeer haar via `@/features/listings`. Importeer binnen dezelfde map rechtstreeks uit het betreffende bestand om importcycli via `index.ts` te voorkomen.
+5. Voeg bij nieuw gedeeld gedrag een gericht testscenario toe voor de openbare props en relevante interactie, zoals toetsenbordbediening of lege resultaten. Leg bij de catalogus vast wanneer de component wordt gebruikt en welke varianten hij ondersteunt.
+
+Een pandkaart krijgt haar weergavegegevens en bestemming als props. De pagina geeft die door en bepaalt waar de kaart in het overzicht staat.
 
 Bij migratie uit de hoofdmap behouden we bruikbare presentatie en CSS. Verplaats de bijbehorende component naar de nieuwe feature en sluit routes en data aan in de Inertia-pagina. De React-demo blijft tijdens de migratie een referentie voor gedrag en vormgeving. [Migratie van de React-demo](../architecture/migration.md)
 
