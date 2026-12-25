@@ -2,6 +2,7 @@ import { useForm } from '@inertiajs/react';
 import {
     Button,
     Group,
+    NativeSelect,
     Stack,
     Text,
     Textarea,
@@ -10,25 +11,49 @@ import {
 } from '@mantine/core';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { store as inquiriesStore } from '@/routes/inquiries';
-import styles from './listing-inquiry-form.module.css';
+import styles from './inquiry-form.module.css';
 
-type ListingInquiryFormProps = {
-    listingSlug: string;
-    listingTitle: string;
+type InquiryFormProps = {
+    listing?: { slug: string; title: string };
+    initialTopic?: string;
 };
 
-const initialFields = { name: '', email: '', message: '' };
+const topicOptions = [
+    { value: '', label: 'Kies een onderwerp', disabled: true },
+    { value: 'bezichtiging', label: 'Bezichtiging' },
+    { value: 'zoekwensen', label: 'Zoekwensen' },
+    { value: 'wonen', label: 'Wonen' },
+    { value: 'bedrijfsmatig', label: 'Bedrijfsruimte' },
+    { value: 'agrarisch', label: 'Agrarische objecten of grond' },
+    { value: 'advies', label: 'Advies of taxatie' },
+    { value: 'beheer', label: 'Beheer van een pand' },
+    { value: 'belegging', label: 'Beleggingspanden' },
+    { value: 'overig', label: 'Iets anders' },
+];
+const initialFields = {
+    topic: '',
+    name: '',
+    email: '',
+    message: '',
+    phone: '',
+};
 const steps = ['Uw vraag', 'Uw gegevens', 'Controleren'] as const;
 const submissionError =
     'De verzending kon niet worden bevestigd. Probeer het opnieuw.';
 
-export function ListingInquiryForm({
-    listingSlug,
-    listingTitle,
-}: ListingInquiryFormProps) {
-    const form = useForm({
+export function InquiryForm({
+    listing,
+    initialTopic = listing ? 'bezichtiging' : '',
+}: InquiryFormProps) {
+    const defaults = {
         ...initialFields,
-        listing_slug: listingSlug,
+        topic: topicOptions.some(({ value }) => value === initialTopic)
+            ? initialTopic
+            : '',
+    };
+    const form = useForm({
+        ...defaults,
+        listing_slug: listing?.slug ?? null,
         submission_id: '',
     });
     const submissionId = useRef<string | null>(null);
@@ -37,6 +62,9 @@ export function ListingInquiryForm({
     const [step, setStep] = useState(0);
     const [submitted, setSubmitted] = useState(false);
     const [failed, setFailed] = useState(false);
+    const topicLabel = topicOptions.find(
+        ({ value }) => value === form.data.topic,
+    )?.label;
 
     useEffect(() => {
         if (focusHeading.current) {
@@ -78,7 +106,7 @@ export function ListingInquiryForm({
         form.post(inquiriesStore.url(), {
             preserveScroll: true,
             onSuccess: ({ flash }) => {
-                form.setDefaults(initialFields);
+                form.setDefaults(defaults);
 
                 if (flash.inquirySubmitted !== true) {
                     setFailed(true);
@@ -91,9 +119,9 @@ export function ListingInquiryForm({
                 setSubmitted(true);
             },
             onError: (errors) => {
-                if (errors.message) {
+                if (errors.topic || errors.message) {
                     goToStep(0);
-                } else if (errors.name || errors.email) {
+                } else if (errors.name || errors.email || errors.phone) {
                     goToStep(1);
                 }
             },
@@ -109,12 +137,17 @@ export function ListingInquiryForm({
     }
 
     return (
-        <section id="aanvraag" aria-labelledby="aanvraag-title" tabIndex={-1}>
+        <section
+            id="aanvraag"
+            className={styles.form}
+            aria-labelledby="aanvraag-title"
+            tabIndex={-1}
+        >
             <Stack gap="sm">
                 <Title id="aanvraag-title" order={2}>
                     Doe een aanvraag
                 </Title>
-                <Text>Uw aanvraag gaat over {listingTitle}.</Text>
+                {listing && <Text>Uw aanvraag gaat over {listing.title}.</Text>}
                 {submitted ? (
                     <Stack gap="sm" align="flex-start">
                         <Title ref={heading} order={3} size="h4" tabIndex={-1}>
@@ -164,21 +197,37 @@ export function ListingInquiryForm({
                                 {steps[step]}
                             </Title>
                             {step === 0 && (
-                                <Textarea
-                                    name="message"
-                                    label="Bericht"
-                                    required
-                                    maxLength={3000}
-                                    minRows={4}
-                                    value={form.data.message}
-                                    error={form.errors.message}
-                                    onChange={(event) =>
-                                        updateField(
-                                            'message',
-                                            event.currentTarget.value,
-                                        )
-                                    }
-                                />
+                                <>
+                                    <NativeSelect
+                                        name="topic"
+                                        label="Onderwerp"
+                                        data={topicOptions}
+                                        required
+                                        value={form.data.topic}
+                                        error={form.errors.topic}
+                                        onChange={(event) =>
+                                            updateField(
+                                                'topic',
+                                                event.currentTarget.value,
+                                            )
+                                        }
+                                    />
+                                    <Textarea
+                                        name="message"
+                                        label="Bericht"
+                                        required
+                                        maxLength={3000}
+                                        minRows={4}
+                                        value={form.data.message}
+                                        error={form.errors.message}
+                                        onChange={(event) =>
+                                            updateField(
+                                                'message',
+                                                event.currentTarget.value,
+                                            )
+                                        }
+                                    />
+                                </>
                             )}
                             {step === 1 && (
                                 <>
@@ -213,16 +262,39 @@ export function ListingInquiryForm({
                                             )
                                         }
                                     />
+                                    <TextInput
+                                        name="phone"
+                                        type="tel"
+                                        label="Telefoonnummer (optioneel)"
+                                        autoComplete="tel"
+                                        maxLength={40}
+                                        value={form.data.phone}
+                                        error={form.errors.phone}
+                                        onChange={(event) =>
+                                            updateField(
+                                                'phone',
+                                                event.currentTarget.value,
+                                            )
+                                        }
+                                    />
                                 </>
                             )}
                             {step === 2 && (
                                 <dl className={styles.review}>
+                                    <dt>Onderwerp</dt>
+                                    <dd>{topicLabel}</dd>
                                     <dt>Bericht</dt>
                                     <dd>{form.data.message}</dd>
                                     <dt>Naam</dt>
                                     <dd>{form.data.name}</dd>
                                     <dt>E-mailadres</dt>
                                     <dd>{form.data.email}</dd>
+                                    {form.data.phone.trim() && (
+                                        <>
+                                            <dt>Telefoonnummer</dt>
+                                            <dd>{form.data.phone}</dd>
+                                        </>
+                                    )}
                                 </dl>
                             )}
                             {(failed ||

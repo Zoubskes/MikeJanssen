@@ -2,8 +2,11 @@
 
 namespace App\Http\Requests;
 
+use App\Inquiries\InquiryTopic;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Enum;
 
 class StoreInquiryRequest extends FormRequest
 {
@@ -26,6 +29,8 @@ class StoreInquiryRequest extends FormRequest
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:254'],
             'message' => ['required', 'string', 'max:3000'],
+            'topic' => ['nullable', 'string', Rule::enum(InquiryTopic::class)],
+            'phone' => ['nullable', 'string', 'max:40'],
             'listing_slug' => ['nullable', 'string', 'max:255'],
             'submission_id' => ['required', 'uuid'],
         ];
@@ -44,6 +49,8 @@ class StoreInquiryRequest extends FormRequest
             'email.max' => 'Uw e-mailadres mag maximaal :max tekens bevatten.',
             'message.required' => 'Vul uw bericht in.',
             'message.max' => 'Uw bericht mag maximaal :max tekens bevatten.',
+            'topic.'.Enum::class => 'Kies een geldig onderwerp.',
+            'phone.max' => 'Uw telefoonnummer mag maximaal :max tekens bevatten.',
         ];
     }
 }

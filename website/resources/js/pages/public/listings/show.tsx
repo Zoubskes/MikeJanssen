@@ -1,6 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { Anchor, Stack, Text, Title } from '@mantine/core';
-import { ListingInquiryForm } from '@/features/inquiries/components/listing-inquiry-form';
+import { InquiryForm } from '@/features/inquiries/components/inquiry-form';
 import {
     formatListingPrice,
     listingOfferLabels,
@@ -90,11 +90,7 @@ export default function ListingsShow({ title, listing }: ListingShowProps) {
                     </Stack>
                 </div>
                 <div className={styles.inquiry}>
-                    <ListingInquiryForm
-                        key={listing.slug}
-                        listingSlug={listing.slug}
-                        listingTitle={listing.title}
-                    />
+                    <InquiryForm key={listing.slug} listing={listing} />
                 </div>
             </Stack>
         </main>

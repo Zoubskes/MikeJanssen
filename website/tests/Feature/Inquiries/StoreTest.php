@@ -20,7 +20,11 @@ class StoreTest extends TestCase
             'category' => 'wonen',
             'published_at' => now()->subDay(),
         ]);
-        $payload = $this->payload();
+        $payload = [
+            ...$this->payload(),
+            'topic' => 'overig',
+            'phone' => '+31 6 01234567',
+        ];
         $detailUrl = route('listings.show', ['slug' => 'woonboerderij-drunen']);
 
         $this->from($detailUrl)
@@ -40,7 +44,12 @@ class StoreTest extends TestCase
             ->assertRedirect(route('home'))
             ->assertInertiaFlash('inquirySubmitted', true);
 
-        $this->assertDatabaseHas('inquiries', [...$payload, 'listing_id' => null]);
+        $this->assertDatabaseHas('inquiries', [
+            ...$payload,
+            'listing_id' => null,
+            'topic' => null,
+            'phone' => null,
+        ]);
     }
 
     public function test_invalid_email_returns_a_field_error_without_saving(): void
@@ -49,6 +58,28 @@ class StoreTest extends TestCase
             ->post(route('inquiries.store'), [...$this->payload(), 'email' => 'ongeldig'])
             ->assertRedirect(route('home'))
             ->assertSessionHasErrors(['email' => 'Vul een geldig e-mailadres in.'])
+            ->assertInertiaFlashMissing('inquirySubmitted');
+
+        $this->assertDatabaseCount('inquiries', 0);
+    }
+
+    public function test_unknown_topic_returns_a_field_error_without_saving(): void
+    {
+        $this->from(route('home'))
+            ->post(route('inquiries.store'), [...$this->payload(), 'topic' => 'onbekend'])
+            ->assertRedirect(route('home'))
+            ->assertSessionHasErrors(['topic' => 'Kies een geldig onderwerp.'])
+            ->assertInertiaFlashMissing('inquirySubmitted');
+
+        $this->assertDatabaseCount('inquiries', 0);
+    }
+
+    public function test_phone_longer_than_the_storage_limit_is_rejected(): void
+    {
+        $this->from(route('home'))
+            ->post(route('inquiries.store'), [...$this->payload(), 'phone' => str_repeat('0', 41)])
+            ->assertRedirect(route('home'))
+            ->assertSessionHasErrors(['phone' => 'Uw telefoonnummer mag maximaal 40 tekens bevatten.'])
             ->assertInertiaFlashMissing('inquirySubmitted');
 
         $this->assertDatabaseCount('inquiries', 0);

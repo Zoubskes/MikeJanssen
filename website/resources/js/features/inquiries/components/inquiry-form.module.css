@@ -1,3 +1,7 @@
+.form {
+    scroll-margin-top: 7.5rem;
+}
+
 .progress {
     display: flex;
     flex-wrap: wrap;

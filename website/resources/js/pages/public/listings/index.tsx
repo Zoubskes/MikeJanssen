@@ -1,5 +1,12 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { NativeSelect, SimpleGrid, Text, Title } from '@mantine/core';
+import {
+    Button,
+    NativeSelect,
+    SimpleGrid,
+    Stack,
+    Text,
+    Title,
+} from '@mantine/core';
 import {
     ListingCard,
     type ListingCoverImage,
@@ -7,6 +14,7 @@ import {
     type ListingPrice,
 } from '@/features/listings';
 import layoutStyles from '@/layouts/public-layout.module.css';
+import { home } from '@/routes';
 import {
     index as listingsIndex,
     show as listingsShow,
@@ -306,6 +314,24 @@ export default function ListingsIndex({
                         )}
                     </nav>
                 )}
+
+                <Stack
+                    component="section"
+                    align="flex-start"
+                    gap="xs"
+                    mt="xl"
+                    aria-labelledby="listing-search-request"
+                >
+                    <Title id="listing-search-request" order={2} size="h3">
+                        Staat uw pand er niet bij?
+                    </Title>
+                    <Button
+                        component={Link}
+                        href={`${home.url({ query: { onderwerp: 'zoekwensen' } })}#aanvraag`}
+                    >
+                        Geef uw wensen door
+                    </Button>
+                </Stack>
             </section>
         </main>
     );

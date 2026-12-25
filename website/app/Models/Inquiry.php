@@ -12,5 +12,7 @@ class Inquiry extends Model
         'name',
         'email',
         'message',
+        'topic',
+        'phone',
     ];
 }

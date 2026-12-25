@@ -43,6 +43,8 @@ class StoreController extends Controller
                     'name' => $data['name'],
                     'email' => $data['email'],
                     'message' => $data['message'],
+                    'topic' => $data['topic'] ?? null,
+                    'phone' => $data['phone'] ?? null,
                 ];
             },
         );
