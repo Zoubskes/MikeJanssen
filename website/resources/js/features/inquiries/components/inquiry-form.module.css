@@ -203,3 +203,16 @@ textarea.input {
         align-items: flex-start;
     }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    .formStep {
+        animation: step-entrance 320ms ease-out both;
+    }
+
+    @keyframes step-entrance {
+        from {
+            opacity: 0.45;
+            transform: translateX(8px);
+        }
+    }
+}

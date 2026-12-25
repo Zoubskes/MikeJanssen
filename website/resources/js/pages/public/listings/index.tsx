@@ -1,4 +1,4 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     Button,
     NativeSelect,
@@ -74,6 +74,7 @@ export default function ListingsIndex({
     activeSort,
     availableCities,
 }: ListingIndexProps) {
+    const { url } = usePage();
     const hasFilters =
         activeCategory !== null || activeCity !== null || activeOffer !== null;
     const emptyMessage = hasFilters
@@ -85,7 +86,7 @@ export default function ListingsIndex({
             : availableCities;
 
     return (
-        <main>
+        <main id="inhoud" tabIndex={-1}>
             <Head title={title} />
 
             <header className={styles.titleBand}>
@@ -200,6 +201,8 @@ export default function ListingsIndex({
                     <Text>{emptyMessage}</Text>
                 ) : (
                     <SimpleGrid
+                        key={url}
+                        className={styles.resultsGrid}
                         cols={{ base: 1, sm: 2, lg: 3 }}
                         spacing="clamp(0.85rem, 2vw, 1.4rem)"
                     >

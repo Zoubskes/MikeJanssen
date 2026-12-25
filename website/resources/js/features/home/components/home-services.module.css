@@ -110,3 +110,27 @@
         gap: 0.35rem;
     }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    .scene img {
+        animation: service-image 540ms ease-out both;
+    }
+
+    .sceneText {
+        animation: service-copy 380ms ease-out both;
+    }
+
+    @keyframes service-image {
+        from {
+            opacity: 0.35;
+            transform: scale(1.035);
+        }
+    }
+
+    @keyframes service-copy {
+        from {
+            opacity: 0.35;
+            transform: translateY(11px);
+        }
+    }
+}

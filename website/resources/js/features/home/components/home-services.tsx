@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import { Button, Text, Title, UnstyledButton } from '@mantine/core';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useId, useState } from 'react';
+import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import layoutStyles from '@/layouts/public-layout.module.css';
 import { home } from '@/routes';
 import styles from './home-services.module.css';
@@ -44,7 +45,9 @@ export function HomeServices() {
             className={styles.section}
             aria-labelledby="services-title"
         >
-            <div className={`${layoutStyles.container} ${styles.layout}`}>
+            <ScrollReveal
+                className={`${layoutStyles.container} ${styles.layout}`}
+            >
                 <div>
                     <Title id="services-title" order={2}>
                         Onze dienstverlening
@@ -100,7 +103,7 @@ export function HomeServices() {
                         </div>
                     </div>
                 </div>
-            </div>
+            </ScrollReveal>
         </section>
     );
 }

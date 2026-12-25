@@ -1,23 +1,42 @@
 import { Link, usePage } from '@inertiajs/react';
 import { MantineProvider } from '@mantine/core';
-import type { PropsWithChildren } from 'react';
+import { type PropsWithChildren, useSyncExternalStore } from 'react';
 import '@mantine/core/styles.layer.css';
 import { home } from '@/routes';
 import { index as listingsIndex } from '@/routes/listings';
 import { PublicContactActions } from './public-contact-actions';
 import { PublicFloatingContact } from './public-floating-contact';
 import { PublicFooter } from './public-footer';
+import { PublicRouteProgress } from './public-route-progress';
 import styles from './public-layout.module.css';
+
+function subscribeToScroll(onChange: () => void) {
+    window.addEventListener('scroll', onChange, { passive: true });
+    return () => window.removeEventListener('scroll', onChange);
+}
 
 export default function PublicLayout({ children }: PropsWithChildren) {
     const { url } = usePage();
+    const path = url.split(/[?#]/, 1)[0];
     const listingsUrl = listingsIndex.url();
-    const isListingsPage = url.split('?')[0] === listingsUrl;
+    const scrolled = useSyncExternalStore(
+        subscribeToScroll,
+        () => window.scrollY > 0,
+        () => false,
+    );
 
     return (
         <MantineProvider>
             <div className={styles.site}>
-                <header className={styles.header}>
+                <a className={styles.skipLink} href="#inhoud">
+                    Naar inhoud
+                </a>
+                <header
+                    className={styles.header}
+                    data-surface={
+                        path === home.url() && !scrolled ? 'hero' : 'solid'
+                    }
+                >
                     <div className={`${styles.container} ${styles.bar}`}>
                         <Link href={home.url()} className={styles.logo}>
                             <img
@@ -33,7 +52,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                 href={listingsUrl}
                                 className={styles.listingsLink}
                                 aria-current={
-                                    isListingsPage ? 'page' : undefined
+                                    path === listingsUrl ? 'page' : undefined
                                 }
                             >
                                 <span className={styles.desktopLabel}>
@@ -49,9 +68,10 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                         <PublicContactActions />
                     </div>
                 </header>
+                <PublicRouteProgress />
                 {children}
                 <PublicFooter />
-                <PublicFloatingContact key={url.split('?')[0]} />
+                <PublicFloatingContact key={path} />
             </div>
         </MantineProvider>
     );

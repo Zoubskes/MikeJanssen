@@ -1,7 +1,9 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Button, Group, Text, Title } from '@mantine/core';
+import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import { FeaturedListings } from '@/features/home/components/featured-listings';
 import { HomeServices } from '@/features/home/components/home-services';
+import { PracticeStats } from '@/features/home/components/practice-stats';
 import { RequestProcess } from '@/features/home/components/request-process';
 import { InquiryForm } from '@/features/inquiries/components/inquiry-form';
 import {
@@ -22,7 +24,7 @@ export default function Welcome({
         new URL(url, 'http://localhost').searchParams.get('onderwerp') ?? '';
 
     return (
-        <main>
+        <main id="inhoud" tabIndex={-1}>
             <Head title="Uw makelaar voor huis en bedrijf" />
 
             <section className={styles.hero} aria-labelledby="home-title">
@@ -39,7 +41,9 @@ export default function Welcome({
                         fetchPriority="high"
                     />
                 </picture>
-                <div className={layoutStyles.container}>
+                <div
+                    className={`${layoutStyles.container} ${styles.heroContent}`}
+                >
                     <Title id="home-title" order={1} className={styles.title}>
                         Uw makelaar voor huis en bedrijf
                     </Title>
@@ -71,12 +75,15 @@ export default function Welcome({
             </div>
 
             <FeaturedListings listings={featuredListings} />
+            <PracticeStats />
             <HomeServices />
             <RequestProcess />
 
-            <div className={[layoutStyles.container, styles.inquiry].join(' ')}>
+            <ScrollReveal
+                className={`${layoutStyles.container} ${styles.inquiry}`}
+            >
                 <InquiryForm key={initialTopic} initialTopic={initialTopic} />
-            </div>
+            </ScrollReveal>
         </main>
     );
 }

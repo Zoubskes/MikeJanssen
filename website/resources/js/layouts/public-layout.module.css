@@ -1,4 +1,5 @@
 .site {
+    --site-header-height: 6rem;
     --site-color-navy: #141d49;
     --site-color-blue: #0649b7;
     --site-color-blue-dark: #063880;
@@ -10,6 +11,10 @@
     color: var(--site-color-navy);
     background: white;
     font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+:global(body):has(.site) :global(#nprogress) {
+    display: none;
 }
 
 .container {
@@ -27,11 +32,32 @@
         0 4px 20px #091a2c0d;
 }
 
+.header[data-surface='hero'] {
+    background: transparent;
+    box-shadow: none;
+}
+
+.skipLink {
+    position: fixed;
+    z-index: 25;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    padding: 0.65rem 1rem;
+    border-radius: var(--site-radius);
+    background: white;
+    color: var(--site-color-blue-dark);
+    transform: translateY(calc(-100% - 1rem));
+}
+
+.skipLink:focus {
+    transform: none;
+}
+
 .bar {
     display: flex;
     align-items: center;
     gap: clamp(0.6rem, 3vw, 2rem);
-    min-height: 6rem;
+    min-height: var(--site-header-height);
     padding-block: 0.4rem;
 }
 
@@ -112,9 +138,12 @@
 }
 
 @media (max-width: 39rem) {
+    .site {
+        --site-header-height: clamp(4rem, calc(14.1vw + 0.8rem), 4.75rem);
+    }
+
     .bar {
         gap: 0.35rem;
-        min-height: clamp(4rem, calc(14.1vw + 0.8rem), 4.75rem);
     }
 
     .logo img {
@@ -128,5 +157,24 @@
 
     .mobileLabel {
         display: inline;
+    }
+}
+
+@media (width > 39rem) {
+    .header[data-surface='hero'] {
+        background: #ffffff14;
+        backdrop-filter: blur(14px);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .header {
+        transition:
+            background-color 220ms ease,
+            box-shadow 220ms ease;
+    }
+
+    .listingsLink {
+        transition: background-color 220ms ease;
     }
 }

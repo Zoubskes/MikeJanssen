@@ -32,7 +32,11 @@ export default function ListingsShow({ title, listing }: ListingShowProps) {
     const priceText = formatListingPrice(price);
 
     return (
-        <main className={`${layoutStyles.container} ${styles.page}`}>
+        <main
+            id="inhoud"
+            tabIndex={-1}
+            className={`${layoutStyles.container} ${styles.page}`}
+        >
             <Head title={title} />
             <Stack gap="md">
                 <Anchor component={Link} href={listingsIndex.url()}>

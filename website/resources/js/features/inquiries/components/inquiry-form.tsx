@@ -226,126 +226,132 @@ export function InquiryForm({
                                     <strong>{listing.title}</strong>
                                 </Text>
                             )}
-                            <Title
-                                ref={heading}
-                                order={3}
-                                className={styles.stepTitle}
-                                tabIndex={-1}
+                            <Stack
+                                key={step}
+                                gap="sm"
+                                className={styles.formStep}
                             >
-                                {steps[step]}
-                            </Title>
-                            {step < 2 && (
-                                <Text className={styles.hint}>
-                                    Velden met * zijn verplicht.
-                                </Text>
-                            )}
-                            {step === 0 && (
-                                <>
-                                    <NativeSelect
-                                        name="topic"
-                                        label="Waar gaat uw vraag over?"
-                                        classNames={fieldClassNames}
-                                        data={topicOptions}
-                                        required
-                                        value={form.data.topic}
-                                        error={form.errors.topic}
-                                        onChange={(event) =>
-                                            updateField(
-                                                'topic',
-                                                event.currentTarget.value,
-                                            )
-                                        }
-                                    />
-                                    <Textarea
-                                        name="message"
-                                        label="Uw bericht"
-                                        classNames={fieldClassNames}
-                                        required
-                                        maxLength={3000}
-                                        rows={4}
-                                        value={form.data.message}
-                                        error={form.errors.message}
-                                        onChange={(event) =>
-                                            updateField(
-                                                'message',
-                                                event.currentTarget.value,
-                                            )
-                                        }
-                                    />
-                                </>
-                            )}
-                            {step === 1 && (
-                                <div className={styles.contactFields}>
-                                    <TextInput
-                                        name="name"
-                                        label="Naam"
-                                        className={styles.fullWidth}
-                                        classNames={fieldClassNames}
-                                        autoComplete="name"
-                                        required
-                                        maxLength={120}
-                                        value={form.data.name}
-                                        error={form.errors.name}
-                                        onChange={(event) =>
-                                            updateField(
-                                                'name',
-                                                event.currentTarget.value,
-                                            )
-                                        }
-                                    />
-                                    <TextInput
-                                        name="email"
-                                        type="email"
-                                        label="E-mailadres"
-                                        classNames={fieldClassNames}
-                                        autoComplete="email"
-                                        required
-                                        maxLength={254}
-                                        value={form.data.email}
-                                        error={form.errors.email}
-                                        onChange={(event) =>
-                                            updateField(
-                                                'email',
-                                                event.currentTarget.value,
-                                            )
-                                        }
-                                    />
-                                    <TextInput
-                                        name="phone"
-                                        type="tel"
-                                        label="Telefoonnummer (optioneel)"
-                                        classNames={fieldClassNames}
-                                        autoComplete="tel"
-                                        maxLength={40}
-                                        value={form.data.phone}
-                                        error={form.errors.phone}
-                                        onChange={(event) =>
-                                            updateField(
-                                                'phone',
-                                                event.currentTarget.value,
-                                            )
-                                        }
-                                    />
-                                </div>
-                            )}
-                            {step === 2 && (
-                                <dl className={styles.review}>
-                                    <dt>Onderwerp</dt>
-                                    <dd>{topicLabel}</dd>
-                                    <dt>Bericht</dt>
-                                    <dd>{form.data.message}</dd>
-                                    <dt>Naam</dt>
-                                    <dd>{form.data.name}</dd>
-                                    <dt>E-mailadres</dt>
-                                    <dd>{form.data.email}</dd>
-                                    {form.data.phone.trim() && (
-                                        <>
-                                            <dt>Telefoonnummer</dt>
-                                            <dd>{form.data.phone}</dd>
-                                        </>
-                                    )}
-                                </dl>
-                            )}
+                                <Title
+                                    ref={heading}
+                                    order={3}
+                                    className={styles.stepTitle}
+                                    tabIndex={-1}
+                                >
+                                    {steps[step]}
+                                </Title>
+                                {step < 2 && (
+                                    <Text className={styles.hint}>
+                                        Velden met * zijn verplicht.
+                                    </Text>
+                                )}
+                                {step === 0 && (
+                                    <>
+                                        <NativeSelect
+                                            name="topic"
+                                            label="Waar gaat uw vraag over?"
+                                            classNames={fieldClassNames}
+                                            data={topicOptions}
+                                            required
+                                            value={form.data.topic}
+                                            error={form.errors.topic}
+                                            onChange={(event) =>
+                                                updateField(
+                                                    'topic',
+                                                    event.currentTarget.value,
+                                                )
+                                            }
+                                        />
+                                        <Textarea
+                                            name="message"
+                                            label="Uw bericht"
+                                            classNames={fieldClassNames}
+                                            required
+                                            maxLength={3000}
+                                            rows={4}
+                                            value={form.data.message}
+                                            error={form.errors.message}
+                                            onChange={(event) =>
+                                                updateField(
+                                                    'message',
+                                                    event.currentTarget.value,
+                                                )
+                                            }
+                                        />
+                                    </>
+                                )}
+                                {step === 1 && (
+                                    <div className={styles.contactFields}>
+                                        <TextInput
+                                            name="name"
+                                            label="Naam"
+                                            className={styles.fullWidth}
+                                            classNames={fieldClassNames}
+                                            autoComplete="name"
+                                            required
+                                            maxLength={120}
+                                            value={form.data.name}
+                                            error={form.errors.name}
+                                            onChange={(event) =>
+                                                updateField(
+                                                    'name',
+                                                    event.currentTarget.value,
+                                                )
+                                            }
+                                        />
+                                        <TextInput
+                                            name="email"
+                                            type="email"
+                                            label="E-mailadres"
+                                            classNames={fieldClassNames}
+                                            autoComplete="email"
+                                            required
+                                            maxLength={254}
+                                            value={form.data.email}
+                                            error={form.errors.email}
+                                            onChange={(event) =>
+                                                updateField(
+                                                    'email',
+                                                    event.currentTarget.value,
+                                                )
+                                            }
+                                        />
+                                        <TextInput
+                                            name="phone"
+                                            type="tel"
+                                            label="Telefoonnummer (optioneel)"
+                                            classNames={fieldClassNames}
+                                            autoComplete="tel"
+                                            maxLength={40}
+                                            value={form.data.phone}
+                                            error={form.errors.phone}
+                                            onChange={(event) =>
+                                                updateField(
+                                                    'phone',
+                                                    event.currentTarget.value,
+                                                )
+                                            }
+                                        />
+                                    </div>
+                                )}
+                                {step === 2 && (
+                                    <dl className={styles.review}>
+                                        <dt>Onderwerp</dt>
+                                        <dd>{topicLabel}</dd>
+                                        <dt>Bericht</dt>
+                                        <dd>{form.data.message}</dd>
+                                        <dt>Naam</dt>
+                                        <dd>{form.data.name}</dd>
+                                        <dt>E-mailadres</dt>
+                                        <dd>{form.data.email}</dd>
+                                        {form.data.phone.trim() && (
+                                            <>
+                                                <dt>Telefoonnummer</dt>
+                                                <dd>{form.data.phone}</dd>
+                                            </>
+                                        )}
+                                    </dl>
+                                )}
+                            </Stack>
                             {(failed ||
                                 form.errors.submission_id ||
                                 form.errors.listing_slug) && (

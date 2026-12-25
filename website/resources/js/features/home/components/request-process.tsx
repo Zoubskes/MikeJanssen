@@ -26,27 +26,57 @@ export function RequestProcess() {
     const [reached, setReached] = useState(0);
 
     useEffect(() => {
-        if (!list.current || typeof IntersectionObserver === 'undefined') {
+        const element = list.current;
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        if (
+            !element ||
+            motion.matches ||
+            typeof IntersectionObserver === 'undefined'
+        ) {
             return;
         }
 
-        const items = Array.from(list.current.children);
+        const items = Array.from(element.children);
+        let visibleSteps = 0;
+        let activeStep = 0;
+        let timer: number | undefined;
+
+        function advance() {
+            if (timer !== undefined || activeStep >= visibleSteps) {
+                return;
+            }
+
+            activeStep += 1;
+            setReached(activeStep);
+            timer = window.setTimeout(() => {
+                timer = undefined;
+                advance();
+            }, 650);
+        }
+
         const observer = new IntersectionObserver(
             (entries) => {
                 for (const entry of entries) {
                     if (entry.isIntersecting) {
                         observer.unobserve(entry.target);
-                        const step = items.indexOf(entry.target) + 1;
-                        setReached((current) => Math.max(current, step));
+                        visibleSteps = Math.max(
+                            visibleSteps,
+                            items.indexOf(entry.target) + 1,
+                        );
                     }
                 }
+                advance();
             },
             { threshold: 0.4 },
         );
 
         items.forEach((item) => observer.observe(item));
 
-        return () => observer.disconnect();
+        return () => {
+            observer.disconnect();
+            window.clearTimeout(timer);
+        };
     }, []);
 
     return (
