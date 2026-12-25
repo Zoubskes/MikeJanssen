@@ -9,11 +9,10 @@ import {
 } from '@mantine/core';
 import {
     ListingCard,
+    type ListingCardData,
     type ListingCategory,
     ListingCategoryLinks,
-    type ListingCoverImage,
     type ListingOffer,
-    type ListingPrice,
 } from '@/features/listings';
 import layoutStyles from '@/layouts/public-layout.module.css';
 import { home } from '@/routes';
@@ -23,21 +22,11 @@ import {
 } from '@/routes/listings';
 import styles from './index.module.css';
 
-type Listing = {
-    title: string;
-    slug: string;
-    city: string;
-    category: string;
-    coverImage: ListingCoverImage | null;
-    offerType: ListingOffer | null;
-    price: ListingPrice | null;
-};
-
 type ListingSort = 'newest' | 'oldest' | 'price_asc' | 'price_desc';
 
 type ListingIndexProps = {
     title: string;
-    listings: Listing[];
+    listings: ListingCardData[];
     pagination: {
         currentPage: number;
         lastPage: number;

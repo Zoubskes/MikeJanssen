@@ -10,6 +10,16 @@ export type ListingPrice = {
     amountCents: number | null;
 };
 
+export type ListingCardData = {
+    title: string;
+    slug: string;
+    city: string;
+    category: string;
+    coverImage: ListingCoverImage | null;
+    offerType: ListingOffer | null;
+    price: ListingPrice | null;
+};
+
 const euro = new Intl.NumberFormat('nl-NL', {
     style: 'currency',
     currency: 'EUR',

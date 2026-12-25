@@ -6,6 +6,7 @@ export {
 export {
     formatListingPrice,
     listingOfferLabels,
+    type ListingCardData,
     type ListingCoverImage,
     type ListingOffer,
     type ListingPrice,

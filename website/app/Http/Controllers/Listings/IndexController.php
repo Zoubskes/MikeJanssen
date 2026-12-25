@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Listings;
 
 use App\Http\Controllers\Controller;
+use App\Listings\ListingCardData;
 use App\Models\Listing;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\Request;
@@ -81,30 +82,12 @@ class IndexController extends Controller
             ->orderByDesc('id')
             ->paginate(
                 $perPage,
-                ['title', 'slug', 'city', 'category', 'cover_image_path', 'cover_image_alt', 'offer_type', 'price_kind', 'price_amount_cents'],
+                ListingCardData::COLUMNS,
                 'pagina',
                 $page,
                 $total,
             )
-            ->through(static fn (Listing $listing): array => [
-                'title' => $listing->title,
-                'slug' => $listing->slug,
-                'city' => $listing->city,
-                'category' => $listing->category,
-                'coverImage' => $listing->cover_image_path === null
-                    ? null
-                    : [
-                        'url' => $disk->url($listing->cover_image_path),
-                        'alt' => $listing->cover_image_alt ?? '',
-                    ],
-                'offerType' => $listing->offer_type,
-                'price' => $listing->price_kind === null
-                    ? null
-                    : [
-                        'kind' => $listing->price_kind,
-                        'amountCents' => $listing->price_amount_cents,
-                    ],
-            ]);
+            ->through(static fn (Listing $listing): array => ListingCardData::fromListing($listing, $disk));
 
         $availableCities = Listing::query()
             ->published()
