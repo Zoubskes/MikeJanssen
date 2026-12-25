@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { Anchor, Stack, Text, Title } from '@mantine/core';
+import { ListingInquiryForm } from '@/features/inquiries/components/listing-inquiry-form';
 import {
     formatListingPrice,
     listingOfferLabels,
@@ -7,6 +8,7 @@ import {
     type ListingOffer,
     type ListingPrice,
 } from '@/features/listings';
+import { PublicContactActions } from '@/layouts/public-contact-actions';
 import layoutStyles from '@/layouts/public-layout.module.css';
 import { index as listingsIndex } from '@/routes/listings';
 import styles from './show.module.css';
@@ -15,6 +17,7 @@ type ListingShowProps = {
     title: string;
     listing: {
         title: string;
+        slug: string;
         city: string;
         coverImage: ListingCoverImage | null;
         offerType: ListingOffer | null;
@@ -80,7 +83,18 @@ export default function ListingsShow({ title, listing }: ListingShowProps) {
                                 </dl>
                             </section>
                         )}
+                        <PublicContactActions
+                            subject={`Vraag over ${listing.title}`}
+                        />
+                        <Anchor href="#aanvraag">Doe een aanvraag</Anchor>
                     </Stack>
+                </div>
+                <div className={styles.inquiry}>
+                    <ListingInquiryForm
+                        key={listing.slug}
+                        listingSlug={listing.slug}
+                        listingTitle={listing.title}
+                    />
                 </div>
             </Stack>
         </main>

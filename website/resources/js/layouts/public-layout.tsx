@@ -1,10 +1,10 @@
 import { Link, usePage } from '@inertiajs/react';
 import { MantineProvider } from '@mantine/core';
-import { Mail, Phone } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
 import '@mantine/core/styles.layer.css';
 import { home } from '@/routes';
 import { index as listingsIndex } from '@/routes/listings';
+import { PublicContactActions } from './public-contact-actions';
 import styles from './public-layout.module.css';
 
 export default function PublicLayout({ children }: PropsWithChildren) {
@@ -44,14 +44,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                             </Link>
                         </nav>
 
-                        <div className={styles.contactActions}>
-                            <a href="mailto:info@mikejanssen.nl">
-                                <Mail size={17} aria-hidden="true" /> Mail ons
-                            </a>
-                            <a href="tel:+31418635862">
-                                <Phone size={17} aria-hidden="true" /> Bel ons
-                            </a>
-                        </div>
+                        <PublicContactActions />
                     </div>
                 </header>
                 {children}

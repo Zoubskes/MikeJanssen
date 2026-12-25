@@ -1,0 +1,30 @@
+.progress {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: var(--site-color-muted);
+}
+
+.progress [aria-current='step'] {
+    color: var(--site-color-navy);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.review {
+    margin: 0;
+}
+
+.review dt {
+    font-weight: 700;
+}
+
+.review dd {
+    margin: 0 0 0.75rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}

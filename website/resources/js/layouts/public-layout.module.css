@@ -78,6 +78,7 @@
 
 .contactActions {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.55rem;
 }
 
@@ -120,7 +121,7 @@
         width: min(54vw, 15rem);
     }
 
-    .contactActions,
+    .header .contactActions,
     .desktopLabel {
         display: none;
     }

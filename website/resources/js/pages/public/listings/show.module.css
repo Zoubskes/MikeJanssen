@@ -23,6 +23,15 @@
     white-space: pre-line;
 }
 
+.inquiry {
+    margin-top: 1.5rem;
+    max-width: 36rem;
+}
+
+.inquiry section {
+    scroll-margin-top: 7.5rem;
+}
+
 .features {
     display: grid;
     gap: 0.4rem;
