@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { Anchor, Stack, Text, Title } from '@mantine/core';
+import { Anchor, Button, Group, Stack, Text, Title } from '@mantine/core';
 import { InquiryForm } from '@/features/inquiries/components/inquiry-form';
 import {
     formatListingPrice,
@@ -87,10 +87,18 @@ export default function ListingsShow({ title, listing }: ListingShowProps) {
                                 </dl>
                             </section>
                         )}
-                        <PublicContactActions
-                            subject={`Vraag over ${listing.title}`}
-                        />
-                        <Anchor href="#aanvraag">Doe een aanvraag</Anchor>
+                        <Group gap="0.55rem">
+                            <Button
+                                component="a"
+                                href="#aanvraag"
+                                variant="outline"
+                            >
+                                Doe een aanvraag
+                            </Button>
+                            <PublicContactActions
+                                subject={`Vraag over ${listing.title} in ${listing.city}`}
+                            />
+                        </Group>
                     </Stack>
                 </div>
                 <div className={styles.inquiry}>

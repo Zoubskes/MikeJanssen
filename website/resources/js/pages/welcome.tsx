@@ -1,5 +1,6 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Button, Group, Text, Title } from '@mantine/core';
+import { ArrowRight } from 'lucide-react';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import { FeaturedListings } from '@/features/home/components/featured-listings';
 import { HomeServices } from '@/features/home/components/home-services';
@@ -52,15 +53,21 @@ export default function Welcome({
                         persoonlijk bij woningen, bedrijfsruimten en agrarische
                         objecten.
                     </Text>
-                    <Group gap="sm">
-                        <Button component={Link} href={listingsIndex.url()}>
+                    <Group gap="0.6rem">
+                        <Button
+                            component={Link}
+                            href={listingsIndex.url()}
+                            rightSection={
+                                <ArrowRight size={16} aria-hidden="true" />
+                            }
+                        >
                             Bekijk het aanbod
                         </Button>
                         <Button
                             component="a"
                             href="#aanvraag"
                             variant="outline"
-                            color="white"
+                            className={styles.secondaryAction}
                         >
                             Doe een aanvraag
                         </Button>

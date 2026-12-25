@@ -93,7 +93,7 @@ export function HomeServices() {
                                 component={Link}
                                 href={`${inquiryUrl}#aanvraag`}
                                 preserveState
-                                variant="white"
+                                variant="outline"
                                 rightSection={
                                     <ArrowRight size={17} aria-hidden="true" />
                                 }

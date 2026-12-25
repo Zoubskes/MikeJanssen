@@ -8,6 +8,7 @@ import { PublicContactActions } from './public-contact-actions';
 import { PublicFloatingContact } from './public-floating-contact';
 import { PublicFooter } from './public-footer';
 import { PublicRouteProgress } from './public-route-progress';
+import { publicTheme } from './public-theme';
 import styles from './public-layout.module.css';
 
 function subscribeToScroll(onChange: () => void) {
@@ -26,7 +27,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
     );
 
     return (
-        <MantineProvider>
+        <MantineProvider theme={publicTheme} forceColorScheme="light">
             <div className={styles.site}>
                 <a className={styles.skipLink} href="#inhoud">
                     Naar inhoud

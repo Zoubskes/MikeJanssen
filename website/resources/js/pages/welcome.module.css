@@ -37,21 +37,36 @@
 
 .hero::after {
     z-index: -1;
-    background: linear-gradient(90deg, #10243bf0, #10243bc4 32%, #10243b12);
+    background: linear-gradient(
+        90deg,
+        #10243bf0 0%,
+        #10243bc4 32%,
+        #10243b57 66%,
+        #10243b12 100%
+    );
     content: '';
 }
 
 .title {
     max-width: 17ch;
-    font-size: clamp(2.35rem, 6vw, 4.65rem);
-    letter-spacing: -0.035em;
+    letter-spacing: -0.05em;
     text-wrap: balance;
 }
 
 .intro {
-    max-width: 38ch;
+    max-width: 35ch;
     margin-block: 0.9rem 1.4rem;
-    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.heroContent .secondaryAction {
+    border-color: #e5f1fb;
+    background: #10243b6e;
+    color: white;
+}
+
+.heroContent .secondaryAction:hover {
+    background: #10243bce;
 }
 
 .categories {

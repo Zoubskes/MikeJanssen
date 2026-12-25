@@ -177,7 +177,6 @@ export function InquiryForm({
                         </Title>
                         <Button
                             variant="outline"
-                            className={styles.secondary}
                             type="button"
                             onClick={() => {
                                 goToStep(0);
@@ -365,7 +364,6 @@ export function InquiryForm({
                                     <Button
                                         type="button"
                                         variant="outline"
-                                        className={styles.secondary}
                                         disabled={form.processing}
                                         onClick={() => goToStep(step - 1)}
                                     >
@@ -375,7 +373,6 @@ export function InquiryForm({
                                 <Button
                                     type="submit"
                                     loading={form.processing}
-                                    className={styles.primary}
                                     rightSection={
                                         <ArrowRight
                                             size={16}

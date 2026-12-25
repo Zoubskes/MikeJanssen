@@ -89,7 +89,9 @@ class ShowTest extends TestCase
         ]);
 
         foreach (['onbekend', 'concept', 'ingepland'] as $slug) {
-            $this->get(route('listings.show', ['slug' => $slug]))->assertNotFound();
+            $this->get(route('listings.show', ['slug' => $slug]))
+                ->assertNotFound()
+                ->assertInertia(fn (Assert $page) => $page->component('public/not-found'));
         }
     }
 }

@@ -7,10 +7,11 @@
     --site-color-muted: #42506a;
     --site-color-line: #d7e2ee;
     --site-radius: 0.65rem;
+    --mantine-color-anchor: var(--site-color-blue-dark);
     min-height: 100dvh;
     color: var(--site-color-navy);
     background: white;
-    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: var(--mantine-font-family);
 }
 
 :global(body):has(.site) :global(#nprogress) {
@@ -20,6 +21,24 @@
 .container {
     width: min(76rem, calc(100% - clamp(2rem, 7vw, 5rem)));
     margin-inline: auto;
+}
+
+.button {
+    min-height: 44px;
+    height: auto;
+    padding: 0.62rem 1rem;
+    border-radius: var(--site-radius);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.button[data-variant='filled']:not(:disabled, [data-disabled]) {
+    border-color: var(--button-bg);
+}
+
+.button[data-variant='filled']:not(:disabled, [data-disabled]):hover {
+    border-color: var(--button-hover);
 }
 
 .header {
@@ -112,6 +131,8 @@
     color: var(--site-color-blue-dark);
     border: 1px solid #85a8cb;
     border-radius: var(--site-radius);
+    padding-inline: 1rem;
+    font-weight: 700;
 }
 
 .contactActions a:hover {
@@ -137,6 +158,25 @@
     outline-offset: 3px;
 }
 
+.site
+    :is(
+        a[href],
+        button,
+        select,
+        summary,
+        [role='button'],
+        [role='link'],
+        input:is(
+            [type='button'],
+            [type='submit'],
+            [type='reset'],
+            [type='checkbox'],
+            [type='radio']
+        )
+    ):not(:disabled, [aria-disabled='true'], [data-disabled], [data-loading]) {
+    cursor: pointer;
+}
+
 @media (max-width: 39rem) {
     .site {
         --site-header-height: clamp(4rem, calc(14.1vw + 0.8rem), 4.75rem);
@@ -157,6 +197,19 @@
 
     .mobileLabel {
         display: inline;
+    }
+
+    .listingsLink {
+        min-height: 48px;
+        padding-inline: clamp(1rem, 5vw, 1.4rem);
+        background: var(--site-color-blue);
+        box-shadow: 0 3px 12px #0649b726;
+        font-size: 1.0625rem;
+        font-weight: 700;
+    }
+
+    .listingsLink:hover {
+        background: var(--site-color-blue-dark);
     }
 }
 

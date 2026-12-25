@@ -147,24 +147,6 @@ textarea.input {
     grid-column: 1 / -1;
 }
 
-.primary,
-.secondary {
-    min-height: 44px;
-    border-radius: var(--site-radius);
-    font-size: 0.95rem;
-    font-weight: 720;
-}
-
-.primary {
-    --button-bg: var(--site-color-blue);
-    --button-hover: var(--site-color-blue-dark);
-}
-
-.secondary {
-    --button-bd: 1px solid #aebed0;
-    --button-color: var(--site-color-blue-dark);
-}
-
 .review {
     display: grid;
     grid-template-columns: minmax(5rem, auto) minmax(0, 1fr);
